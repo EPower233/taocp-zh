@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 37" width="145" height="64">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-muted: #57606a;
+    --bg-surface: #ffffff;
+    --surface: #f6f8fa;
+    --surface-mid: #d0d7de;
+    --stroke-mid: #8c959f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --fg: #e6edf3;
+    --fg-muted: #9da7b3;
+    --bg-surface: #1b1f24;
+    --surface: #21262d;
+    --surface-mid: #2f363f;
+    --stroke-mid: #7d8590;
+    }
+  }
+  svg { color: var(--fg); fill: var(--fg); }
+</style><title>字典序将提前的两个源氏香图形</title>
+<path fill="var(--fg)" d="M46,0h30v5h-30zM8,0h30v5h-30zM71,5h5v3h-5zM55,8h29v5h-29zM0,0h5v37h-5zM46,5h6v32h-6zM16,5h6v32h-6zM33,5h5v32h-5zM8,5h5v32h-5zM25,8h5v29h-5zM79,13h5v24h-5zM71,13h5v24h-5zM63,13h5v24h-5zM55,13h5v24h-5z" /></svg>

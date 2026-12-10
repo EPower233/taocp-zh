@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="643.158 1046.35 39.063 39.063" width="144" height="144" role="img" aria-labelledby="title">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-muted: #57606a;
+    --bg-surface: #ffffff;
+    --surface: #f6f8fa;
+    --surface-mid: #d0d7de;
+    --stroke-mid: #8c959f;
+    --tint-1: #ffbfbf;
+    --accent-1: #8080ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --fg: #e6edf3;
+    --fg-muted: #9da7b3;
+    --bg-surface: #1b1f24;
+    --surface: #21262d;
+    --surface-mid: #2f363f;
+    --stroke-mid: #7d8590;
+    --tint-1: hsla(0, 80%, 56%, 0.26);
+    --accent-1: #9292fc;
+    }
+  }
+  svg { color: var(--fg); fill: var(--fg); }
+</style><title id="title">镜像的三色三角形</title><g transform="scale(3)"><path stroke-width="0.09" fill-rule="nonzero" d="M222.180,357.048 L222.180,351.014 L216.955,360.065" stroke="none" fill="var(--bg-surface)" /><path stroke-width="0.09" fill-rule="nonzero" d="M222.180,357.048 L216.955,360.065 L227.405,360.065" stroke="none" fill="var(--tint-1)" /><path stroke-width="0.09" fill-rule="nonzero" d="M222.180,357.048 L227.405,360.065 L222.180,351.014" stroke="none" fill="var(--accent-1)" /><path stroke-width="0.23999999463558197" fill-rule="nonzero" d="M216.955,360.065 L227.405,360.065 L222.180,351.015 L216.955,360.065" stroke="var(--fg)" fill="none" /><path stroke-width="0.23999999463558197" fill-rule="nonzero" d="M222.180,357.048 L216.955,360.065" stroke="var(--fg)" fill="none" /><path stroke-width="0.23999999463558197" fill-rule="nonzero" d="M222.180,357.048 L227.405,360.065" stroke="var(--fg)" fill="none" /><path stroke-width="0.23999999463558197" fill-rule="nonzero" d="M222.180,357.048 L222.180,351.014" stroke="var(--fg)" fill="none" /></g></svg>

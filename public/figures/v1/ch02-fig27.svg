@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 212" width="680" height="212" role="img" aria-label="图 27 森林的环结构表示">
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #475569;
+      --shade: #e2e8f0;
+      --shade-soft: #f1f5f9;
+      --shade-strong: #94a3b8;
+      --bg: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e6edf3;
+        --muted: #9da7b3;
+        --shade: #2d3748;
+        --shade-soft: #21262d;
+        --shade-strong: #64748b;
+        --bg: #161b22;
+        --accent: #60a5fa;
+        --accent-soft: #1e3a5f;
+      }
+    }
+    .ink { stroke: var(--ink); fill: none; }
+    .thin { stroke: var(--ink); fill: none; stroke-width: 1.15; }
+    .med { stroke: var(--ink); fill: none; stroke-width: 1.45; }
+    .bold { stroke: var(--ink); fill: none; stroke-width: 2.0; }
+    .dash { stroke: var(--ink); fill: none; stroke-width: 1.15; stroke-dasharray: 5,3.5; }
+    .muted-line { stroke: var(--muted); fill: none; stroke-width: 1.05; }
+    .box { stroke: var(--ink); fill: var(--bg); stroke-width: 1.25; }
+    .sh { stroke: var(--ink); fill: var(--shade); stroke-width: 1.15; }
+    .sh-soft { stroke: var(--ink); fill: var(--shade-soft); stroke-width: 1.15; }
+    .sh-nb { stroke: none; fill: var(--shade); }
+    .txt { fill: var(--ink); font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif; }
+    .txt-m { fill: var(--muted); font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif; }
+    .serif { fill: var(--ink); font-family: 'CMU Serif', 'KaTeX_Main', 'Times New Roman', Georgia, serif; }
+    .math { fill: var(--ink); font-family: 'CMU Serif', 'KaTeX_Math', 'Times New Roman', Georgia, serif; font-style: italic; }
+    .mono { fill: var(--ink); font-family: 'JetBrains Mono', 'DejaVu Sans Mono', 'Consolas', monospace; }
+    .dot { fill: var(--ink); }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="var(--ink)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M9,1.5 L1.5,5 L9,8.5" fill="none" stroke="var(--ink)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0.5,1.2 L8.8,5 L0.5,8.8 L2.6,5 Z" fill="var(--ink)"/>
+    </marker>
+    <marker id="arr-solid-rev" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M9.5,1.2 L1.2,5 L9.5,8.8 L7.4,5 Z" fill="var(--ink)"/>
+    </marker>
+  </defs>
+<rect x="56" y="36" width="16.0" height="22.0" class="box"/>
+<rect x="72.0" y="36" width="26.0" height="22.0" class="box"/>
+<rect x="98.0" y="36" width="16.0" height="22.0" class="box"/>
+<text x="85.0" y="47.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">A</text>
+<circle cx="64.0" cy="47.0" r="2.2" class="dot"/>
+<circle cx="106.0" cy="47.0" r="2.2" class="dot"/>
+<rect x="316" y="36" width="16.0" height="22.0" class="box"/>
+<rect x="332.0" y="36" width="26.0" height="22.0" class="box"/>
+<rect x="358.0" y="36" width="16.0" height="22.0" class="box"/>
+<text x="345.0" y="47.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">D</text>
+<circle cx="324.0" cy="47.0" r="2.2" class="dot"/>
+<circle cx="366.0" cy="47.0" r="2.2" class="dot"/>
+<rect x="56" y="102" width="16.0" height="22.0" class="box"/>
+<rect x="72.0" y="102" width="26.0" height="22.0" class="box"/>
+<rect x="98.0" y="102" width="16.0" height="22.0" class="box"/>
+<text x="85.0" y="113.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">B</text>
+<circle cx="64.0" cy="113.0" r="2.2" class="dot"/>
+<circle cx="106.0" cy="113.0" r="2.2" class="dot"/>
+<rect x="190" y="102" width="16.0" height="22.0" class="box"/>
+<rect x="206.0" y="102" width="26.0" height="22.0" class="box"/>
+<rect x="232.0" y="102" width="16.0" height="22.0" class="box"/>
+<text x="219.0" y="113.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">C</text>
+<circle cx="198.0" cy="113.0" r="2.2" class="dot"/>
+<circle cx="240.0" cy="113.0" r="2.2" class="dot"/>
+<rect x="316" y="102" width="16.0" height="22.0" class="box"/>
+<rect x="332.0" y="102" width="26.0" height="22.0" class="box"/>
+<rect x="358.0" y="102" width="16.0" height="22.0" class="box"/>
+<text x="345.0" y="113.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">E</text>
+<circle cx="324.0" cy="113.0" r="2.2" class="dot"/>
+<circle cx="366.0" cy="113.0" r="2.2" class="dot"/>
+<rect x="446" y="102" width="16.0" height="22.0" class="box"/>
+<rect x="462.0" y="102" width="26.0" height="22.0" class="box"/>
+<rect x="488.0" y="102" width="16.0" height="22.0" class="box"/>
+<text x="475.0" y="113.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">F</text>
+<circle cx="454.0" cy="113.0" r="2.2" class="dot"/>
+<circle cx="496.0" cy="113.0" r="2.2" class="dot"/>
+<rect x="576" y="102" width="16.0" height="22.0" class="box"/>
+<rect x="592.0" y="102" width="26.0" height="22.0" class="box"/>
+<rect x="618.0" y="102" width="16.0" height="22.0" class="box"/>
+<text x="605.0" y="113.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">G</text>
+<circle cx="584.0" cy="113.0" r="2.2" class="dot"/>
+<circle cx="626.0" cy="113.0" r="2.2" class="dot"/>
+<rect x="190" y="166" width="16.0" height="22.0" class="box"/>
+<rect x="206.0" y="166" width="26.0" height="22.0" class="box"/>
+<rect x="232.0" y="166" width="16.0" height="22.0" class="box"/>
+<text x="219.0" y="177.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">K</text>
+<circle cx="198.0" cy="177.0" r="2.2" class="dot"/>
+<circle cx="240.0" cy="177.0" r="2.2" class="dot"/>
+<rect x="316" y="166" width="16.0" height="22.0" class="box"/>
+<rect x="332.0" y="166" width="26.0" height="22.0" class="box"/>
+<rect x="358.0" y="166" width="16.0" height="22.0" class="box"/>
+<text x="345.0" y="177.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">H</text>
+<circle cx="324.0" cy="177.0" r="2.2" class="dot"/>
+<circle cx="366.0" cy="177.0" r="2.2" class="dot"/>
+<rect x="446" y="166" width="16.0" height="22.0" class="box"/>
+<rect x="462.0" y="166" width="26.0" height="22.0" class="box"/>
+<rect x="488.0" y="166" width="16.0" height="22.0" class="box"/>
+<text x="475.0" y="177.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">J</text>
+<circle cx="454.0" cy="177.0" r="2.2" class="dot"/>
+<circle cx="496.0" cy="177.0" r="2.2" class="dot"/>
+<line x1="64.0" y1="47.0" x2="64.0" y2="100.0" class="thin" marker-end="url(#arr)"/>
+<line x1="198.0" y1="113.0" x2="198.0" y2="164.0" class="thin" marker-end="url(#arr)"/>
+<line x1="324.0" y1="47.0" x2="324.0" y2="100.0" class="thin" marker-end="url(#arr)"/>
+<line x1="324.0" y1="113.0" x2="324.0" y2="164.0" class="thin" marker-end="url(#arr)"/>
+<line x1="454.0" y1="113.0" x2="454.0" y2="164.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 64.0,113.0 C 32.0,137.0 32.0,89.0 63.0,100.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 198.0,177.0 C 166.0,201.0 166.0,153.0 197.0,164.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 324.0,177.0 C 292.0,201.0 292.0,153.0 323.0,164.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 454.0,177.0 C 422.0,201.0 422.0,153.0 453.0,164.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 584.0,113.0 C 552.0,137.0 552.0,89.0 583.0,100.0" class="thin" marker-end="url(#arr)"/>
+<line x1="106.0" y1="47.0" x2="314.0" y2="47.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 366.0,47.0 C 408.0,44 396.0,8 64.0,10 C 12,10 12,47.0 54.0,47.0" class="thin" marker-end="url(#arr)"/>
+<line x1="106.0" y1="113.0" x2="188.0" y2="113.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 240.0,113.0 C 280.0,113.0 274.0,68 62.0,70 C 20,70 20,47.0 54.0,47.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 240.0,177.0 C 284.0,177.0 284.0,136 198.0,136 C 164.0,136 164.0,113.0 188.0,113.0" class="thin" marker-end="url(#arr)"/>
+<line x1="366.0" y1="113.0" x2="444.0" y2="113.0" class="thin" marker-end="url(#arr)"/>
+<line x1="496.0" y1="113.0" x2="574.0" y2="113.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 626.0,113.0 C 664.0,113.0 662.0,68 328.0,70 C 292.0,70 292.0,47.0 314.0,47.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 366.0,177.0 C 410.0,177.0 410.0,136 324.0,136 C 290.0,136 290.0,113.0 314.0,113.0" class="thin" marker-end="url(#arr)"/>
+<path d="M 496.0,177.0 C 540.0,177.0 540.0,136 454.0,136 C 420.0,136 420.0,113.0 444.0,113.0" class="thin" marker-end="url(#arr)"/>
+</svg>

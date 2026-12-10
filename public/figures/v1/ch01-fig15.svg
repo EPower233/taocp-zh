@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 468" width="740" height="468" role="img" aria-label="图 15 程序 P 的前面几行，上图为穿孔卡片，下图为终端设备上的输入">
+  <style>
+    :root { --ink: #1a1a1a; --muted: #6b7280; --card: #ffffff; --term: #f6f8fa; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #e8e8e8; --muted: #9ca3af; --card: #1e2024; --term: #23262b; } }
+    .card { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+    .hole { fill: var(--ink); }
+    .grid-txt { fill: var(--muted); font-family: "JetBrains Mono", "Consolas", monospace; font-size: 9px; text-anchor: middle; }
+    .hdr-txt { fill: var(--ink); font-family: "JetBrains Mono", "Consolas", monospace; font-size: 11px; font-weight: 600; }
+    .term-box { fill: var(--term); stroke: var(--ink); stroke-width: 1.2; stroke-opacity: 0.45; rx: 8; }
+    .term-txt { fill: var(--ink); font-family: "JetBrains Mono", "Consolas", monospace; font-size: 13px; }
+    .lbl { fill: var(--muted); font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; }
+  </style>
+
+  <!-- Stacked 4 IBM 80-column punched cards (back to front) -->
+  <!-- Card 4 (back): PRINTER EQU 18 -->
+  <path d="M 88 12 L 712 12 Q 722 12 722 22 L 722 204 Q 722 214 712 214 L 74 214 Q 64 214 64 204 L 64 36 Z" class="card"/>
+  <text x="86" y="25" class="hdr-txt" xml:space="preserve">PRINTER    EQU  18</text>
+
+  <!-- Card 3: L EQU 500 -->
+  <path d="M 70 28 L 694 28 Q 704 28 704 38 L 704 220 Q 704 230 694 230 L 56 230 Q 46 230 46 220 L 46 52 Z" class="card"/>
+  <text x="68" y="41" class="hdr-txt" xml:space="preserve">L          EQU  500</text>
+
+  <!-- Card 2: * -->
+  <path d="M 52 44 L 676 44 Q 686 44 686 54 L 686 236 Q 686 246 676 246 L 38 246 Q 28 246 28 236 L 28 68 Z" class="card"/>
+  <text x="48" y="57" class="hdr-txt">*</text>
+
+  <!-- Card 1 (front): * EXAMPLE PROGRAM ... TABLE OF PRIMES -->
+  <path d="M 34 60 L 658 60 Q 668 60 668 70 L 668 252 Q 668 262 658 262 L 20 262 Q 10 262 10 252 L 10 84 Z" class="card"/>
+  <text x="28" y="74" class="hdr-txt" xml:space="preserve">* EXAMPLE PROGRAM ... TABLE OF PRIMES</text>
+
+  <!-- Column header rule & sample punch rows on Card 1 (12, 11, 0..9 zones) -->
+  <g transform="translate(24,80)">
+    <!-- Zone 12 & 11 punches for "* EXAMPLE PROGRAM ... TABLE OF PRIMES" -->
+    <g class="hole">
+      <!-- col 1 '*', col 3 'E', 5 'A', 9 'E', 14 'G', 17 'A', 24-28, 30 'A', 31 'B', 34 'E', 38 'F', 41 'R', 42 'I', 44 'E' -->
+      <rect x="2" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="24" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="46" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="57" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="68" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="79" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="90" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="112" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="123" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="134" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="145" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="156" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="167" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="178" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="200" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="211" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="222" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="255" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="266" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="277" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="288" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="310" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="321" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="343" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="354" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="365" y="2" width="4" height="8" rx="0.5"/>
+      <rect x="376" y="16" width="4" height="8" rx="0.5"/>
+      <rect x="387" y="2" width="4" height="8" rx="0.5"/>
+    </g>
+
+    <!-- Rows 0..9 printed digit grid across card (56 representative columns spaced evenly) -->
+    <g class="grid-txt">
+      <text x="310" y="38" letter-spacing="5.5">000000000000000000000000000000000000000000000000000000000</text>
+      <text x="310" y="53" letter-spacing="5.5">111111111111111111111111111111111111111111111111111111111</text>
+      <text x="310" y="68" letter-spacing="5.5">222222222222222222222222222222222222222222222222222222222</text>
+      <text x="310" y="83" letter-spacing="5.5">333333333333333333333333333333333333333333333333333333333</text>
+      <text x="310" y="98" letter-spacing="5.5">444444444444444444444444444444444444444444444444444444444</text>
+      <text x="310" y="113" letter-spacing="5.5">555555555555555555555555555555555555555555555555555555555</text>
+      <text x="310" y="128" letter-spacing="5.5">666666666666666666666666666666666666666666666666666666666</text>
+      <text x="310" y="143" letter-spacing="5.5">777777777777777777777777777777777777777777777777777777777</text>
+      <text x="310" y="158" letter-spacing="5.5">888888888888888888888888888888888888888888888888888888888</text>
+      <text x="310" y="173" letter-spacing="5.5">999999999999999999999999999999999999999999999999999999999</text>
+    </g>
+    <!-- Representative numeric zone punches -->
+    <g class="hole">
+      <rect x="2" y="90" width="4" height="8" rx="0.5"/>
+      <rect x="2" y="150" width="4" height="8" rx="0.5"/>
+      <rect x="24" y="105" width="4" height="8" rx="0.5"/>
+      <rect x="35" y="135" width="4" height="8" rx="0.5"/>
+      <rect x="46" y="45" width="4" height="8" rx="0.5"/>
+      <rect x="57" y="90" width="4" height="8" rx="0.5"/>
+      <rect x="68" y="135" width="4" height="8" rx="0.5"/>
+      <rect x="79" y="75" width="4" height="8" rx="0.5"/>
+      <rect x="90" y="105" width="4" height="8" rx="0.5"/>
+      <rect x="112" y="135" width="4" height="8" rx="0.5"/>
+      <rect x="123" y="165" width="4" height="8" rx="0.5"/>
+      <rect x="134" y="120" width="4" height="8" rx="0.5"/>
+      <rect x="145" y="135" width="4" height="8" rx="0.5"/>
+      <rect x="156" y="165" width="4" height="8" rx="0.5"/>
+      <rect x="167" y="45" width="4" height="8" rx="0.5"/>
+      <rect x="178" y="90" width="4" height="8" rx="0.5"/>
+      <rect x="200" y="75" width="4" height="8" rx="0.5"/>
+      <rect x="200" y="150" width="4" height="8" rx="0.5"/>
+      <rect x="211" y="75" width="4" height="8" rx="0.5"/>
+      <rect x="211" y="150" width="4" height="8" rx="0.5"/>
+      <rect x="222" y="75" width="4" height="8" rx="0.5"/>
+      <rect x="222" y="150" width="4" height="8" rx="0.5"/>
+      <rect x="244" y="75" width="4" height="8" rx="0.5"/>
+      <rect x="255" y="45" width="4" height="8" rx="0.5"/>
+      <rect x="266" y="60" width="4" height="8" rx="0.5"/>
+      <rect x="277" y="75" width="4" height="8" rx="0.5"/>
+      <rect x="288" y="105" width="4" height="8" rx="0.5"/>
+      <rect x="310" y="120" width="4" height="8" rx="0.5"/>
+      <rect x="321" y="120" width="4" height="8" rx="0.5"/>
+      <rect x="343" y="135" width="4" height="8" rx="0.5"/>
+      <rect x="354" y="165" width="4" height="8" rx="0.5"/>
+      <rect x="365" y="165" width="4" height="8" rx="0.5"/>
+      <rect x="376" y="90" width="4" height="8" rx="0.5"/>
+      <rect x="387" y="105" width="4" height="8" rx="0.5"/>
+      <rect x="398" y="60" width="4" height="8" rx="0.5"/>
+    </g>
+  </g>
+
+  <!-- Terminal Input Preview Box (bottom half) -->
+  <g transform="translate(170,278)">
+    <rect x="0" y="0" width="400" height="182" class="term-box"/>
+    <text x="16" y="18" class="lbl">终端输入格式示例</text>
+    <line x1="12" y1="26" x2="388" y2="26" stroke="var(--ink)" stroke-opacity="0.18" stroke-width="1"/>
+    <g class="term-txt" xml:space="preserve">
+      <text x="20" y="46">* EXAMPLE PROGRAM ... TABLE OF PRIMES</text>
+      <text x="20" y="62">*</text>
+      <text x="20" y="78">L EQU 500</text>
+      <text x="20" y="94">PRINTER EQU 18</text>
+      <text x="20" y="110">PRIME EQU -1</text>
+      <text x="20" y="126">BUF0 EQU 2000</text>
+      <text x="20" y="142">BUF1 EQU BUF0+25</text>
+      <text x="20" y="158">ORIG 3000</text>
+      <text x="20" y="174">START IOC 0(PRINTER)  /  LD1 =1-L=</text>
+    </g>
+  </g>
+</svg>

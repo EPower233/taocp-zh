@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="145" height="145">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-muted: #57606a;
+    --bg-surface: #ffffff;
+    --surface: #f6f8fa;
+    --surface-mid: #d0d7de;
+    --stroke-mid: #8c959f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --fg: #e6edf3;
+    --fg-muted: #9da7b3;
+    --bg-surface: #1b1f24;
+    --surface: #21262d;
+    --surface-mid: #2f363f;
+    --stroke-mid: #7d8590;
+    }
+  }
+  svg { color: var(--fg); fill: var(--fg); }
+</style><title>表记大小写转换的原印字母</title>
+<path fill="var(--fg)" d="M19,6h3v1h-3zM18,7h4v1h-4zM17,8h5v1h-5zM16,9h5v1h-5zM15,10h6v1h-6zM14,11h7v1h-7zM28,12h1v1h-1zM13,12h14v1h-14zM32,12h1v1h-1zM12,13h23v1h-23zM11,14h24v1h-24zM9,15h26v1h-26zM9,16h25v2h-25zM9,18h24v1h-24zM11,19h10v1h-10zM25,19h7v1h-7zM28,20h1v1h-1zM12,20h6v1h-6zM12,21h5v1h-5zM12,22h6v2h-6zM12,24h7v2h-7zM26,25h3v2h-3zM11,26h9v2h-9zM25,27h4v1h-4zM11,28h12v1h-12zM24,28h5v1h-5zM11,29h17v1h-17zM12,30h16v1h-16zM13,31h14v1h-14zM14,32h12v1h-12zM15,33h10v1h-10zM17,34h6v1h-6z" /></svg>

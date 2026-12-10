@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 390" width="420" height="390" role="img" aria-label="图 11 算法 L 的接受区域">
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #64748b;
+      --grid: #94a3b8;
+      --shade: #cbd5e1;
+      --shade-mid: #94a3b8;
+      --shade-dark: #475569;
+      --bg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e6edf3;
+        --muted: #9da7b3;
+        --grid: #475569;
+        --shade: #334155;
+        --shade-mid: #64748b;
+        --shade-dark: #cbd5e1;
+        --bg: #161b22;
+      }
+    }
+    .axis { stroke: var(--ink); fill: none; stroke-width: 1.2; }
+    .grid { stroke: var(--grid); fill: none; stroke-width: 0.9; }
+    .curve { stroke: var(--ink); fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: var(--ink); fill: none; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+    .med { stroke: var(--ink); fill: none; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    .dotted { stroke: var(--ink); fill: none; stroke-width: 1.25; stroke-dasharray: 2, 4; stroke-linecap: round; }
+    .box { stroke: var(--ink); fill: var(--bg); stroke-width: 1.25; }
+    .dot { fill: var(--ink); }
+    .serif { fill: var(--ink); font-family: 'KaTeX_Main', 'Times New Roman', Georgia, serif; }
+    .math { fill: var(--ink); font-family: 'KaTeX_Math', 'Times New Roman', Georgia, serif; font-style: italic; }
+    .txt { fill: var(--ink); font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="var(--ink)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-sm" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1.5,2 L8,5 L1.5,8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <polygon points="82,336 82,62.4 82.0,62.4 85.0,62.1 88.1,61.4 91.1,60.5 94.2,59.3 97.2,57.8 100.2,56.2 103.3,54.4 106.3,52.6 109.4,50.8 112.4,49.1 115.4,47.5 118.5,46.1 121.5,45.0 124.6,44.2 127.6,43.7 130.6,43.5 133.7,43.7 136.7,44.2 139.8,45.0 142.8,46.0 145.8,47.3 148.9,48.8 151.9,50.3 155.0,51.9 158.0,53.4 161.0,54.8 164.1,56.1 167.1,57.2 170.2,58.0 173.2,58.4 176.2,58.6 179.3,58.5 182.3,58.0 185.4,57.2 188.4,56.1 191.4,54.7 194.5,53.2 197.5,51.6 200.6,49.9 203.6,48.1 206.6,46.5 209.7,45.0 212.7,43.6 215.8,42.6 218.8,41.8 221.8,41.3 224.9,41.1 227.9,41.3 231.0,41.9 234.0,42.7 237.0,43.8 240.1,45.2 243.1,46.7 246.2,48.4 249.2,50.1 252.2,51.7 255.3,53.3 258.3,54.8 261.4,56.0 264.4,57.0 267.4,57.7 270.5,58.1 273.5,58.2 276.6,57.9 279.6,57.3 282.6,56.4 285.7,55.3 288.7,53.9 291.8,52.4 294.8,50.9 297.8,49.3 300.9,47.7 303.9,46.3 307.0,45.1 310.0,44.1 313.0,43.3 316.1,42.9 319.1,42.8 322.2,43.0 325.2,43.6 328.2,44.5 331.3,45.6 334.3,47.1 337.4,48.7 340.4,50.4 343.4,52.2 346.5,54.0 349.5,55.7 352.6,57.3 355.6,58.7 358.6,59.4 361.7,56.3 364.7,53.3 367.8,50.2 370.8,47.2" fill="var(--shade-mid)" opacity="0.62" stroke="none"/>
+  <rect x="82" y="32" width="304" height="304" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+  <line x1="82" y1="336" x2="386" y2="32" class="thin"/>
+  <line x1="82" y1="62.4" x2="386" y2="62.4" class="thin"/>
+  <line x1="264.4" y1="32" x2="264.4" y2="336" class="thin"/>
+  <text x="70" y="37" class="serif" font-size="18" text-anchor="end">1</text>
+  <text x="70" y="67.4" class="math" font-size="18" text-anchor="end">a<tspan font-style="normal">/</tspan>b</text>
+  <text x="70" y="352" class="serif" font-size="18" text-anchor="end">0</text>
+  <text x="264.4" y="360" class="math" font-size="18" text-anchor="middle">x</text>
+  <text x="46" y="228" class="math" font-size="19" text-anchor="middle">V</text>
+  <line x1="46" y1="290" x2="46" y2="242" class="med" marker-end="url(#arr)"/>
+  <line x1="128" y1="358" x2="186" y2="358" class="med" marker-end="url(#arr)"/>
+  <text x="204" y="364" class="math" font-size="19" text-anchor="middle">U</text>
+</svg>

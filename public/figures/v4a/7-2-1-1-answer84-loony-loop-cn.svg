@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="图 A-1 解开怪异环（9 步反射格雷三进制解法）">
+  <style>
+    :root {
+      --ink: #334155;
+      --wire-fill: #ffffff;
+      --band: #334155;
+      --halo: #ffffff;
+      --text: #1f2328;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #94a3b8;
+        --wire-fill: #161b22;
+        --band: #e2e8f0;
+        --halo: #161b22;
+        --text: #e6edf3;
+      }
+    }
+    .wire-outer { fill: none; stroke: var(--ink); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-inner { fill: none; stroke: var(--wire-fill); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .band-halo { fill: none; stroke: var(--halo); stroke-width: 7.2; stroke-linecap: round; }
+    .band { fill: none; stroke: var(--band); stroke-width: 4.2; stroke-linecap: round; }
+    .txt { fill: var(--text); font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+    .math { fill: var(--text); font-family: 'KaTeX_Main', 'Times New Roman', Georgia, serif; }
+  </style>
+  <g transform="translate(150.0,84.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 0:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(2, 2)</text>
+  </g>
+  <g transform="translate(450.0,84.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-outer"/><path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-inner"/>
+<path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-outer"/><path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 1:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(2, 1)</text>
+  </g>
+  <g transform="translate(750.0,84.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-outer"/><path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-inner"/>
+<path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-outer"/><path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-inner"/>
+<path d="M -28,-52 L -8,-52" class="wire-outer"/><path d="M -28,-52 L -8,-52" class="wire-inner"/>
+<path d="M -28,52 L -8,52" class="wire-outer"/><path d="M -28,52 L -8,52" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 2:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(2, 0)</text>
+  </g>
+  <g transform="translate(150.0,272.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -27,-32 L -8,-32" class="wire-outer"/><path d="M -27,-32 L -8,-32" class="wire-inner"/>
+<path d="M -27,32 L -8,32" class="wire-outer"/><path d="M -27,32 L -8,32" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 5:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(1, 2)</text>
+  </g>
+  <g transform="translate(450.0,272.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-outer"/><path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-inner"/>
+<path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-outer"/><path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-inner"/>
+<path d="M -27,-32 L -8,-32" class="wire-outer"/><path d="M -27,-32 L -8,-32" class="wire-inner"/>
+<path d="M -27,32 L -8,32" class="wire-outer"/><path d="M -27,32 L -8,32" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 4:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(1, 1)</text>
+  </g>
+  <g transform="translate(750.0,272.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-outer"/><path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-inner"/>
+<path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-outer"/><path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-inner"/>
+<path d="M -28,-52 L -8,-52" class="wire-outer"/><path d="M -28,-52 L -8,-52" class="wire-inner"/>
+<path d="M -28,52 L -8,52" class="wire-outer"/><path d="M -28,52 L -8,52" class="wire-inner"/>
+<path d="M -27,-32 L -8,-32" class="wire-outer"/><path d="M -27,-32 L -8,-32" class="wire-inner"/>
+<path d="M -27,32 L -8,32" class="wire-outer"/><path d="M -27,32 L -8,32" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 3:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(1, 0)</text>
+  </g>
+  <g transform="translate(150.0,460.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -27,-32 L -8,-32" class="wire-outer"/><path d="M -27,-32 L -8,-32" class="wire-inner"/>
+<path d="M -27,32 L -8,32" class="wire-outer"/><path d="M -27,32 L -8,32" class="wire-inner"/>
+<path d="M -28,-20.8 C -23,-21.7 -16,-22 -8,-22" class="wire-outer"/><path d="M -28,-20.8 C -23,-21.7 -16,-22 -8,-22" class="wire-inner"/>
+<path d="M -28,20.8 C -23,21.7 -16,22 -8,22" class="wire-outer"/><path d="M -28,20.8 C -23,21.7 -16,22 -8,22" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 6:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(0, 2)</text>
+  </g>
+  <g transform="translate(450.0,460.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-outer"/><path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-inner"/>
+<path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-outer"/><path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-inner"/>
+<path d="M -27,-32 L -8,-32" class="wire-outer"/><path d="M -27,-32 L -8,-32" class="wire-inner"/>
+<path d="M -27,32 L -8,32" class="wire-outer"/><path d="M -27,32 L -8,32" class="wire-inner"/>
+<path d="M -28,-20.8 C -23,-21.7 -16,-22 -8,-22" class="wire-outer"/><path d="M -28,-20.8 C -23,-21.7 -16,-22 -8,-22" class="wire-inner"/>
+<path d="M -28,20.8 C -23,21.7 -16,22 -8,22" class="wire-outer"/><path d="M -28,20.8 C -23,21.7 -16,22 -8,22" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 7:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(0, 1)</text>
+  </g>
+  <g transform="translate(750.0,460.0)">
+<path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-outer"/><path d="M -96,-52 L 96,-52 A 12,12 0 0 1 108,-40 L 108,40 A 12,12 0 0 1 96,52 L -96,52 A 12,12 0 0 1 -108,40 L -108,-40 A 12,12 0 0 1 -96,-52 Z" class="wire-inner"/>
+<path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-outer"/><path d="M -126,-12 L -104,-12 C -74,-12 -52,-44 0,-44 C 52,-44 74,-12 104,-12 L 126,-12" class="wire-inner"/>
+<path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-outer"/><path d="M -126,12 L -104,12 C -74,12 -52,44 0,44 C 52,44 74,12 104,12 L 126,12" class="wire-inner"/>
+<path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-outer"/><path d="M -27,-32 L 27,-32 A 9,9 0 0 1 36,-23 L 36,23 A 9,9 0 0 1 27,32 L -27,32 A 9,9 0 0 1 -36,23 L -36,-23 A 9,9 0 0 1 -27,-32 Z" class="wire-inner"/>
+<path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-outer"/><path d="M -126,-6 L -94,-6 C -64,-6 -44,-22 -18,-22 C 0,-22 0,-22 18,-22 C 44,-22 64,-6 94,-6 L 126,-6" class="wire-inner"/>
+<path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-outer"/><path d="M -126,6 L -94,6 C -64,6 -44,22 -18,22 C 0,22 0,22 18,22 C 44,22 64,6 94,6 L 126,6" class="wire-inner"/>
+<path d="M -126,0 L 126,0" class="wire-outer"/><path d="M -126,0 L 126,0" class="wire-inner"/>
+<path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-outer"/><path d="M -126,-12 L -126,12 M 126,-12 L 126,12" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 0 -18,-50 L -18,50 A 18,18 0 0 0 0,68" class="band"/>
+<path d="M -28,0 L -8,0" class="wire-outer"/><path d="M -28,0 L -8,0" class="wire-inner"/>
+<path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-outer"/><path d="M -28,-41.2 C -23,-42.8 -16,-43.7 -8,-44.0" class="wire-inner"/>
+<path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-outer"/><path d="M -28,41.2 C -23,42.8 -16,43.7 -8,44.0" class="wire-inner"/>
+<path d="M -28,-52 L -8,-52" class="wire-outer"/><path d="M -28,-52 L -8,-52" class="wire-inner"/>
+<path d="M -28,52 L -8,52" class="wire-outer"/><path d="M -28,52 L -8,52" class="wire-inner"/>
+<path d="M -27,-32 L -8,-32" class="wire-outer"/><path d="M -27,-32 L -8,-32" class="wire-inner"/>
+<path d="M -27,32 L -8,32" class="wire-outer"/><path d="M -27,32 L -8,32" class="wire-inner"/>
+<path d="M -28,-20.8 C -23,-21.7 -16,-22 -8,-22" class="wire-outer"/><path d="M -28,-20.8 C -23,-21.7 -16,-22 -8,-22" class="wire-inner"/>
+<path d="M -28,20.8 C -23,21.7 -16,22 -8,22" class="wire-outer"/><path d="M -28,20.8 C -23,21.7 -16,22 -8,22" class="wire-inner"/>
+<path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band-halo"/><path d="M 0,-68 A 18,18 0 0 1 18,-50 L 18,50 A 18,18 0 0 1 0,68" class="band"/>
+<text x="-72" y="84" class="txt" font-size="14" text-anchor="middle">步骤 8:</text>
+<text x="64" y="84" class="math" font-size="14" text-anchor="middle">(0, 0)</text>
+  </g>
+</svg>

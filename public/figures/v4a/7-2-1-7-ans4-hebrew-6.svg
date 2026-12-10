@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 68" width="145" height="126">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-muted: #57606a;
+    --bg-surface: #ffffff;
+    --surface: #f6f8fa;
+    --surface-mid: #d0d7de;
+    --stroke-mid: #8c959f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --fg: #e6edf3;
+    --fg-muted: #9da7b3;
+    --bg-surface: #1b1f24;
+    --surface: #21262d;
+    --surface-mid: #2f363f;
+    --stroke-mid: #7d8590;
+    }
+  }
+  svg { color: var(--fg); fill: var(--fg); }
+</style><title>答4第6处原印希伯来文字形</title>
+<path fill="var(--fg)" d="M6,5h2v1h-2zM46,5h3v1h-3zM5,6h4v2h-4zM45,6h5v2h-5zM5,8h5v1h-5zM44,8h6v1h-6zM4,9h6v1h-6zM44,9h7v1h-7zM52,9h2v1h-2zM58,9h8v1h-8zM44,10h24v1h-24zM4,10h9v1h-9zM15,10h16v1h-16zM44,11h26v1h-26zM44,12h27v1h-27zM4,11h28v5h-28zM43,13h28v3h-28zM43,16h27v2h-27zM4,16h29v2h-29zM5,18h29v3h-29zM43,18h26v4h-26zM6,21h29v2h-29zM44,22h25v1h-25zM44,23h2v1h-2zM25,23h11v1h-11zM7,23h17v1h-17zM62,23h7v2h-7zM27,24h9v1h-9zM29,25h7v1h-7zM63,25h5v2h-5zM30,26h6v1h-6zM31,27h5v1h-5zM63,27h6v2h-6zM32,28h5v1h-5zM63,29h7v1h-7zM63,30h8v1h-8zM63,31h9v1h-9zM63,32h10v1h-10zM62,33h11v1h-11zM33,29h4v6h-4zM62,34h12v3h-12zM33,35h5v2h-5zM33,37h4v1h-4zM64,37h11v1h-11zM65,38h10v1h-10zM66,39h9v1h-9zM67,40h8v1h-8zM32,38h5v4h-5zM68,41h7v1h-7zM69,42h6v1h-6zM32,42h4v1h-4zM31,43h5v2h-5zM70,43h5v3h-5zM30,45h6v1h-6zM70,46h4v1h-4zM29,46h7v1h-7zM28,47h8v1h-8zM68,47h6v1h-6zM66,48h7v1h-7zM27,48h8v2h-8zM61,49h12v1h-12zM58,49h2v1h-2zM26,50h8v1h-8zM47,50h25v1h-25zM25,51h9v1h-9zM43,51h28v2h-28zM24,52h10v1h-10zM23,53h10v1h-10zM42,53h27v2h-27zM22,54h11v1h-11zM42,55h26v1h-26zM22,55h10v2h-10zM42,56h25v1h-25zM42,57h24v1h-24zM22,57h9v2h-9zM42,58h23v1h-23zM22,59h8v1h-8zM42,59h21v1h-21zM43,60h18v1h-18zM21,60h8v1h-8zM43,61h16v1h-16zM21,61h7v1h-7zM22,62h6v1h-6zM45,62h3v1h-3zM23,63h3v1h-3z" /></svg>
