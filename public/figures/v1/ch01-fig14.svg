@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="740" height="320" role="img" aria-label="图 14 算法 P 流程图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="680" height="294" role="img" aria-label="图 14 算法 P 流程图">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="var(--ink, #1a1a1a)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

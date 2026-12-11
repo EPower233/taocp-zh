@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 468" width="740" height="468" role="img" aria-label="图 15 程序 P 的前面几行，上图为穿孔卡片，下图为终端设备上的输入">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 468" width="680" height="430" role="img" aria-label="图 15 程序 P 的前面几行，上图为穿孔卡片，下图为终端设备上的输入">
   <style>
     :root { --ink: #1a1a1a; --muted: #6b7280; --card: #ffffff; --term: #f6f8fa; }
     @media (prefers-color-scheme: dark) { :root { --ink: #e8e8e8; --muted: #9ca3af; --card: #1e2024; --term: #23262b; } }

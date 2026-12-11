@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="图6-43编译器查找25个变量名称的次数">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="680" height="408" role="img" aria-label="图6-43编译器查找25个变量名称的次数">
 <style>
   :root {
     --fg: #1f2328;

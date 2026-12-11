@@ -1,6 +1,13 @@
 /* Critical for embedded SVG @media (prefers-color-scheme: dark) to follow manual site theme toggle */
 html {
   color-scheme: light;
+  --taocp-body-size: 16px;
+}
+
+@media (min-width: 768px) {
+  html {
+    --taocp-body-size: 16.5px;
+  }
 }
 
 html.dark {
@@ -9,21 +16,29 @@ html.dark {
 
 .vp-doc img[src$='.svg'] {
   display: block;
-  margin: 1rem auto;
+  margin: 1.75rem auto;
   max-width: 100%;
-  max-height: 75vh;
+  max-height: 70vh;
   width: auto;
   height: auto;
 }
 
 .vp-doc img:not([src$='.svg']) {
   display: block;
-  margin: 1rem auto;
+  margin: 1.75rem auto;
   max-width: 100%;
-  max-height: 75vh;
+  max-height: 70vh;
   width: auto;
   height: auto;
   border-radius: 6px;
+}
+
+.vp-doc p.book-figure {
+  margin: 1.75rem 0;
+}
+
+.vp-doc p.book-figure > img {
+  margin: 0 auto;
 }
 
 html.dark .vp-doc img:not([src$='.svg']):not(.taocp-diagram-raster) {
@@ -78,8 +93,8 @@ html.dark .vp-doc img.taocp-diagram-raster {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem 1.25rem;
-  margin: 1rem 0;
+  gap: 0.85rem 1.5rem;
+  margin: 1.75rem 0;
 }
 
 .vp-doc p.book-figure--row > img,
@@ -102,7 +117,9 @@ html.dark .vp-doc img.taocp-diagram-raster {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-block: 0.25em;
+  margin: 1.45rem 0;
+  padding-block: 0.35em;
+  letter-spacing: 0;
 }
 
 .vp-doc .katex-display > .katex {
@@ -134,13 +151,19 @@ html.dark .vp-doc img.taocp-diagram-raster {
   overflow-x: auto;
   overflow-y: hidden;
   vertical-align: middle;
-  padding-inline: 0.1em;
+  padding-inline: 0.14em;
+  letter-spacing: 0;
+}
+
+.vp-doc :not(pre) > code {
+  letter-spacing: 0;
+  margin-inline: 1px;
 }
 
 /* Native bordered + zebra-striped table container */
 .vp-doc .book-table {
   max-width: 100%;
-  margin: 20px 0;
+  margin: 1.65rem 0;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }
@@ -174,8 +197,9 @@ html.dark .vp-doc img.taocp-diagram-raster {
 
 .vp-doc .book-table :is(th, td) {
   min-width: 0;
-  padding: 6px 12px;
-  font-size: 1rem;
+  padding: 8px 14px;
+  font-size: var(--taocp-body-size, 1rem);
+  line-height: 1.65;
   border: 1px solid var(--vp-c-divider);
   vertical-align: middle;
   white-space: normal;
@@ -324,14 +348,14 @@ html.dark .vp-doc tr[style*="background:#fff"] {
 
 /* Algorithm step-by-step trace tables (e.g. TAOCP Table 1): keep native bordered Markdown look */
 .vp-doc .taocp-trace .book-table th {
-  font-size: 1rem;
+  font-size: var(--taocp-body-size, 1rem);
   white-space: nowrap;
 }
 
 .vp-doc .taocp-trace .book-table tbody td {
-  font-size: 1rem;
+  font-size: var(--taocp-body-size, 1rem);
   padding: 5px 10px;
-  line-height: 1.4;
+  line-height: 1.45;
   vertical-align: middle;
 }
 
@@ -457,8 +481,8 @@ html.dark .vp-doc tr[style*="background:#fff"] {
   border-collapse: collapse;
   width: auto;
   margin: 0 auto;
-  font-size: 1rem;
-  line-height: 1.4;
+  font-size: var(--taocp-body-size, 1rem);
+  line-height: 1.45;
 }
 
 .vp-doc .taocp-mix-table tr {
@@ -469,7 +493,7 @@ html.dark .vp-doc tr[style*="background:#fff"] {
 .vp-doc .taocp-mix-table :is(th, td) {
   border: none;
   padding: 3px 6px;
-  font-size: 1rem;
+  font-size: var(--taocp-body-size, 1rem);
   vertical-align: middle;
   background: transparent;
 }
@@ -539,10 +563,15 @@ html.dark .vp-doc tr[style*="background:#fff"] {
   padding: 0;
 }
 
-/* Match fenced code block font size to body text (1rem) */
+/* Match fenced code block font size to body text */
+.vp-doc div[class*="language-"] {
+  margin: 1.5rem 0;
+}
+
 .vp-doc div[class*="language-"] pre,
 .vp-doc div[class*="language-"] code {
-  font-size: 1rem;
+  font-size: var(--taocp-body-size, 1rem);
+  letter-spacing: 0;
 }
 
 /* Knuth TAOCP exercise difficulty rating pill with hover tooltip */
@@ -576,12 +605,19 @@ html.dark .vp-doc tr[style*="background:#fff"] {
 .vp-doc h3:has(.taocp-rating),
 .vp-doc h3:has(.taocp-ans-link) {
   font-size: 1.08rem;
-  margin-top: 26px;
-  margin-bottom: 8px;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.vp-doc h3:has(.taocp-rating) ~ h3:has(.taocp-rating),
+.vp-doc h3:has(.taocp-ans-link) ~ h3:has(.taocp-ans-link) {
+  margin-top: 2.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px dashed var(--vp-c-divider);
 }
 
 .vp-doc h3:has(.taocp-rating) .taocp-ans-link,
@@ -594,15 +630,16 @@ html.dark .vp-doc tr[style*="background:#fff"] {
 .vp-doc .book-table--mixal {
   background: var(--vp-code-block-bg);
   border-radius: 8px;
-  padding: 12px 16px;
+  padding: 15px 18px;
+  letter-spacing: 0;
 }
 
 .vp-doc .book-table--mixal > table {
   margin: 0;
   border-top: none;
   border-bottom: none;
-  font-size: 0.92em;
-  line-height: 1.55;
+  font-size: 0.94em;
+  line-height: 1.65;
 }
 
 .vp-doc .book-table--mixal thead tr {
@@ -772,10 +809,11 @@ html.dark .vp-doc tr[style*="background:#fff"] {
 
 .vp-doc .book-table--mixal-comment td:last-child {
   font-family: var(--vp-font-family-base);
-  font-size: 1rem;
+  font-size: var(--taocp-body-size, 1rem);
   white-space: normal;
   min-width: 14em;
   padding-left: 12px;
+  letter-spacing: 0.015em;
 }
 
 .vp-doc .book-table--mixal-comment td:last-child strong {
@@ -817,24 +855,91 @@ html.dark .vp-doc tr[style*="background:#fff"] {
   margin: 0 1px;
 }
 
-/* Gentle breathing room for dense CJK + inline math prose */
-.vp-doc p {
-  line-height: 1.85;
+/* Online-reading CJK typography rhythm: generous line-height, subtle tracking & clear paragraph/list breaks */
+.vp-doc h1 {
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.01em;
 }
 
-/* Match callout boxes (algorithms/theorems) and blockquotes to body font size */
+.vp-doc h2 {
+  margin: 3.2rem 0 1.25rem;
+  padding-top: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+.vp-doc h3 {
+  margin: 2.25rem 0 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+.vp-doc p {
+  font-size: var(--taocp-body-size, 1rem);
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  margin: 1.3em 0;
+}
+
+.vp-doc :is(ul, ol) {
+  margin: 1.2em 0;
+  padding-left: 1.55em;
+}
+
+.vp-doc li {
+  font-size: var(--taocp-body-size, 1rem);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  margin: 0.55em 0;
+}
+
+.vp-doc li > p {
+  margin: 0.65em 0;
+}
+
+.vp-doc .taocp-rating,
+.vp-doc .taocp-isa-meta,
+.vp-doc .taocp-mix-table {
+  letter-spacing: 0;
+}
+
+/* Match callout boxes (algorithms/theorems) and blockquotes to body font size with airy spacing */
+.vp-doc .custom-block {
+  margin: 1.85rem 0;
+  padding: 1.2rem 1.45rem;
+  border-radius: 10px;
+}
+
 .vp-doc .custom-block,
 .vp-doc .custom-block p,
 .vp-doc .custom-block li,
 .vp-doc blockquote,
 .vp-doc blockquote p,
 .vp-doc blockquote li {
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: var(--taocp-body-size, 1rem);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc .custom-block p {
+  margin: 0.85em 0;
+}
+
+.vp-doc .custom-block li {
+  margin: 0.55em 0;
 }
 
 .vp-doc .custom-block .custom-block-title {
-  font-size: 1.02rem;
+  font-size: 1.04rem;
+  margin-bottom: 0.7rem;
+  letter-spacing: 0.01em;
+}
+
+.vp-doc blockquote {
+  margin: 1.6rem 0;
+  padding: 0.45rem 0 0.45rem 1.3rem;
+}
+
+.vp-doc blockquote p {
+  margin: 0.75em 0;
 }
 
 /* Keep long book titles within the navbar's title column. */
@@ -877,15 +982,19 @@ html.dark .vp-doc tr[style*="background:#fff"] {
 
 /* Styled Markdown-parsed figure captions (<div class="figure-caption">\n\n...\n\n</div>) */
 .vp-doc .figure-caption {
-  margin: -0.25rem auto 1.25rem;
+  margin: -0.95rem auto 1.9rem;
+  max-width: 92%;
   text-align: center;
-  font-size: 0.9em;
-  line-height: 1.6;
+  font-size: 0.92em;
+  line-height: 1.7;
+  letter-spacing: 0.015em;
   color: var(--vp-c-text-2);
 }
 
 .vp-doc .figure-caption > p {
   margin: 0;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .vp-doc small {

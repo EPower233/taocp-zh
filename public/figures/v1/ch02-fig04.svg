@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 170" width="780" height="170" role="img" aria-label="图 4 多次插入和删除后的存储格局示例">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 170" width="680" height="148" role="img" aria-label="图 4 多次插入和删除后的存储格局示例">
   <style>
     :root {
       --ink: #1e293b;

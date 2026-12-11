@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 74" width="740" height="74" role="img" aria-label="存储布局：A、B、C 三类保留块分布">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 74" width="680" height="68" role="img" aria-label="存储布局：A、B、C 三类保留块分布">
   <style>
     :root {
       --ink: #1e293b;

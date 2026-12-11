@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 96" width="680" height="96" role="img" aria-label="队列内存区段 A–B 与 C–D 为有效数据，B–C 为空">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 96" width="448" height="63" role="img" aria-label="队列内存区段 A–B 与 C–D 为有效数据，B–C 为空">
   <style>
     :root {
       --ink: #1e293b;
