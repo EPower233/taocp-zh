@@ -370,6 +370,11 @@
   border-top: 0;
 }
 
+/* Keep all three comparator stages at their original scale as the sidebar opens. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vp-doc .book-table .comparison-network td:not([rowspan]) { padding-inline: 2px !important }
+}
+
 .vp-doc .book-table--board :is(th, td) {
   min-width: var(--square) !important;
   height: var(--square) !important;

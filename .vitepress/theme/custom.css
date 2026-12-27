@@ -86,6 +86,15 @@ html[data-book-width="compact"] { --book-measure: 644px }
 }
 
 .VPNavBar > .wrapper > .container > .title { min-width: 0; flex-shrink: 1 }
+/* The theme leaves the toolbar's end padding transparent on tablets.
+   Cover that strip so the article cannot show through when scrolling. */
+@media (min-width: 960px) and (max-width: 1279px) {
+  .Layout .VPNavBar.has-sidebar .content-body {
+    margin-inline-end: -32px;
+    padding-inline-end: 32px;
+    pointer-events: auto;
+  }
+}
 @media (min-width: 768px) and (max-width: 1220px) {
   .VPNavBar .VPNavBarMenuLink .volume-detail {
     position: absolute;
