@@ -94,7 +94,7 @@ $$
 <a id="eq-3-5-6"></a>
 
 $$
-\Pr(X_nX_{n+1}\cdots X_{n+k-1}=x_1x_2\cdots x_k)=1/b^k,\tag{6}
+\Pr(X_nX_{n+1}\cdots X_{n+k-1}=x_1x_2\cdots x_k)=\frac{1}{b^k},\tag{6}
 $$
 
 则这个序列称为 $k$ 分布的。
@@ -102,7 +102,7 @@ $$
 由这一定义显然有：如果 $U_0,U_1,\ldots$ 是 $k$ 分布的 $[0..1)$ 序列，则 $\lfloor bU_0\rfloor,\lfloor bU_1\rfloor,\ldots$ 是 $k$ 分布的 $b$ 进制序列。(如果置 $u_j=x_j/b$，$v_j=(x_j+1)/b$，$X_n=\lfloor bU_n\rfloor$，则[式 (5)](#eq-3-5-5) 变成[式 (6)](#eq-3-5-6).) 此外，如果 $k>1$，则每个 $k$ 分布的 $b$ 进制序列也是 $(k-1)$ 分布的，因为 $b$ 进制数 $x_1\cdots x_{k-1}0$，$x_1\cdots x_{k-1}1$，$\ldots$，$x_1\cdots x_{k-1}(b-1)$ 的概率相加，得到
 
 $$
-\Pr(X_n\cdots X_{n+k-2}=x_1\cdots x_{k-1})=1/b^{k-1}.
+\Pr(X_n\cdots X_{n+k-2}=x_1\cdots x_{k-1})=\frac{1}{b^{k-1}}.
 $$
 
 （不相交事件的概率是可加的，见[习题 5](#ex-3-5-5).）因此，像定义 C 一样，可以很自然地说一个 $b$ 进制序列是 $\infty$ 分布的。
@@ -153,7 +153,7 @@ $$
 > 如果序列 $\lfloor bU_0\rfloor,\lfloor bU_1\rfloor,\ldots$ 是 $k$ 分布的，则根据概率的可加性，只要每个 $u_j$ 和 $v_j$ 都是以 $b$ 为分母的有理数，那么[式 (5)](#eq-3-5-5) 就成立。现在，$u_j$ 和 $v_j$ 为任意实数，并令 $u_j'$ 和 $v_j'$ 为以 $b$ 为分母的有理数，使得
 >
 > $$
-> u_j'\le u_j<u_j'+1/b,\qquad v_j'\le v_j<v_j'+1/b.
+> u_j'\le u_j<u_j'+\frac{1}{b},\qquad v_j'\le v_j<v_j'+\frac{1}{b}.
 > $$
 
 令 $S(n)$ 为陈述 $u_1\le U_n<v_1,\ldots,u_k\le U_{n+k-1}<v_k$。我们有
@@ -215,7 +215,7 @@ $$
 <a id="eq-3-5-10"></a>
 
 $$
-\Pr(U_{n+p_1-1}<U_{n+p_2-1}<\cdots<U_{n+p_k-1})=1/k!.\tag{10}
+\Pr(U_{n+p_1-1}<U_{n+p_2-1}<\cdots<U_{n+p_k-1})=\frac{1}{k!}.\tag{10}
 $$
 
 为此，假定序列 $\langle U_n\rangle$ 是 $k$ 分布的，并设
@@ -622,7 +622,7 @@ $$
 <a id="eq-3-5-31"></a>
 
 $$
-|\nu(n)/n-2^{-r}|\le1/n.\tag{31}
+\left|\frac{\nu(n)}{n}-2^{-r}\right|\le\frac{1}{n}.\tag{31}
 $$
 
 **证明。** 由于 $\nu(n)$ 是满足 $k\bmod2^r=(b_r\cdots b_1)_2$ 的 $k$ 的个数，因而当 $\lfloor n/2^r\rfloor=t$ 时，我们有 $\nu(n)=t$ 或 $t+1$。因此，$|\nu(n)-n/2^r|\le1$. ∎
@@ -754,13 +754,13 @@ $$
 现在，如果实数 $x$ 的二进制展开式 $(0.X_0X_1\cdots)_2$ 对应于非 1 分布的无穷序列 $\langle X_{s_n}\rangle\mathcal R$，用 $\nu(r)$ 表示该序列的前 $r$ 个元素中 1 的个数，则存在 $\epsilon>0$ 和无穷多个 $r$，使得
 
 $$
-|\nu(r)/r-\tfrac12|\ge\epsilon,
+\left|\frac{\nu(r)}{r}-\tfrac12\right|\ge\epsilon,
 $$
 
 这意味对于所有的 $r$，$x$ 在 $B^*(r,\epsilon)$ 中。于是，我们最终证得
 
 $$
-N(\mathcal R,\mathcal S)=\bigcup_{t\ge2}\bigcap_{r\ge1}B^*(r,1/t).
+N(\mathcal R,\mathcal S)=\bigcup_{t\ge2}\bigcap_{r\ge1}B^*\left(r,\frac{1}{t}\right).
 $$
 
 而根据[式 (34)](#eq-3-5-34)，对于所有的 $t$，$\bigcap_{r\ge1}B^*(r,1/t)$ 的测度为 0。因此，$N(\mathcal R,\mathcal S)$ 的测度为 0. ∎
@@ -780,7 +780,7 @@ $$
 <a id="eq-3-5-35"></a>
 
 $$
-\Pr(S(n))\approx p,\qquad\text{如果 }|\nu(N)/N-p|\le1/\sqrt N,\tag{35}
+\Pr(S(n))\approx p,\qquad\text{如果 }\left|\frac{\nu(N)}{N}-p\right|\le\frac{1}{\sqrt N},\tag{35}
 $$
 
 其中 $\nu(n)$ 是出现在本节开始处定义 A 中的量。如果对于所有的 $b$ 进制数 $x_1x_2\cdots x_k$,
@@ -788,7 +788,7 @@ $$
 <a id="eq-3-5-36"></a>
 
 $$
-\Pr(X_nX_{n+1}\cdots X_{n+k-1}=x_1x_2\cdots x_k)\approx1/b^k,\tag{36}
+\Pr(X_nX_{n+1}\cdots X_{n+k-1}=x_1x_2\cdots x_k)\approx\frac{1}{b^k},\tag{36}
 $$
 
 则上面的序列可以称为“$k$ 分布”。（与定义 D 比较。不幸的是，根据这个新定义，一个序列有可能不是 $(k-1)$ 分布的，同时却是 $k$ 分布的。）
@@ -1192,7 +1192,7 @@ $$
 证明 $\infty$ 分布序列在如下意义下通过“游程检验”：如果 $f(0)=0$，并且对于 $n\ge1$，$f(n)$ 为使得 $U_{m-1}>U_m$ 的最小整数 $m>f(n-1)$，则
 
 $$
-\Pr(f(n)-f(n-1)=k)=2k/(k+1)!-2(k+1)/(k+2)!.
+\Pr(f(n)-f(n-1)=k)=\frac{2k}{(k+1)!}-\frac{2(k+1)}{(k+2)!}.
 $$
 
 <a id="ex-3-5-15"></a>
@@ -1347,7 +1347,7 @@ $$
 设 $X_0,X_1,\ldots$ 是 $(2k)$ 分布的二进制序列。证明
 
 $$
-\overline{\Pr}(X_{2n}=0)\le\frac12+\binom{2k-1}k\big/2^{2k}.
+\overline{\Pr}(X_{2n}=0)\le\frac12+\frac{\displaystyle\binom{2k-1}k}{2^{2k}}.
 $$
 
 <a id="ex-3-5-30"></a>
@@ -1357,7 +1357,7 @@ $$
 构造一个 $(2k)$ 分布的二进制序列，要求
 
 $$
-\Pr(X_{2n}=0)=\frac12+\binom{2k-1}k\big/2^{2k},
+\Pr(X_{2n}=0)=\frac12+\frac{\displaystyle\binom{2k-1}k}{2^{2k}},
 $$
 
 （因而，上一题中的不等式是最好的。）
@@ -1449,7 +1449,7 @@ $$
 （逐对独立性）(a) 设 $X_1,\ldots,X_n$ 是随机变量，对于 $1\le j\le n$ 具有均值 $\mu=\operatorname E X_j$，方差 $\sigma^2=\operatorname E X_j^2-(\operatorname E X_j)^2$。在附加的假定“只要 $i\ne j$，就有 $\operatorname E(X_iX_j)=(\operatorname E X_i)(\operatorname E X_j)$”下，证明切比雪夫不等式
 
 $$
-\Pr((X_1+\cdots+X_n-n\mu)^2\ge tn\sigma^2)\le1/t.
+\Pr((X_1+\cdots+X_n-n\mu)^2\ge tn\sigma^2)\le\frac{1}{t}.
 $$
 
 (b) 设 $B$ 是一个随机的 $k\times R$ 二元矩阵。证明：如果 $c$ 和 $c'$ 是固定的非零 $k$ 位向量，满足 $c\ne c'$，则向量 $cB$ 和 $c'B$ 是独立、随机的 $R$ 位向量（模 2）。

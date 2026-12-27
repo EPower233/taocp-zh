@@ -4,6 +4,9 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { DomUtils, parseDocument } from 'htmlparser2'
+import { renderToString } from 'katex'
+import { normalizeFloorPaths } from './math-svg.mjs'
 import { bookRendering, partsOf } from './reading-build.mjs'
 import { paperTables } from './paper-tables.mjs'
 import { buildSearch } from './search/build.mjs'
@@ -18,6 +21,41 @@ function scratch(t) {
 }
 
 const body = '<p>' + '甲乙丙丁'.repeat(1900) + '</p>\n'
+
+test('tall floor signs have complete paths without empty moveto commands', () => {
+  const tex = String.raw`\left\lfloor\frac{\begin{gathered}1\\2\\3\\4\end{gathered}}{5}\right\rfloor`
+  const html = normalizeFloorPaths(renderToString(tex, { displayMode: true, output: 'html' }))
+  const strokes = [...html.matchAll(/<path d="([^"]+)"/g)]
+  assert.equal(strokes.length, 2)
+  for (const [, d] of strokes) {
+    assert.doesNotMatch(d, /M\s*M/)
+    assert.match(d, /^M.+z\s+M.+z$/)
+  }
+  assert.equal(normalizeFloorPaths(html), html)
+  assert.equal(normalizeFloorPaths('<span>MM319</span>'), '<span>MM319</span>')
+})
+
+test('the factorial bounds have a fraction on each side of the first product in both rows', () => {
+  const source = readFileSync(new URL('../volume1/answers/1-2-5.md', import.meta.url), 'utf8')
+  const answer = source.split('id="ans-1-2-5-24"')[1].split('id="ans-1-2-5-25"')[0]
+  const math = renderToString(answer.split('$$')[1], { displayMode: true, output: 'mathml' })
+  const tree = parseDocument(math, { xmlMode: true })
+  const rows = DomUtils.findAll(el => el.name === 'mtr', tree.children)
+  // Check the mathematical grouping independently of TeX spacing and line wrapping.
+  const term = el => {
+    if (el.type === 'text') return el.data
+    if (el.name === 'msup') return term(el.children[0]) + '^{' + term(el.children[1]) + '}'
+    return el.children.map(term).join('')
+  }
+  const runs = rows.map(row => DomUtils.findAll(
+    el => el.name === 'mfrac' || el.name === 'munderover', row.children
+  ).map(el => [el.name, ...el.children.map(term)]))
+  const product = ['munderover', '∏', 'k=1', 'n−1']
+  assert.deepEqual(runs, [
+    [['mfrac', 'n^{n}', 'n!'], product, ['mfrac', '(k+1)^{k}', 'k^{k}'], product],
+    [['mfrac', 'n!', 'n^{n+1}'], product, ['mfrac', 'k^{k+1}', '(k+1)^{k+1}'], product],
+  ])
+})
 
 test('paper tables retain every data cell once and repeat only the row keys', () => {
   const fields = (row, count) =>

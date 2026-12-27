@@ -226,8 +226,8 @@ $$
 <a id="eq-6-1-8"></a>
 
 $$
-p_1=c/1,\quad p_2=c/2,\quad\ldots,\quad p_N=c/N,\qquad
-\text{其中 }c=1/H_N.\tag{8}
+p_1=\frac{c}{1},\quad p_2=\frac{c}{2},\quad\ldots,\quad p_N=\frac{c}{N},\qquad
+\text{其中 }c=\frac{1}{H_N}.\tag{8}
 $$
 
 这个分布是由乔治·齐普夫普及的，他观察到，在自然语言的文本中，第 $n$ 个最常见单词的出现频率近似与 $1/n$ 成正比。[*The Psycho-Biology of Language* (Boston, Mass.: Houghton Mifflin, 1935); *Human Behavior and the Principle of Least Effort* (Reading, Mass.: Addison-Wesley, 1949).] 他发现，在按照人口递减顺序对城市进行排列时，人口普查表中也存在同一现象。如果一个表中键的频率符合齐普夫定律，则立即得到
@@ -235,7 +235,7 @@ $$
 <a id="eq-6-1-9"></a>
 
 $$
-\bar C_N=N/H_N.\tag{9}
+\bar C_N=\frac{N}{H_N}.\tag{9}
 $$
 
 <a id="pdf-318"></a>
@@ -266,7 +266,7 @@ $$
 <a id="eq-6-1-12"></a>
 
 $$
-c=1/N^\theta,\qquad
+c=\frac{1}{N^\theta},\qquad
 \theta=\frac{\log0.80}{\log0.20}\approx0.1386,\tag{12}
 $$
 
@@ -275,8 +275,8 @@ $$
 <a id="eq-6-1-13"></a>
 
 $$
-p_1=c/1^{1-\theta},\quad p_2=c/2^{1-\theta},\quad\ldots,\quad p_N=c/N^{1-\theta},
-\qquad\text{其中 }c=1/H_N^{(1-\theta)}.\tag{13}
+p_1=\frac{c}{1^{1-\theta}},\quad p_2=\frac{c}{2^{1-\theta}},\quad\ldots,\quad p_N=\frac{c}{N^{1-\theta}},
+\qquad\text{其中 }c=\frac{1}{H_N^{(1-\theta)}}.\tag{13}
 $$
 
 与前面一样，其中 $\theta=\log0.80/\log0.20$，且 $H_N^{(s)}$ 是第 $N$ 个 $s$ 阶调和数，即 $1^{-s}+2^{-s}+\cdots+N^{-s}$。注意，这个概率分布非常类似于齐普夫定律 [(8)](#eq-6-1-8)。当 $\theta$ 从 1 变到 0 时，这些概率由均匀分布变为齐普夫分布。将[(3)](#eq-6-1-3) 应用于 [(13)](#eq-6-1-13) 将得到
@@ -284,7 +284,7 @@ $$
 <a id="eq-6-1-14"></a>
 
 $$
-\bar C_N=H_N^{(-\theta)}/H_N^{(1-\theta)}
+\bar C_N=\frac{H_N^{(-\theta)}}{H_N^{(1-\theta)}}
 =\frac{\theta N}{\theta+1}+O(N^{1-\theta})\approx0.122N.\tag{14}
 $$
 
@@ -295,7 +295,7 @@ $$
 <a id="eq-6-1-15"></a>
 
 $$
-\bar C_N=H_N^{(-\theta)}/H_N^{(1-\theta)}
+\bar C_N=\frac{H_N^{(-\theta)}}{H_N^{(1-\theta)}}
 =\frac{N^{1+\theta}}{(1+\theta)\zeta(1-\theta)}+O(N^{1+2\theta})\tag{15}
 $$
 
@@ -352,7 +352,7 @@ $$
 &=\frac12+c\sum_{i=1}^N(H_{N+i}-H_i)
 =\frac12+c\sum_{i=1}^{2N}H_i-2c\sum_{i=1}^NH_i\\
 &=\frac12+c\bigl((2N+1)H_{2N}-2N-2(N+1)H_N+2N\bigr)\\
-&=\frac12+c\bigl(N\ln4-\ln N+O(1)\bigr)\approx2N/\lg N,
+&=\frac12+c\bigl(N\ln4-\ln N+O(1)\bigr)\approx\frac{2N}{\lg N},
 \end{aligned}\tag{18}
 $$
 
@@ -396,7 +396,7 @@ $$
 > <a id="eq-6-1-20"></a>
 >
 > $$
-> p_1/L_1\ge p_2/L_2\ge\cdots\ge p_N/L_N.\tag{20}
+> \frac{p_1}{L_1}\ge \frac{p_2}{L_2}\ge\cdots\ge \frac{p_N}{L_N}.\tag{20}
 > $$
 
 换句话说，对于 $\{1,2,\ldots,N\}$ 的所有排列 $a_1a_2\ldots a_N$，当且仅当 [(20)](#eq-6-1-20) 成立时，$p_{a_1}L_{a_1}+p_{a_2}(L_{a_1}+L_{a_2})+\cdots+p_{a_N}(L_{a_1}+\cdots+L_{a_N})$ 的最小值等于 [(19)](#eq-6-1-19)。
@@ -427,7 +427,7 @@ $$
 <a id="eq-6-1-21"></a>
 
 $$
-p_i(\epsilon)=p_i+\epsilon^i-(\epsilon^1+\epsilon^2+\cdots+\epsilon^N)/N\tag{21}
+p_i(\epsilon)=p_i+\epsilon^i-\frac{\epsilon^1+\epsilon^2+\cdots+\epsilon^N}{N}\tag{21}
 $$
 
 代替每个概率 $p_i$，其中 $\epsilon$ 是一个极小的正数。当 $\epsilon$ 足够小时，除非 $x_1=y_1,\ldots,x_N=y_N$，否则永远不会有 $x_1p_1(\epsilon)+\cdots+x_Np_N(\epsilon)=y_1p_1(\epsilon)+\cdots+y_Np_N(\epsilon)$。具体来说，[(20)](#eq-6-1-20) 中的等式不会成立。现在考虑记录的 $N!$ 个排列，其中至少有一个是最优的，我们知道它满足 [(20)](#eq-6-1-20)。但由于等式不成立，所以只有一个排列满足 [(20)](#eq-6-1-20)。因此，当表中记录的概率为 $p_i(\epsilon)$ 时，只要 $\epsilon$ 足够小，[(20)](#eq-6-1-20) 就唯一地刻画了这些记录的最优排列。根据连续性，当 $\epsilon$ 被设置为 0 时，同一排列也必然是最优的。（在与组合最优化有关的问题中，这种“平局决胜”式的证明通常是有用的。）　∎

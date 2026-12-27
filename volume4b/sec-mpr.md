@@ -146,8 +146,8 @@ $$
 <a id="eq-mpr-13"></a>
 
 $$
-\mathrm E(X\mid Y)(\omega)=\sum_{\omega'\in\Omega}X(\omega')\Pr(\omega')
-[Y(\omega')=Y(\omega)]\big/\Pr\bigl(Y=Y(\omega)\bigr).\tag{13}
+\mathrm E(X\mid Y)(\omega)=\sum_{\omega'\in\Omega}\frac{X(\omega')\Pr(\omega')
+[Y(\omega')=Y(\omega)]}{\Pr\bigl(Y=Y(\omega)\bigr)}.\tag{13}
 $$
 
 类似地，$\mathrm E(X\mid Y_1,\ldots,Y_r)$ 对使 $Y_j(\omega')=Y_j(\omega)$ ($1\leq j\leq r$) 的事件取平均。
@@ -176,7 +176,7 @@ $$
 <a id="eq-mpr-15"></a>
 
 $$
-\Pr(X\in S)\leq\mathrm E\,f(X)/s,\tag{15}
+\Pr(X\in S)\leq\frac{\mathrm E\,f(X)}{s},\tag{15}
 $$
 
 **只要 $\Pr(X\in S)$ 和 $\mathrm E\,f(X)$ 都存在。** 例如，取 $f(x)=|x|$，就有
@@ -184,7 +184,7 @@ $$
 <a id="eq-mpr-16"></a>
 
 $$
-\Pr(|X|\geq m)\leq\mathrm E\,|X|/m,\tag{16}
+\Pr(|X|\geq m)\leq\frac{\mathrm E\,|X|}{m},\tag{16}
 $$
 
 其中 $m>0$。证明简单得出奇，因为显然有
@@ -200,7 +200,7 @@ $$
 <a id="eq-mpr-18"></a>
 
 $$
-\Pr\bigl(|X-\mathrm E\,X|\geq r\bigr)\leq\operatorname{var}(X)/r^2.\tag{18}
+\Pr\bigl(|X-\mathrm E\,X|\geq r\bigr)\leq\frac{\operatorname{var}(X)}{r^2}.\tag{18}
 $$
 
 情形 $f(x)=e^{ax}$ 也极为有用。
@@ -234,7 +234,7 @@ $$
 <a id="eq-mpr-22"></a>
 
 $$
-\Pr(X>0)\geq(\mathrm E\,X)^2/(\mathrm E\,X^2).\qquad\text{(“二阶矩原理”)}\tag{22}
+\Pr(X>0)\geq\frac{(\mathrm E\,X)^2}{\mathrm E\,X^2}.\qquad\text{(“二阶矩原理”)}\tag{22}
 $$
 
 式 [(21)](#eq-mpr-21) 是显然的。如果 $p_k$ 是 $X=k$ 的概率，左边就是 $p_1+p_2+p_3+\cdots$，而右边等于 $p_1+2p_2+3p_3+\cdots$。
@@ -249,7 +249,7 @@ $$
 \begin{aligned}
 \mathrm E\,X^2&=\mathrm E(X^2\mid X>0)\Pr(X>0)+\mathrm E(X^2\mid X=0)\Pr(X=0)\\
 &=\mathrm E(X^2\mid X>0)\Pr(X>0)\\
-&\geq\bigl(\mathrm E(X\mid X>0)\bigr)^2\Pr(X>0)=(\mathrm E\,X)^2/\Pr(X>0).
+&\geq\bigl(\mathrm E(X\mid X>0)\bigr)^2\Pr(X>0)=\frac{(\mathrm E\,X)^2}{\Pr(X>0)}.
 \end{aligned}\tag{23}
 $$
 
@@ -306,7 +306,7 @@ $$
 <a id="eq-mpr-27"></a>
 
 $$
-Z_n=(X_0+\cdots+X_n)/(n+2),\tag{27}
+Z_n=\frac{X_0+\cdots+X_n}{n+2},\tag{27}
 $$
 
 序列 $\langle Z_n\rangle$ 就是一个鞅。
@@ -397,7 +397,7 @@ $$
 <a id="eq-mpr-33"></a>
 
 $$
-\Pr\bigl(\max(Z_0,Z_1,\ldots,Z_n)\geq x\bigr)\leq\mathrm E\,Z_n/x,\qquad \text{对一切 }x>0.\tag{33}
+\Pr\bigl(\max(Z_0,Z_1,\ldots,Z_n)\geq x\bigr)\leq\frac{\mathrm E\,Z_n}{x},\qquad \text{对一切 }x>0.\tag{33}
 $$
 
 这个不等式的特例多得很。例如，鞅 $\langle Z_n\rangle$ 满足
@@ -405,13 +405,13 @@ $$
 <a id="eq-mpr-34"></a>
 
 $$
-\Pr\bigl(\max(|Z_0|,|Z_1|,\ldots,|Z_n|)\geq x\bigr)\leq\mathrm E\,|Z_n|/x,\qquad x>0.\tag{34}
+\Pr\bigl(\max(|Z_0|,|Z_1|,\ldots,|Z_n|)\geq x\bigr)\leq\frac{\mathrm E\,|Z_n|}{x},\qquad x>0.\tag{34}
 $$
 
 <a id="eq-mpr-35"></a>
 
 $$
-\Pr\bigl(\max(Z_0^2,Z_1^2,\ldots,Z_n^2)\geq x\bigr)\leq\mathrm E\,Z_n^2/x,\qquad x>0.\tag{35}
+\Pr\bigl(\max(Z_0^2,Z_1^2,\ldots,Z_n^2)\geq x\bigr)\leq\frac{\mathrm E\,Z_n^2}{x},\qquad x>0.\tag{35}
 $$
 
 关系式 [(35)](#eq-mpr-35) 称为**柯尔莫哥洛夫不等式**, 因为 A. N. 柯尔莫哥洛夫证明了下面的情形：$Z_n=X_1+\cdots+X_n$ 是独立随机变量之和，且对于 $1\leq k\leq n$ 有 $\mathrm E\,X_k=0$ 和 $\operatorname{var}X_k=\sigma_k^2$ [*Math. Annalen* **99** (1928), 309–311]. 在这种情形下，$\operatorname{var}Z_n=\sigma_1^2+\cdots+\sigma_n^2=\sigma^2$，不等式可以写成
@@ -419,7 +419,7 @@ $$
 <a id="eq-mpr-36"></a>
 
 $$
-\Pr\bigl(|X_1|<t\sigma,\ |X_1+X_2|<t\sigma,\ \ldots,\ |X_1+\cdots+X_n|<t\sigma\bigr)\geq1-1/t^2.\tag{36}
+\Pr\bigl(|X_1|<t\sigma,\ |X_1+X_2|<t\sigma,\ \ldots,\ |X_1+\cdots+X_n|<t\sigma\bigr)\geq1-\frac{1}{t^2}.\tag{36}
 $$
 
 切比雪夫不等式只给出 $\Pr(|X_1+\cdots+X_n|<t\sigma)\geq1-1/t^2$，这个结果弱了不少。
@@ -501,7 +501,7 @@ $$
 <a id="eq-mpr-44"></a>
 
 $$
-\Pr\bigl(Z_t\geq(m-1)^t/m^{t-1}+\sqrt{t\ln f(t)}\bigr)\leq1/f(t)^2.\tag{44}
+\Pr\left(Z_t\geq\frac{(m-1)^t}{m^{t-1}}+\sqrt{t\ln f(t)}\right)\leq\frac{1}{f(t)^2}.\tag{44}
 $$
 
 同一上界也适用于 $\Pr\bigl(Z_t\leq(m-1)^t/m^{t-1}-\sqrt{t\ln f(t)}\bigr)$。
@@ -589,8 +589,8 @@ $$
 (c) 如果斐波那契骰子有 $F_m$ 个面，而不局限于六个面，证明我们可以使
 
 $$
-\Pr(A>B)=\Pr(B>C)=F_{m-1}/F_m,\qquad
-\Pr(C>A)=F_{m-1}/F_m\pm1/F_m^2.
+\Pr(A>B)=\Pr(B>C)=\frac{F_{m-1}}{F_m},\qquad
+\Pr(C>A)=\frac{F_{m-1}}{F_m}\pm\frac{1}{F_m^2}.
 $$
 
 <a id="ex-mpr-2"></a>
@@ -606,7 +606,7 @@ $$
 （**沃比冈湖的骰子。**）接着前两题，找出三枚骰子，使
 
 $$
-\Pr{\bigl(A>(A+B+C)/3\bigr)}\geq\Pr{\bigl(B>(A+B+C)/3\bigr)}\geq\Pr{\bigl(C>(A+B+C)/3\bigr)}\geq16/27.
+\Pr{\left(A>\frac{A+B+C}{3}\right)}\geq\Pr{\left(B>\frac{A+B+C}{3}\right)}\geq\Pr{\left(C>\frac{A+B+C}{3}\right)}\geq\frac{16}{27}.
 $$
 
 每枚骰子的各面都应取 ⚀、⚁、⚂、⚃、⚄、⚅ 之一。
@@ -1374,10 +1374,10 @@ $$
 
 $$
 \begin{aligned}
- \text{(i)}\quad |X-n/2|&<\sqrt n\,\ln n;&
- \text{(ii)}\quad |X-n/2|&<\sqrt{n\ln n};\\
- \text{(iii)}\quad |X-n/2|&<\sqrt{n\ln\ln n};&
- \text{(iv)}\quad |X-n/2|&<\sqrt n.
+ \text{(i)}\quad \left|X-\frac{n}{2}\right|&<\sqrt n\,\ln n;&
+ \text{(ii)}\quad \left|X-\frac{n}{2}\right|&<\sqrt{n\ln n};\\
+ \text{(iii)}\quad \left|X-\frac{n}{2}\right|&<\sqrt{n\ln\ln n};&
+ \text{(iv)}\quad \left|X-\frac{n}{2}\right|&<\sqrt n.
 \end{aligned}
 $$
 
@@ -1688,14 +1688,14 @@ $$
 令 $n=c^4 2^{D(y\mathbin{\Vert}x)}$。证明若 $c>1$，则估计值 $E_n$ 相当准确：
 
 $$
-\mathrm E\,|E_n(f)-E(f)|\leq\|f\|\left(1/c+2\sqrt{\Delta_c}\right),
+\mathrm E\,|E_n(f)-E(f)|\leq\|f\|\left(\frac{1}{c}+2\sqrt{\Delta_c}\right),
 \qquad \Delta_c=\Pr\bigl(\rho(Y)>c^2 2^{D(y\mathbin{\Vert}x)}\bigr).
 $$
 
 （这里 $\|f\|=(\mathrm E\,f(Y)^2)^{1/2}$。）另一方面，若 $c<1$，估计就很差：
 
 $$
-\Pr(E_n(1)\geq a)\leq c^2+(1-\Delta_c)/a,\qquad 0<a<1.
+\Pr(E_n(1)\geq a)\leq c^2+\frac{1-\Delta_c}{a},\qquad 0<a<1.
 $$
 
 这里“1”表示常数函数 $f(y)=1$（因此 $E(1)=1$）。
@@ -1965,7 +1965,7 @@ $$
 $$
 \sum_{k=1}^n a_kb_k\leq
 \left(\sum_{k=1}^n a_k^p\right)^{1/p}\left(\sum_{k=1}^n b_k^q\right)^{1/q},
-\qquad 1/p+1/q=1,\quad a_k,b_k\geq0.
+\qquad \frac{1}{p}+\frac{1}{q}=1,\quad a_k,b_k\geq0.
 $$
 
 (d) 因此 $|\mathrm E\,XY|\leq(\mathrm E\,|X|^p)^{1/p}(\mathrm E\,|Y|^q)^{1/q}$。

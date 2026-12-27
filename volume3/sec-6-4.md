@@ -439,7 +439,7 @@ $T=$ 在寻找空结点时，所探查的表项数目。
 <a id="eq-6-4-14"></a>
 
 $$
-\alpha=N/M=\text{表的负载因子}.\tag{14}
+\alpha=\frac{N}{M}=\text{表的负载因子}.\tag{14}
 $$
 
 如果散列函数是随机的，则在一次失败查找中，$A$ 的平均值显然是 $\alpha$。[习题 39](#ex-6-4-39) 证明了，在一次失败查找中，$C$ 的平均值是
@@ -470,7 +470,7 @@ $$
 <a id="eq-6-4-17"></a>
 
 $$
-\mathrm{S1}_N=1-\tfrac12\bigl((N-1)/M\bigr)\approx1-\tfrac12\alpha.\tag{17}
+\mathrm{S1}_N=1-\tfrac12\left(\frac{N-1}{M}\right)\approx1-\tfrac12\alpha.\tag{17}
 $$
 
 乍看起来，步骤 C5 的效率似乎不高，因为它必须对空位置进行顺序查找。但实际上，在构建一个表时，步骤 C5 中所进行的表探查总数绝对不会超过表中的项数。所以平均每次插入最多执行一次此类探查。[习题 41](#ex-6-4-41) 证明，在一次随机失败查找中，$T$ 近似为 $\alpha e^\alpha$。
@@ -744,7 +744,7 @@ $$
 
 $$
 \begin{aligned}
-C_N&=1+H_{M+1}-H_{M+1-N}-\frac N{2(M+1)}-(H_{M+1}-H_{M+1-N})/N+O(N^{-1})\\
+C_N&=1+H_{M+1}-H_{M+1-N}-\frac N{2(M+1)}-\frac{H_{M+1}-H_{M+1-N}}{N}+O(N^{-1})\\
 &\approx1-\ln(1-\alpha)-\tfrac12\alpha.
 \end{aligned}\tag{29}
 $$
@@ -862,7 +862,7 @@ $$
 在开始分析线性探查等内容之前，我们先来考虑一种近似的情景模型，称之为均匀探查。在这个由彼得森提出的模型中 [*IBM J. Research & Devel.* **1** (1957), 135–136]，假定每个键都被放在表中一个完全随机的位置，所以 $N$ 个已占用的单元和 $M-N$ 个空闲单元的 $C_{M}^{N}$ 种可能组合方式是等概率的。这个模型忽略了初次群聚和二级群聚可能产生的任何影响。所以，插入第 $N+1$ 项恰好需要 $r$ 次探查的概率等于“$r-1$ 个给定的单元已占用，另一个为空”的组合数再除以 $C_{M}^{N}$，即
 
 $$
-P_r=\binom{M-r}{N-r+1}\bigg/\binom MN.
+P_r=\frac{\dbinom{M-r}{N-r+1}}{\dbinom MN}.
 $$
 
 因此，均匀探查的平均探查次数是
@@ -872,9 +872,9 @@ $$
 $$
 \begin{aligned}
 C'_N&=\sum_{r=1}^M rP_r=M+1-\sum_{r=1}^M(M+1-r)P_r\\
-&=M+1-\sum_{r=1}^M(M+1-r)\binom{M-r}{M-N-1}\bigg/\binom MN\\
-&=M+1-\sum_{r=1}^M(M-N)\binom{M+1-r}{M-N}\bigg/\binom MN\\
-&=M+1-(M-N)\binom{M+1}{M-N+1}\bigg/\binom MN\\
+&=M+1-\sum_{r=1}^M(M+1-r)\frac{\dbinom{M-r}{M-N-1}}{\dbinom MN}\\
+&=M+1-\sum_{r=1}^M(M-N)\frac{\dbinom{M+1-r}{M-N}}{\dbinom MN}\\
+&=M+1-(M-N)\frac{\dbinom{M+1}{M-N+1}}{\dbinom MN}\\
 &=M+1-(M-N)\frac{M+1}{M-N+1}=\frac{M+1}{M-N+1},\qquad1\le N<M.
 \end{aligned}\tag{32}
 $$
@@ -999,8 +999,8 @@ $$
 因此，如果 $N/M=\alpha$,
 
 $$
-\sum_{k\ge0}\binom{r+k}k\left(N^k-\binom k2N^{k-1}\right)\bigg/M^k
-\le Q_r(M,N)\le\sum_{k\ge0}\binom{r+k}kN^k/M^k,
+\sum_{k\ge0}\binom{r+k}k\frac{N^k-\dbinom k2N^{k-1}}{M^k}
+\le Q_r(M,N)\le\sum_{k\ge0}\binom{r+k}k\frac{N^k}{M^k},
 $$
 
 $$
@@ -1051,7 +1051,7 @@ $$
 <a id="eq-6-4-45"></a>
 
 $$
-1+(c_0+c_1+\cdots+c_{M-1})/N.\tag{45}
+1+\frac{c_0+c_1+\cdots+c_{M-1}}{N}.\tag{45}
 $$
 
 规则 [(44)](#eq-6-4-44) 似乎是 $c$ 本身的循环定义，但实际上，只要 $N<M$，所述方程就存在唯一解（见[习题 32](#ex-6-4-32)）。
@@ -1175,7 +1175,7 @@ $$
 **证明。** 设 $A\subseteq\{0,1,\ldots,M-1\}$，并设 $\Pi(A)$ 是由所有以下排列组成的集合：其前 $|A|$ 个元素是 $A$ 的成员。还设 $S(A)$ 是指定给这些排列的概率之和。设 $P_k(A)$ 是以下事件的概率：开放寻址过程的前 $|A|$ 次插入占用 $A$ 指定的位置，最后一次插入恰好需要 $k$ 次探查。最后，设 $P(A)=P_1(A)+P_2(A)+\cdots$本证明是对 $N\ge1$ 应用归纳法，设对于所有满足 $|A|=n<N$ 的集合 $A$ 有
 
 $$
-P(A)=S(A)=1\bigg/\binom Mn.
+P(A)=S(A)=\frac{1}{\dbinom Mn}.
 $$
 
 设 $B$ 是任意 $N$ 个元素集合。则
@@ -1223,7 +1223,7 @@ $$
 <a id="eq-6-4-54"></a>
 
 $$
-\alpha=N/Mb.\tag{54}
+\alpha=\frac{N}{Mb}.\tag{54}
 $$
 
 让人奇怪的是，当 $\alpha=1$ 时，失败查找的渐近访问次数随着 $b$ 的增加而增加。
@@ -1855,7 +1855,7 @@ $$
 \begin{aligned}
 \binom Nk\left(\frac1M\right)^k\left(1-\frac1M\right)^{N-k}
 &=\frac NM\frac{N-1}M\cdots\frac{N-k+1}M\left(1-\frac1M\right)^N\left(1-\frac1M\right)^{-k}\frac1{k!}\\
-&=\frac{e^{-\rho}\rho^k}{k!}\bigl(1+O(k^2/M)\bigr),
+&=\frac{e^{-\rho}\rho^k}{k!}\left(1+O\left(\frac{k^2}{M}\right)\right),
 \end{aligned}
 $$
 

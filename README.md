@@ -39,6 +39,8 @@ npm run preview
 
 正文保存在 `volume1` 至 `volume4b`。能用文字、表格、代码和数学记号表达的内容优先保留原生结构。矩阵、二行排列、行列式需要按含义分别排版。插图放在 `public/figures` 下，图文对应关系见 `.vitepress/figure-manifest.json`。
 
+分式按版面留出的高度处理。正文里的短商如 `n/3` 可以保留斜线，让相邻行的基线间距一致。独占一行的答案，以及连乘、积分等已有高度的公式，优先使用横分数线。分子或分母过长时先在加减号或完整因子之间折行，保留括号、上下限和式号。可对照[卷 1 §1.2.5 答案 24](https://epower233.github.io/taocp-zh/volume1/answers/1-2-5.html#ans-1-2-5-24)和[卷 1 §1.3.3](https://epower233.github.io/taocp-zh/volume1/sec-1-3-3.html)复查分式和正文的相对字号。
+
 以下命令适用于默认根路径构建。用子目录构建时，校验命令中的 `--base` 应与 `PAGES_BASE_PATH` 一致。
 
 ```sh

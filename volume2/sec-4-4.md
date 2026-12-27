@@ -140,7 +140,7 @@ $$
 <a id="eq-4-4-5"></a>
 
 $$
-\lfloor u/10\rfloor=\lfloor ux\rfloor-[u<10\lfloor ux\rfloor].\tag{5}
+\left\lfloor\frac{u}{10}\right\rfloor=\lfloor ux\rfloor-[u<10\lfloor ux\rfloor].\tag{5}
 $$
 
 同时还可以得到 $u\bmod 10$ 的值。[习题 8](#ex-4-4-8) 给出了一个利用[(5)](#eq-4-4-5) 做转换的 MIX 程序，它每计算一位数字需要大约 33 个周期。
@@ -431,7 +431,7 @@ $$
 这道习题的目的是只利用二进制移位和加法运算来对非负整数 $u$ 计算 $\lfloor u/10\rfloor$。令 $v_0(u)=3\lfloor u/2\rfloor+3$，且
 
 $$
-v_{k+1}(u)=v_k(u)+\left\lfloor v_k(u)/2^{2^{k+2}}\right\rfloor\qquad k\geq0.
+v_{k+1}(u)=v_k(u)+\left\lfloor \frac{v_k(u)}{2^{2^{k+2}}}\right\rfloor\qquad k\geq0.
 $$
 
 对于给定的 $k$，满足 $\lfloor v_k[u]/16\rfloor\ne\lfloor u/10\rfloor$ 的最小的非负整数 $u$ 是什么？

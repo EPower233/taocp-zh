@@ -165,8 +165,8 @@ title: "附录 A 数值表"
 $$
 \begin{aligned}
 H_{1/2}&=2-2\ln2,\\
-H_{1/3}&=3-\tfrac12\pi/\sqrt3-\tfrac32\ln3,\\
-H_{2/3}&=\tfrac32+\tfrac12\pi/\sqrt3-\tfrac32\ln3,\\
+H_{1/3}&=3-\frac{\pi}{2\sqrt3}-\tfrac32\ln3,\\
+H_{2/3}&=\tfrac32+\frac{\pi}{2\sqrt3}-\tfrac32\ln3,\\
 H_{1/4}&=4-\tfrac12\pi-3\ln2,\\
 H_{3/4}&=\tfrac43+\tfrac12\pi-3\ln2,\\
 H_{1/5}&=5-\tfrac12\pi\phi^{3/2}5^{-1/4}-\tfrac54\ln5-\tfrac12\sqrt5\ln\phi,\\

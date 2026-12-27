@@ -34,7 +34,7 @@ $$
 \begin{gathered}
 \gamma'_2=\lambda\gamma_2,\quad\gamma'_1=\gamma_1+\gamma_2-\gamma'_2,\\
 \beta'_2=\lambda\beta_2,\quad\beta'_1=\beta_1+\beta_2-\beta'_2,\\
-\alpha'_1=\alpha_1/\lambda,\quad\alpha'_2=\alpha_1+\alpha_2-\alpha'_1.
+\alpha'_1=\frac{\alpha_1}{\lambda},\quad\alpha'_2=\alpha_1+\alpha_2-\alpha'_1.
 \end{gathered}
 $$
 
@@ -314,7 +314,7 @@ $$
 但这样一来，比值
 
 $$
-\left(\!\binom{n-2}m\!\right)/\left(\!\binom{n-2}{m-1}\!\right)=(n-r-m)a/\bigl((m-s)(1-a)\bigr)
+\frac{\displaystyle\left(\!\binom{n-2}m\!\right)}{\displaystyle\left(\!\binom{n-2}{m-1}\!\right)}=\frac{(n-r-m)a}{(m-s)(1-a)}
 $$
 
 大于 1，所以 $r=0$。
@@ -322,7 +322,7 @@ $$
 类似地，若 $s>0$，可置 $(p_{n-1},p_n)=(a,1)$，得到比值
 
 $$
-\left(\!\binom{n-2}m\!\right)/\left(\!\binom{n-2}{m-1}\!\right)=(n-1-m)a/\bigl((m-s+1)(1-a)\bigr)\geq1.
+\frac{\displaystyle\left(\!\binom{n-2}m\!\right)}{\displaystyle\left(\!\binom{n-2}{m-1}\!\right)}=\frac{(n-1-m)a}{(m-s+1)(1-a)}\geq1.
 $$
 
 在这种情形下，$\left(\!\binom{n-2}m\!\right)=\left(\!\binom{n-2}{m-1}\!\right)$ 当且仅当 $np=m+1$。我们可以继续作变换而不改变 $\mathrm E\,g(X)$，直到 $s=0$ 且每个 $p_j=p$。
@@ -346,7 +346,7 @@ $$
 当 $1\leq m<n-1$ 时，令 $Q_{m,n}(p)=B_{m,n}(p)-R_{m,n}(p)$。其导数为
 
 $$
-Q'_{m,n}(p)=(n-m)C_{n}^{m}(1-p)^{n-m-1}\bigl(A-F(p)\bigr)\big/\bigl((1-p)m+1\bigr)^{n-m+1},
+Q'_{m,n}(p)=(n-m)C_{n}^{m}\allowbreak\frac{(1-p)^{n-m-1}\bigl(A-F(p)\bigr)}{\bigl((1-p)m+1\bigr)^{n-m+1}},
 $$
 
 其中 $A=(m+1)^{n-m}/C_{n}^{m}>1$, $F(p)=p^m\bigl((1-p)m+1\bigr)^{n-m+1}$。这个导数在 $p=0$ 时为正，后来变为负，但在 $p$ 从左趋近于 $1$ 时又取正值，到端点时等于 $0$。（注意 $F(0)=0$, $F(p)$ 急剧增大，直到 $p=(m+1)/(n+1)$，此后便减小到 $F(1)=1$。）现在利用 $Q_{m,n}\bigl((m+1)/n\bigr)\geq0=Q_{m,n}(0)=Q_{m,n}(1)$ 便可完成证明，因为 $Q'_{m,n}(p)$ 在 $[0\mathinner{.\,.}(m+1)/n]$ 中只改变一次符号。[*Annals of Mathematical Statistics* **36** (1965), 1272–1278.]
@@ -402,9 +402,9 @@ $$
 $$
 \begin{aligned}
 \sum_\omega\mathrm E(X\mid Y)\Pr(\omega)
-&=\sum_\omega\Pr(\omega)\sum_{\omega'}X(\omega')\Pr(\omega')[Y(\omega')=Y(\omega)]/\Pr(Y=Y(\omega))\\
-&=\sum_\omega\Pr(\omega)\sum_{\omega'}X(\omega')\Pr(\omega')[Y(\omega')=Y(\omega)]/\Pr(Y=Y(\omega'))\\
-&=\sum_{\omega'}X(\omega')\Pr(\omega')\sum_\omega\Pr(\omega)[Y(\omega)=Y(\omega')]/\Pr(Y=Y(\omega')).
+&=\sum_\omega\Pr(\omega)\sum_{\omega'}\frac{X(\omega')\Pr(\omega')[Y(\omega')=Y(\omega)]}{\Pr(Y=Y(\omega))}\\
+&=\sum_\omega\Pr(\omega)\sum_{\omega'}\frac{X(\omega')\Pr(\omega')[Y(\omega')=Y(\omega)]}{\Pr(Y=Y(\omega'))}\\
+&=\sum_{\omega'}X(\omega')\Pr(\omega')\sum_\omega\frac{\Pr(\omega)[Y(\omega)=Y(\omega')]}{\Pr(Y=Y(\omega'))}.
 \end{aligned}
 $$
 
@@ -513,7 +513,7 @@ $\Pr(X>0)=\Pr(|X|\geq1)$。在 [(16)](../sec-mpr.md#eq-mpr-16) 中取 $m=1$。
 由[习题 47](../sec-mpr.md#ex-mpr-47)， $\Pr(a-X_1-\cdots-X_n>0)\geq a^2/(a^2+\sigma_1^2+\cdots+\sigma_n^2)$。 [这个不等式切比雪夫也知道，见 *J. Math. Pures et Appl.* (2) **19** (1874), 157–160. 在 $n=1$ 的特例中，它等价于“坎泰利不等式”，
 
 $$
-\Pr(X\geq\mathrm E\,X+a)\leq\operatorname{var}(X)\big/\bigl(\operatorname{var}(X)+a^2\bigr),\qquad a\geq0.
+\Pr(X\geq\mathrm E\,X+a)\leq\frac{\operatorname{var}(X)}{\operatorname{var}(X)+a^2},\qquad a\geq0.
 $$
 
 见 *Atti del Congresso Internazionale dei Matematici* **6** (Bologna, 1928), 47–59, §6–§7.]
@@ -563,7 +563,9 @@ $$
 
 ### 答案 52 <span class="taocp-ans-link ignore-header">[返回习题](../sec-mpr.md#ex-mpr-52)</span>
 
-$C_{n}^{k} p^k\big/\sum_{j=0}^kC_{k}^{j}C_{n-k}^{j}p^j$.
+$$
+\frac{C_n^k p^k}{\displaystyle\sum_{j=0}^k C_k^j C_{n-k}^j p^j}.
+$$
 
 <a id="ans-mpr-53"></a>
 
@@ -598,8 +600,10 @@ $f(p_1,\ldots,p_6)\geq p_1p_2(1-p_3)/\bigl(1+p_4p_5(1-p_6)\bigr)+\cdots+p_6p_1(1
 为了计算 $\mathrm E(X\mid X_{uvw}=1)$，对全部 $C_{n}^{3}$ 组 $u'<v'<w'$ 求 $\Pr(X_{u'v'w'}\mid X_{uvw}=1)$ 的和。若 $\{u',v',w'\}\cap\{u,v,w\}$ 中有 $t$ 个元素，这个概率为 $p^{3-t(t-1)/2}$，这样的情形共有 $C_{3}^{t}C_{n-3}^{3-t}$ 个。因此得到
 
 $$
-\Pr(X>0)\geq C_{n}^{3} p^3\bigg/
-\biggl(C_{n-3}^{3}p^3+3C_{n-3}^{2}p^3+3C_{n-3}^{1}p^2+C_{n-3}^{0}p^0\biggr).
+\Pr(X>0)\geq \frac{C_{n}^{3} p^3}{\begin{gathered}
+C_{n-3}^{3}p^3+3C_{n-3}^{2}p^3\\
+{}+3C_{n-3}^{1}p^2+C_{n-3}^{0}p^0
+\end{gathered}}.
 $$
 
 [在本题中，两个不等式得出的下界相同，不过这里的推导要容易些。]
@@ -990,7 +994,7 @@ $Q_0=\mathrm E\,X_m=1/2$。若 $n<m$，则 $Q_n=\mathrm E(X_m\mid X_0,\ldots,X_n
 只须证明**单独一个**箱子相当必然收到这么多对象。进入某个指定箱子的对象数 $H$ 的概率生成函数为 $G(z)=((n-1+z)/n)^N$，其中 $N=\lfloor n^{1+\delta}\rfloor$。取 $r=n^\delta/2$，由 [1.2.10–(24)](../../volume1/sec-1-2-10.md#eq-1-2-10-24) 得
 
 $$
-\Pr(H\leq r)\leq(1/2)^{-r}G(1/2)
+\Pr(H\leq r)\leq\left(\frac{1}{2}\right)^{-r}G\left(\frac{1}{2}\right)
 =2^r\left(1-\frac1{2n}\right)^{\lfloor2nr\rfloor}
 \leq2^r\left(1-\frac1{2n}\right)^{2nr-1}\leq2^{r+1}e^{-r}.
 $$
@@ -998,8 +1002,8 @@ $$
 若 $r=2n^\delta$，则由 [1.2.10–(25)](../../volume1/sec-1-2-10.md#eq-1-2-10-25) 得
 
 $$
-\Pr(H\geq r)\leq2^{-r}G(2)=2^{-r}(1+1/n)^{\lfloor nr/2\rfloor}
-\leq2^{-r}(1+1/n)^{nr/2}\leq2^{-r}e^{r/2}.
+\Pr(H\geq r)\leq2^{-r}G(2)=2^{-r}\left(1+\frac{1}{n}\right)^{\lfloor nr/2\rfloor}
+\leq2^{-r}\left(1+\frac{1}{n}\right)^{nr/2}\leq2^{-r}e^{r/2}.
 $$
 
 两个界都指数小。[见 Knuth、Motwani 和 Pittel, *Random Structures & Algorithms* **1** (1990), 1–14，引理 1.]
@@ -1018,7 +1022,7 @@ E_n&=1+\sum_{k=1}^n p_kE_{n-k}
 \leq1+\sum_{k=1}^n p_k\Sigma_1^{n-k}
 =1+\sum_{k=1}^n p_k(\Sigma_1^n-\Sigma_{n-k+1}^n)\\
 &=\Sigma_1^n+1-\sum_{k=1}^n p_k\Sigma_{n-k+1}^n
-\leq\Sigma_1^n+1-\sum_{k=1}^np_k\,k/g_n\leq\Sigma_1^n.
+\leq\Sigma_1^n+1-\sum_{k=1}^n\frac{p_k\,k}{g_n}\leq\Sigma_1^n.
 \end{aligned}
 $$
 
@@ -1050,9 +1054,9 @@ $$
 
 $$
 \begin{aligned}
-\Pr(X\geq r\mu)&\leq e^{-rt\mu}\prod_{k=1}^mp_k/(p_k-t)
-=\exp\left(-r\theta-\sum_{k=1}^m\ln(1-t/p_k)\right)\\
-&\leq\exp\left(-r\theta-\sum_{k=1}^m(t/p_k)\ln(1-\theta)/\theta\right)
+\Pr(X\geq r\mu)&\leq e^{-rt\mu}\prod_{k=1}^m\frac{p_k}{p_k-t}
+=\exp\left(-r\theta-\sum_{k=1}^m\ln\left(1-\frac{t}{p_k}\right)\right)\\
+&\leq\exp\left(-r\theta-\sum_{k=1}^m\frac{t}{p_k}\frac{\ln(1-\theta)}{\theta}\right)
 =\exp\bigl(-r\theta-\ln(1-\theta)\bigr).
 \end{aligned}
 $$
@@ -1354,7 +1358,7 @@ $$
 (c) 令 $\hat x(t)=x(t)/p$, $\hat y(t)=y(t)/q$ 为 $X$ 和 $Y$ 在 $T$ 中的条件分布。那么
 
 $$
-0\leq D(\hat y\mathbin{\Vert}\hat x)=\sum_{t\in T}\hat y(t)\allowbreak\lg\bigl(\hat y(t)/\hat x(t)\bigr)=\mathrm E(\lg\rho(Y)\mid Y\in T)+\lg(p/q).
+0\leq D(\hat y\mathbin{\Vert}\hat x)=\sum_{t\in T}\hat y(t)\allowbreak\lg\left(\frac{\hat y(t)}{\hat x(t)}\right)=\mathrm E(\lg\rho(Y)\mid Y\in T)+\lg\left(\frac{p}{q}\right).
 $$
 
 (d) $D(y\mathbin{\Vert}x)=\lg m-H_Y$。（因此由 (b) 可知，这样的随机变量 $Y$ 的熵至多是 $\lg m$，而且只有均匀分布能取到这个值。直观地说，$H_Y$ 表示获知 $Y$ 的值时获得的信息比特数。）
@@ -1387,8 +1391,8 @@ $$
 $$
 \begin{aligned}
 D(y\mathbin{\Vert}x)&=\frac1{\sqrt{2\pi pqn}}\int_{-\infty}^{\infty}
- e^{-u^2/(2pq)}\left(-\frac{u^2}{2q\ln2}-\tfrac12\lg q\right)\sqrt n\,du+O(1/n)\\
- &=\frac1{2\ln2}\left(\ln\frac1{1-p}-p\right)+O(1/n).
+ e^{-u^2/(2pq)}\allowbreak\left(-\frac{u^2}{2q\ln2}-\tfrac12\lg q\right)\sqrt n\,du+O\left(\frac{1}{n}\right)\\
+ &=\frac1{2\ln2}\left(\ln\frac1{1-p}-p\right)+O\left(\frac{1}{n}\right).
 \end{aligned}
 $$
 
@@ -1422,8 +1426,8 @@ $$
 \Pr(E_n(1)\geq a)
  &\leq\Pr\left(\max_{1\leq k\leq n}\rho(X_k)>m\right)
  +\Pr\left(\sum_{k=1}^n\rho(X_k)[\rho(X_k)\leq m]\geq na\right)\\
- &\leq n/m+\mathrm E\left(\sum_{k=1}^n\rho(X_k)[\rho(X_k)\leq m]\right)/(na)
- =c^2+(1-\Delta_c)/a.
+ &\leq \frac{n}{m}+\frac{\displaystyle\mathrm E\left(\sum_{k=1}^n\rho(X_k)[\rho(X_k)\leq m]\right)}{na}
+ =c^2+\frac{1-\Delta_c}{a}.
 \end{aligned}
 $$
 
@@ -1512,7 +1516,7 @@ $$
 设 $B$ 为买下的盒数。由上尾不等式 [1.2.10–(25)](../../volume1/sec-1-2-10.md#eq-1-2-10-25)，
 
 $$
-\Pr(B\geq(1+\epsilon)n\ln n)\leq\bigl(n/(n-1/2)\bigr)^{-(1+\epsilon)n\ln n} C\bigl(n/(n-1/2)\bigr).
+\Pr(B\geq(1+\epsilon)n\ln n)\leq\left(\frac{n}{n-\tfrac{1}{2}}\right)^{-(1+\epsilon)n\ln n} C\left(\frac{n}{n-\tfrac{1}{2}}\right).
 $$
 
 由[习题 1.2.6–47](../../volume1/sec-1-2-6.md#ex-1-2-6-47)，右端等于
@@ -1520,7 +1524,7 @@ $$
 $$
 \frac{e^{(1+\epsilon)n\ln n\,\ln(1-1/(2n))}}{C_{n-1/2}^{n}}
 =\frac{e^{-(1+\epsilon)\ln n/2+O((\log n)/n)}4^n}{C_{2n}^{n}}
-=\sqrt\pi\,n^{-\epsilon/2}\bigl(1+O((\log n)/n)\bigr).
+=\sqrt\pi\,n^{-\epsilon/2}\left(1+O\left(\frac{\log n}{n}\right)\right).
 $$
 
 因此 $B$ 几乎必然小于 $(1+\epsilon)n\ln n$。
@@ -1566,7 +1570,7 @@ $$
 
 $$
 \int_{-\infty}^{\infty}\frac{dy}{(p^2+(z-qy)^2)(1+y^2)}
-=2\pi i\left(\text{在 }i\text{ 的留数}+\text{在 }(z+pi)/q\text{ 的留数}\right)
+=2\pi i\left(\text{在 }i\text{ 的留数}+\text{在 }\frac{z+pi}{q}\text{ 的留数}\right)
 =\frac{\pi}{p(1+z^2)}.
 $$
 
@@ -1600,7 +1604,7 @@ $$
 
 $$
 \begin{aligned}
-\Pr(Q\geq nK/N+x)&=\Pr(Z_n-Z_0\geq x)=\Pr(Y_1+\cdots+Y_n\geq x)\\
+\Pr\left(Q\geq\frac{nK}{N}+x\right)&=\Pr(Z_n-Z_0\geq x)=\Pr(Y_1+\cdots+Y_n\geq x)\\
 &\leq e^{-2x^2/(c_1^2+\cdots+c_n^2)}\leq e^{-2x^2/n}.
 \end{aligned}
 $$
@@ -1625,7 +1629,7 @@ $$
 
 $$
 \Pr(\widehat E_j(\mathcal X,\mathcal X')>\epsilon\mid K)
-=\sum_{|k-K/2|>\epsilon m/2}C_{K}^{k}C_{2m-K}^{m-k}\bigg/C_{2m}^{m}
+=\sum_{|k-K/2|>\epsilon m/2}\frac{C_{K}^{k}C_{2m-K}^{m-k}}{C_{2m}^{m}}
 \leq2e^{-2(\epsilon m/2)^2/m}.
 $$
 
@@ -1666,7 +1670,7 @@ $$
 其中 $i=0,\ j=n$ 或 $i=n,\ j=0$ 的边界情形除外。对 $i$ 和 $j$ 求和得到较简单的公式
 
 $$
-b_n(k)=t_{n+1}(k+1)/t_{n+1}(1),\qquad t_n(k)=C_{n}^{k-1}C_{n}^{k}C_{n}^{k+1},
+b_n(k)=\frac{t_{n+1}(k+1)}{t_{n+1}(1)},\qquad t_n(k)=C_{n}^{k-1}C_{n}^{k}C_{n}^{k+1},
 $$
 
 它给出恰有 $k$ 个上升的 $n$ 元巴克斯特排列的数目。
@@ -1730,7 +1734,7 @@ $$
 
 $$
 (1-tX)h=\exp\bigl((1-P)\ln(1-tx(z))\bigr)
-=1+\sum_{n=1}^{\infty}\bigl((1-P)\ln(1-tx(z))\bigr)^n/n!,
+=1+\sum_{n=1}^{\infty}\frac{\bigl((1-P)\ln(1-tx(z))\bigr)^n}{n!},
 $$
 
 因此 $h-tPXh=P((1-tX)h)=1$. [J. G. Wendel, *Proc. Amer. Math. Soc.* **9** (1958), 905–908.]
@@ -1743,15 +1747,14 @@ $$
 
 $$
 t_m=\Pr(x_m\text{ 无标记且仍为极大元})
-=\sum_{j,k}C_{m-1}^{j}C_{n-m}^{k} p^{j+k}q^{n-j-k}\bigg/C_{j+k}^{j} .
+=\sum_{j,k}\frac{C_{m-1}^{j}C_{n-m}^{k} p^{j+k}q^{n-j-k}}{C_{j+k}^{j}} .
 $$
 
 （例如，$t_1=q$, $t_2=q^2+(q-q^n)/(n-1)$, $t_m=t_{n+1-m}$。）由恒等式
 
 $$
-\sum_kC_{n}^{k} p^kq^{n-k}\bigg/C_{k+j}^{j}
-=\left(1-\sum_{k=0}^{j-1}C_{n+j}^{k}p^kq^{n+j-k}\right)
- \bigg/\left(p^jC_{n+j}^{j}\right)
+\sum_k\frac{C_{n}^{k} p^kq^{n-k}}{C_{k+j}^{j}}
+=\frac{1-\displaystyle\sum_{k=0}^{j-1}C_{n+j}^{k}p^kq^{n+j-k}}{p^jC_{n+j}^{j}}
 $$
 
 可得：对固定的 $m$, $t_m=\sum_{j=0}^{m-1}q^{m-j}(m-1)^{\underline j}/(n-m+j)^{\underline j}+O(q^n/n)$。对 $m$ 求和并处理尾部，当 $p$ 固定时有 $t_1+\cdots+t_n=2q/p+O(1/n)$。 [这个结果以及 (b)、(c) 的结果，见 C. Banderier、R. Beier 和 K. Mehlhorn, *LNCS* **2747** (2003), 198–207.]
@@ -1808,10 +1811,12 @@ $$
 
 $$
 \begin{aligned}
-\Sigma(x)&=\sum_{i,j}p_{ij}x_i(x_i+y_j)^{p-1}/M^{p-1}\\
-&=\sum_{i,j}(p_{ij}^{1/p}x_i)(p_{ij}^{1/q}(x_i+y_j)^{p-1})/M^{p-1}\\
-&\leq\left(\sum_{i,j}p_{ij}x_i^p\right)^{1/p}
-       \left(\sum_{i,j}p_{ij}(x_i+y_j)^p\right)^{1/q}/M^{p-1}
+\Sigma(x)&=\sum_{i,j}\frac{p_{ij}x_i(x_i+y_j)^{p-1}}{M^{p-1}}\\
+&=\sum_{i,j}\frac{(p_{ij}^{1/p}x_i)(p_{ij}^{1/q}(x_i+y_j)^{p-1})}{M^{p-1}}\\
+&\leq\frac{\begin{gathered}
+\left(\sum_{i,j}p_{ij}x_i^p\right)^{1/p}\\
+{}\cdot\left(\sum_{i,j}p_{ij}(x_i+y_j)^p\right)^{1/q}
+\end{gathered}}{M^{p-1}}
 =(\mathrm E\,|X|^p)^{1/p}.
 \end{aligned}
 $$
@@ -1850,7 +1855,7 @@ $$
 
 $$
 (a_1^2+\cdots+a_n^2)^{p/2}\leq\mathrm E\,|a_1X_1+\cdots+a_nX_n|^p
-\leq2^{p/2}\pi^{-1/2}\Gamma\bigl((p+1)/2\bigr)(a_1^2+\cdots+a_n^2)^{p/2}.
+\leq2^{p/2}\pi^{-1/2}\Gamma\left(\frac{p+1}{2}\right)(a_1^2+\cdots+a_n^2)^{p/2}.
 $$
 
 见 U. Haagerup, *Studia Mathematica* **70** (1981–1982), 231–283.]

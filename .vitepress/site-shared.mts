@@ -10,6 +10,7 @@ import alertTitleInline from './alert-title-inline.mts'
 import headingLinks from './heading-links.mts'
 import figureLayout from './figure-layout.mts'
 import mathReader from './math-reader.mts'
+import { normalizeFloorPaths } from './math-svg.mjs'
 import { alignedMath } from './aligned-math.mts'
 import bookProse from './book-prose.mts'
 import { bookRendering } from './reading-build.mjs'
@@ -79,7 +80,7 @@ export const common: UserConfig = {
           const raw = md.utils.escapeHtml(tokens[idx].content.trim())
           const original = renderMath(tokens, idx, opts, env, renderer)
           const html = name === 'math_block' ? alignedMath(tokens[idx].content.trim(), original, macros) : original
-          return html.replace(/^<([a-z]+) v-pre/i, (_, tag) => '<' + tag + ' v-pre data-tex="' + raw + '"')
+          return normalizeFloorPaths(html).replace(/^<([a-z]+) v-pre/i, (_, tag) => '<' + tag + ' v-pre data-tex="' + raw + '"')
         }
       }
       md.use(footnote)

@@ -69,6 +69,22 @@ html[data-book-width="compact"] { --book-measure: 644px }
   .Layout .VPDoc { padding: 22px clamp(16px, 4.5vw, 24px) 60px }
 }
 
+/* Maintain a roughly 45-character line as the sidebar first appears.
+   Use the same type scale for text, notation, tables and code. */
+@media (min-width: 768px) and (max-width: 831px) {
+  html {
+    --taocp-body-size: calc(clamp(16px, (100vw - 32px) / 45.35, 17px) + var(--book-adjust, 0px));
+  }
+  .Layout .VPDoc { padding-inline: clamp(16px, (100vw - 768px) / 2, 32px) }
+}
+@media (min-width: 960px) and (max-width: 1023px) {
+  html {
+    --taocp-body-size: calc(clamp(16px, (100vw - 232px) / 45.35, 17px) + var(--book-adjust, 0px));
+  }
+  .Layout .VPDoc.has-sidebar { padding-inline: clamp(8px, (100vw - 984px) / 4, 16px) }
+  .Layout .VPDoc > .container > .content { padding-inline: clamp(8px, (100vw - 984px) / 4, 12px) }
+}
+
 .VPNavBar > .wrapper > .container > .title { min-width: 0; flex-shrink: 1 }
 @media (min-width: 768px) and (max-width: 1220px) {
   .VPNavBar .VPNavBarMenuLink .volume-detail {

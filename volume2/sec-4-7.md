@@ -34,7 +34,7 @@ $$
 <a id="eq-4-7-3"></a>
 
 $$
-W_n=\left(U_n-\sum_{k=0}^{n-1}W_kV_{n-k}\right)\bigg/V_0=(U_n-W_0V_n-W_1V_{n-1}-\cdots-W_{n-1}V_1)/V_0.\tag{3}
+W_n=\frac{\displaystyle U_n-\sum_{k=0}^{n-1}W_kV_{n-k}}{V_0}=\frac{U_n-W_0V_n-W_1V_{n-1}-\!\cdots\!-W_{n-1}V_1}{V_0}.\tag{3}
 $$
 
 这个关于 $W_n$ 的递推关系使我们很容易就能依次求出 $W_0,W_1,W_2,\ldots$ 的值，而且只有在求出 $W_{n-1}$ 后才需要输入 $U_n$ 和 $V_n$。具有这一性质的对幂级数进行运算的算法惯例上称为**在线**算法。利用在线算法，可在不需要预先知道 $N$ 的值的前提下求出幂级数的 $N$ 个系数 $W_0,\ldots,W_{N-1}$。所以原则上，可将算法不断执行下去以求出整个幂级数。我们也可以运行一个在线算法直到满足任意所期望的条件为止。（“在线”的反面是“离线”。）
@@ -46,7 +46,7 @@ $$
 <a id="eq-4-7-4"></a>
 
 $$
-\begin{aligned}V(z)&=V_mz^m(1+(V_{m+1}/V_m)z+(V_{m+2}/V_m)z^2+\cdots),\\V(z)^\alpha&=V_m^\alpha z^{\alpha m}(1+(V_{m+1}/V_m)z+(V_{m+2}/V_m)z^2+\cdots)^\alpha.\end{aligned}\tag{4}
+\begin{aligned}V(z)&=V_mz^m\Bigl(1+\frac{V_{m+1}}{V_m}z+\frac{V_{m+2}}{V_m}z^2+\cdots\Bigr),\\V(z)^\alpha&=V_m^\alpha z^{\alpha m}\Bigl(1+\frac{V_{m+1}}{V_m}z+\frac{V_{m+2}}{V_m}z^2+\cdots\Bigr)^\alpha.\end{aligned}\tag{4}
 $$
 
 这是一个幂级数当且仅当 $\alpha m$ 是非负整数。如果 $\alpha$ 自身不是整数，这里的 $V_m^\alpha z^{\alpha m}$ 的值就不止一种。
@@ -353,7 +353,7 @@ $$
 <a id="eq-4-7-24"></a>
 
 $$
-\widehat W(z)=W(z)(z/U(z))^n+O(z^n),\qquad\widehat S(z)=R(z)(z/U(z))^n+O(z^n),\tag{24}
+\widehat W(z)=W(z)\left(\frac{z}{U(z)}\right)^n+O(z^n),\qquad\widehat S(z)=R(z)\left(\frac{z}{U(z)}\right)^n+O(z^n),\tag{24}
 $$
 
 并求 $\widehat V(z)=V_n+V_{n+1}z+\cdots+V_{2n-1}z^{n-1}$ 满足
@@ -419,7 +419,7 @@ $$
 <a id="eq-4-7-30"></a>
 
 $$
-\widehat U(z)=U(\alpha+z)-\alpha=zU'(\alpha)+z^2U''(\alpha)/2!+\cdots,\tag{30}
+\widehat U(z)=U(\alpha+z)-\alpha=zU'(\alpha)+\frac{z^2U''(\alpha)}{2!}+\cdots,\tag{30}
 $$
 
 则 $U^{[n]}(z)=\widehat U^{[n]}(z-\alpha)+\alpha$。上述讨论的更多细节在布伦特和特劳布的论文 [*SICOMP* **9** (1980), 54–66] 中可以找到。[(27)](#eq-4-7-27) 中的函数 $V$ 以前曾在马雷克·库奇马，*Functional Equations in a Single Variable* (Warsaw: PWN–Polish Scientific, 1968) 的引理 9.4 中考虑过，也被惠里·亚博京斯基在更早几年时间接考虑过（见[习题 23](#ex-4-7-23)）。
@@ -484,7 +484,7 @@ $$
 设 $W(z)=W_1z+W_2z^2+W_3z^3+\cdots=G_1t+G_2t^2+G_3t^3+\cdots=G(t)$，其中 $z=V_1t+V_2t^2+V_3t^3+\cdots$ 且 $V_1\ne0$，拉格朗日证明了
 
 $$
-W_n=\frac1n[t^{n-1}]G'(t)/(V_1+V_2t+V_3t^2+\cdots)^n.
+W_n=\frac1n[t^{n-1}]\frac{G'(t)}{(V_1+V_2t+V_3t^2+\cdots)^n}.
 $$
 
 ([式 (12)](#eq-4-7-12) 是上式的 $G_1=V_1=1$，$G_2=G_3=\cdots=0$ 的特殊情形。) 请推广[算法 L](#alg-4-7-L)，以在不显著增加运行时间的前提下对这种更一般的情形求系数 $W_1,W_2,\ldots$ 的值。
@@ -522,7 +522,7 @@ $$
 （有理函数逼近）我们常常需要寻找一对多项式，它们的商的前几项与给定的幂级数相同。例如，对 $W(z)=1+z+3z^2+7z^3+\cdots$，我们有 4 种不同的方式可以将 $W(z)$ 写成 $w_1(z)/w_2(z)+O(z^4)$ 的形式，其中 $w_1(z)$ 和 $w_2(z)$ 都是多项式且 $\deg(w_1)+\deg(w_2)<4$:
 
 $$
-\begin{aligned}(1+z+3z^2+7z^3)/1&=1+z+3z^2+7z^3+0z^4+\cdots,\\(3-4z+2z^2)/(3-7z)&=1+z+3z^2+7z^3+\tfrac{49}{3}z^4+\cdots,\\(1-z)/(1-2z-z^2)&=1+z+3z^2+7z^3+17z^4+\cdots,\\1/(1-z-2z^2-2z^3)&=1+z+3z^2+7z^3+15z^4+\cdots.
+\begin{aligned}\frac{1+z+3z^2+7z^3}{1}&=1+z+3z^2+7z^3+0z^4+\cdots,\\\frac{3-4z+2z^2}{3-7z}&=1+z+3z^2+7z^3+\tfrac{49}{3}z^4+\cdots,\\\frac{1-z}{1-2z-z^2}&=1+z+3z^2+7z^3+17z^4+\cdots,\\\frac{1}{1-z-2z^2-2z^3}&=1+z+3z^2+7z^3+15z^4+\cdots.
 \end{aligned}
 $$
 
@@ -551,7 +551,7 @@ $$
 通过验证下面的等式来证明[习题 8](#ex-4-7-8) 中的拉格朗日公式
 
 $$
-\frac1n[t^{n-1}]R'_{k+1}(t)t^n/V(t)^n=\frac1{n+1}[t^n]R'_k(t)t^{n+1}/V(t)^{n+1},\qquad\text{对于所有 }n\ge1\text{ 且 }k\ge1.
+\frac1n[t^{n-1}]\frac{R'_{k+1}(t)t^n}{V(t)^n}=\frac1{n+1}[t^n]\frac{R'_k(t)t^{n+1}}{V(t)^{n+1}},\qquad\text{对于所有 }n\ge1\text{ 且 }k\ge1.
 $$
 
 
@@ -610,7 +610,7 @@ $$
 (b) 由关系式 $v_{n(n-k)}=n^{\underline k}[z^k](V(z)/z)^{n-k}$ 可知，对固定的 $k$，$v_{n(n-k)}/V_1^n$ 是关于 $n$ 的次数不超过 $2k$ 的多项式。因此，当 $k$ 是非负整数时，可以对任意 $\alpha$ 的定义
 
 $$
-v_{\alpha(\alpha-k)}=\alpha^{\underline k}[z^k](V(z)/z)^{\alpha-k},
+v_{\alpha(\alpha-k)}=\alpha^{\underline k}[z^k]\left(\frac{V(z)}{z}\right)^{\alpha-k},
 $$
 
 正如我们在 [1.2.6 节](../volume1/sec-1-2-6.md)对斯特林数所做的那样。证明 $v_{(-k)(-n)}=w_{nk}$. (这个等式推广了等式 [1.2.6–(58)](../volume1/sec-1-2-6.md#eq-1-2-6-58).)

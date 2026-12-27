@@ -39,6 +39,12 @@
   min-width: min-content;
   vertical-align: baseline;
 }
+/* A wrapped clause contributes its first line to a grid row. Otherwise
+   its last line can pull the left side below its own equals sign. */
+.math-cell > .math-clause { baseline-source: first }
+@supports not (baseline-source: first) {
+  .math-cell > .math-clause:first-child { display: inline }
+}
 .vp-doc .reading-text .katex .mord.text > .cjk_fallback {
   font-family: var(--book-body);
   font-size: .84em;
@@ -102,6 +108,21 @@
   padding-inline: 0.2em;
   white-space: normal;
   text-wrap: balance;
+}
+
+/* Let a display use half an em of the gutter on a very narrow phone.
+   Keep the math type scale between 114% and KaTeX's usual 121%. */
+@media (max-width: 359px) {
+  .vp-doc .reading-text p.katex-block {
+    margin-inline: max(-8px, -.5em);
+    max-width: calc(100% + min(16px, 1em));
+  }
+  .vp-doc .reading-text p.katex-block > .katex-display > .katex {
+    font-size: clamp(1.14em, 6cqi, 1.21em);
+  }
+  .vp-doc .reading-text .katex-display .mfrac .mspace[style="margin-right:0.2222em;"] {
+    margin-right: .18em !important;
+  }
 }
 
 .vp-doc .katex-display .katex-base {
