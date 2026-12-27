@@ -2,6 +2,8 @@
 
 Donald E. Knuth（高德纳）著，卷 1 至卷 4B。使用 VitePress、Teek 和 KaTeX 排版。
 
+[TAOCP 中文阅读版重构实录](.github/RECONSTRUCTION.md)
+
 [打开全书目录](https://epower233.github.io/taocp-zh/) · [卷 1 · §1.3.3](https://epower233.github.io/taocp-zh/volume1/sec-1-3-3.html) · [卷 4B · 习题 400](https://epower233.github.io/taocp-zh/volume4b/sec-7-2-2-2.html#ex-7-2-2-2-400)
 
 | 分册 | 内容 |
