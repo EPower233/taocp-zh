@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2.51786 818 73.0357" width="680" height="61" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 3 264 204" width="414" height="320" role="img">
 <style>
   :root {
     --fg: #1f2328;
@@ -22,6 +22,7 @@
 </style>
 <title>带标号的两球放入三桶的九种方式</title>
 <g fill="none" stroke="var(--fg-muted)" stroke-width="1.2" stroke-linejoin="round">
+<g transform="translate(0 0)">
 <path d="M4 10v43h20V10 M8 53v10h12V53" />
 <circle cx="14" cy="45" r="7.4" />
 <circle cx="14" cy="30" r="7.4" />
@@ -37,6 +38,8 @@
 <path d="M212 10v43h20V10 M216 53v10h12V53" />
 <path d="M236 10v43h20V10 M240 53v10h12V53" />
 <circle cx="246" cy="45" r="7.4" />
+</g>
+<g transform="translate(-276 69)">
 <path d="M280 10v43h20V10 M284 53v10h12V53" />
 <circle cx="290" cy="45" r="7.4" />
 <path d="M304 10v43h20V10 M308 53v10h12V53" />
@@ -52,6 +55,8 @@
 <circle cx="498" cy="45" r="7.4" />
 <path d="M512 10v43h20V10 M516 53v10h12V53" />
 <circle cx="522" cy="45" r="7.4" />
+</g>
+<g transform="translate(-552 138)">
 <path d="M556 10v43h20V10 M560 53v10h12V53" />
 <circle cx="566" cy="45" r="7.4" />
 <path d="M580 10v43h20V10 M584 53v10h12V53" />
@@ -68,51 +73,58 @@
 <circle cx="798" cy="45" r="7.4" />
 <circle cx="798" cy="30" r="7.4" />
 </g>
+</g>
 <g text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="10" fill="var(--fg)">
-<text x="14" y="61" font-size="8">A</text>
+<g transform="translate(0 0)">
+<text x="14" y="61" font-size="8.7">A</text>
 <text x="14" y="48.4">1</text>
 <text x="14" y="33.4">2</text>
-<text x="38" y="61" font-size="8">B</text>
-<text x="62" y="61" font-size="8">C</text>
-<text x="106" y="61" font-size="8">A</text>
+<text x="38" y="61" font-size="8.7">B</text>
+<text x="62" y="61" font-size="8.7">C</text>
+<text x="106" y="61" font-size="8.7">A</text>
 <text x="106" y="48.4">1</text>
-<text x="130" y="61" font-size="8">B</text>
+<text x="130" y="61" font-size="8.7">B</text>
 <text x="130" y="48.4">2</text>
-<text x="154" y="61" font-size="8">C</text>
-<text x="198" y="61" font-size="8">A</text>
+<text x="154" y="61" font-size="8.7">C</text>
+<text x="198" y="61" font-size="8.7">A</text>
 <text x="198" y="48.4">1</text>
-<text x="222" y="61" font-size="8">B</text>
-<text x="246" y="61" font-size="8">C</text>
+<text x="222" y="61" font-size="8.7">B</text>
+<text x="246" y="61" font-size="8.7">C</text>
 <text x="246" y="48.4">2</text>
-<text x="290" y="61" font-size="8">A</text>
+</g>
+<g transform="translate(-276 69)">
+<text x="290" y="61" font-size="8.7">A</text>
 <text x="290" y="48.4">2</text>
-<text x="314" y="61" font-size="8">B</text>
+<text x="314" y="61" font-size="8.7">B</text>
 <text x="314" y="48.4">1</text>
-<text x="338" y="61" font-size="8">C</text>
-<text x="382" y="61" font-size="8">A</text>
-<text x="406" y="61" font-size="8">B</text>
+<text x="338" y="61" font-size="8.7">C</text>
+<text x="382" y="61" font-size="8.7">A</text>
+<text x="406" y="61" font-size="8.7">B</text>
 <text x="406" y="48.4">1</text>
 <text x="406" y="33.4">2</text>
-<text x="430" y="61" font-size="8">C</text>
-<text x="474" y="61" font-size="8">A</text>
-<text x="498" y="61" font-size="8">B</text>
+<text x="430" y="61" font-size="8.7">C</text>
+<text x="474" y="61" font-size="8.7">A</text>
+<text x="498" y="61" font-size="8.7">B</text>
 <text x="498" y="48.4">1</text>
-<text x="522" y="61" font-size="8">C</text>
+<text x="522" y="61" font-size="8.7">C</text>
 <text x="522" y="48.4">2</text>
-<text x="566" y="61" font-size="8">A</text>
+</g>
+<g transform="translate(-552 138)">
+<text x="566" y="61" font-size="8.7">A</text>
 <text x="566" y="48.4">2</text>
-<text x="590" y="61" font-size="8">B</text>
-<text x="614" y="61" font-size="8">C</text>
+<text x="590" y="61" font-size="8.7">B</text>
+<text x="614" y="61" font-size="8.7">C</text>
 <text x="614" y="48.4">1</text>
-<text x="658" y="61" font-size="8">A</text>
-<text x="682" y="61" font-size="8">B</text>
+<text x="658" y="61" font-size="8.7">A</text>
+<text x="682" y="61" font-size="8.7">B</text>
 <text x="682" y="48.4">2</text>
-<text x="706" y="61" font-size="8">C</text>
+<text x="706" y="61" font-size="8.7">C</text>
 <text x="706" y="48.4">1</text>
-<text x="750" y="61" font-size="8">A</text>
-<text x="774" y="61" font-size="8">B</text>
-<text x="798" y="61" font-size="8">C</text>
+<text x="750" y="61" font-size="8.7">A</text>
+<text x="774" y="61" font-size="8.7">B</text>
+<text x="798" y="61" font-size="8.7">C</text>
 <text x="798" y="48.4">1</text>
 <text x="798" y="33.4">2</text>
+</g>
 </g>
 </svg>

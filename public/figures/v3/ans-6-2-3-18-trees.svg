@@ -91,7 +91,7 @@
 </g>
 <g data-node="a01" data-role="internal">
 <ellipse cx="126.5" cy="88" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
-<text x="114.5" y="86" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">E</text>
+<text x="114.5" y="93" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">E</text>
 </g>
 <g data-node="a0" data-role="internal">
 <ellipse cx="92" cy="54" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
@@ -119,7 +119,7 @@
 </g>
 <g data-node="a1" data-role="internal">
 <ellipse cx="195.5" cy="54" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
-<text x="183.5" y="52" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">H</text>
+<text x="207.5" y="52" text-anchor="start" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">H</text>
 </g>
 <g data-node="a" data-role="internal">
 <ellipse cx="143.75" cy="20" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
@@ -150,7 +150,7 @@
 </g>
 <g data-node="b01" data-role="internal">
 <ellipse cx="350.75" cy="88" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
-<text x="338.75" y="86" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">M</text>
+<text x="338.75" y="93" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">M</text>
 </g>
 <g data-node="b0" data-role="internal">
 <ellipse cx="319.125" cy="54" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
@@ -178,7 +178,7 @@
 </g>
 <g data-node="b1" data-role="internal">
 <ellipse cx="425.5" cy="54" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
-<text x="413.5" y="52" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="437.5" y="52" text-anchor="start" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
 </g>
 <g data-node="b" data-role="internal">
 <ellipse cx="372.312" cy="20" rx="8.5" ry="8.5" fill="var(--bg-surface)" />

@@ -20,7 +20,7 @@
   }
   svg { color: var(--fg); fill: var(--fg); }
 </style>
-<title id="title">图式 (142)</title><desc id="desc">前序森林映射到横向堆的七条路径；虚线 1100 为超出范围的补充结点。</desc><style>line,rect{stroke:var(--fg);stroke-width:1.4}text{font:19px Georgia,serif;text-anchor:middle;dominant-baseline:central;fill:#111}.annotation{font-size:14px;text-anchor:start}</style>
+<title id="title">图式 (142)</title><desc id="desc">前序森林映射到横向堆的七条路径；虚线 1100 为超出范围的补充结点。</desc><style>line,rect{stroke:var(--fg);stroke-width:1.4}text{font:18px "Times New Roman", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", serif;text-anchor:middle;dominant-baseline:central;fill:var(--fg)}.annotation{font-size:14px;text-anchor:start}</style>
 <rect width="724" height="205" fill="none" style="stroke:none" />
 <line data-edge="8:4" x1="405" y1="24" x2="235" y2="75" />
 <line data-edge="8:12" x1="405" y1="24" x2="688" y2="75" />
@@ -33,7 +33,7 @@
 <line data-edge="12:10" x1="688" y1="75" x2="568" y2="126" />
 <line data-edge="10:9" x1="568" y1="126" x2="531" y2="177" />
 <g data-node="8"><rect x="379.6" y="12" width="50.8" height="24" rx="12" fill="var(--bg-surface)" /><text x="405" y="24">1000</text></g><text class="annotation" x="434.4" y="17">B→Λ</text>
-<g data-node="4"><rect x="209.6" y="63" width="50.8" height="24" rx="12" fill="var(--bg-surface)" /><text x="235" y="75">0100</text></g><text class="annotation" x="264.4" y="82">D→A→Λ</text>
+<g data-node="4"><rect x="209.6" y="63" width="50.8" height="24" rx="12" fill="var(--bg-surface)" /><text x="235" y="75">0100</text></g><text class="annotation" x="268" y="75">D→A→Λ</text>
 <g data-node="12"><rect x="662.6" y="63" width="50.8" height="24" rx="12" fill="var(--bg-surface)" stroke-dasharray="2 2" /><text x="688" y="75">1100</text></g>
 <g data-node="2"><rect x="83.6" y="114" width="50.8" height="24" rx="12" fill="var(--bg-surface)" /><text x="109" y="126">0010</text></g><text class="annotation" x="138.4" y="133">C→A</text>
 <g data-node="6"><rect x="335.6" y="114" width="50.8" height="24" rx="12" fill="var(--bg-surface)" /><text x="361" y="126">0110</text></g><text class="annotation" x="390.4" y="133">J→G→D</text>

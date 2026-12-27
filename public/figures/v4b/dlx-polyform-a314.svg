@@ -5,7 +5,7 @@
     --fg-muted: #57606a;
     --bg-surface: #ffffff;
     --surface: #f6f8fa;
-    --surface-mid: #d0d7de;
+    --surface-mid: #93a4b6;
     --stroke-mid: #8c959f;
   }
   @media (prefers-color-scheme: dark) {
@@ -14,7 +14,7 @@
     --fg-muted: #9da7b3;
     --bg-surface: #1b1f24;
     --surface: #21262d;
-    --surface-mid: #2f363f;
+    --surface-mid: #738598;
     --stroke-mid: #7d8590;
     }
   }

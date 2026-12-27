@@ -17,18 +17,19 @@
     :root {
     --fg: #e6edf3;
     --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
+    --bg-surface: #e4e9f0;
     --surface: #21262d;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
-    --accent-1: #fa4242;
-    --accent-2: #fc7e7e;
+    --accent-1: #a93439;
+    --accent-2: #fa6666;
     --tint-1: hsla(0, 80%, 56%, 0.26);
-    --accent-3: #fadb42;
-    --accent-4: #fceb92;
+    --accent-3: #a88822;
+    --accent-4: #f8df7f;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }
+  @media (prefers-color-scheme: dark) { path { --fg:#19212e } }
 </style>
 <defs>
 <clipPath id="clip-0">

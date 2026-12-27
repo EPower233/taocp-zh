@@ -2,27 +2,24 @@ import Teek from 'vitepress-theme-teek'
 import 'vitepress-theme-teek/theme-chalk/index.css'
 import 'katex/dist/katex.min.css'
 import './custom.css'
-import { tokenizeZh } from '../search-tokenizer'
+import './math-reader.css'
+import './aligned-math.css'
+import './tables.css'
+import './printouts.css'
+import './sequences.css'
+import './notation.css'
+import './catalogue.css'
+import './stream.css'
+import ReaderLayout from './ReaderLayout.vue'
 
 export default {
   extends: Teek,
-  enhanceApp({ siteData }: { siteData?: { value?: any } }) {
-    // Re-attach the CJK tokenizer in browser runtime (VitePress strips functions when JSON-serializing siteData).
-    const search = siteData?.value?.themeConfig?.search
-    if (search?.provider === 'local') {
-      search.options = search.options || {}
-      search.options.miniSearch = search.options.miniSearch || {}
-      search.options.miniSearch.options = {
-        ...(search.options.miniSearch.options || {}),
-        tokenize: tokenizeZh,
-      }
-    }
+  Layout: ReaderLayout,
+  enhanceApp() {
     if (typeof window === 'undefined') return
-    const { pathname, search: query, hash } = window.location
+    const { pathname, search, hash } = window.location
     // VitePress uses the article pathname to produce the SSR class name.
-    const canonicalPath = pathname.replace(/%2b/gi, '+')
-    if (canonicalPath !== pathname) {
-      window.history.replaceState(window.history.state, '', canonicalPath + query + hash)
-    }
+    const path = pathname.replace(/%2b/gi, '+')
+    if (path !== pathname) window.history.replaceState(window.history.state, '', path + search + hash)
   },
 }

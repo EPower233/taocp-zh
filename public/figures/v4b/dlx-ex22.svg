@@ -19,6 +19,7 @@
     }
   }
   svg { color: var(--fg); fill: var(--fg); }
+  use.queen { stroke: var(--fg); stroke-width: 1.8; }
 </style>
 <defs>
 <g>
@@ -98,31 +99,31 @@
 <path fill="none" stroke-width="0.121849" stroke-linecap="round" stroke-linejoin="round" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00141988 -0.00134802 L 26.881918 -0.00134802 " transform="matrix(0.984828, 0, 0, -0.984828, 12.76032, 24.27211)" />
 <path fill="none" stroke-width="0.121849" stroke-linecap="round" stroke-linejoin="round" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00141988 -0.00107005 L 26.881918 -0.00107005 " transform="matrix(0.984828, 0, 0, -0.984828, 12.76032, 27.21379)" />
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="24.523692" y="3.827188" />
+<use class="queen" xlink:href="#glyph-1-0" x="24.523692" y="3.827188" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="18.647132" y="6.774915" />
+<use class="queen" xlink:href="#glyph-1-0" x="18.647132" y="6.774915" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="27.47142" y="9.722643" />
+<use class="queen" xlink:href="#glyph-1-0" x="27.47142" y="9.722643" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="36.295707" y="12.670371" />
+<use class="queen" xlink:href="#glyph-1-0" x="36.295707" y="12.670371" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="15.699405" y="15.618098" />
+<use class="queen" xlink:href="#glyph-1-0" x="15.699405" y="15.618098" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="33.347979" y="18.565826" />
+<use class="queen" xlink:href="#glyph-1-0" x="33.347979" y="18.565826" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="12.751677" y="21.513553" />
+<use class="queen" xlink:href="#glyph-1-0" x="12.751677" y="21.513553" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="21.575964" y="24.461281" />
+<use class="queen" xlink:href="#glyph-1-0" x="21.575964" y="24.461281" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="30.400252" y="27.409009" />
+<use class="queen" xlink:href="#glyph-1-0" x="30.400252" y="27.409009" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
 <use xlink:href="#glyph-0-0" x="46.498544" y="16.190615" />
@@ -150,31 +151,31 @@
 <path fill="none" stroke-width="0.121849" stroke-linecap="round" stroke-linejoin="round" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00184189 -0.00134802 L 26.878374 -0.00134802 " transform="matrix(0.984828, 0, 0, -0.984828, 58.673967, 24.27211)" />
 <path fill="none" stroke-width="0.121849" stroke-linecap="round" stroke-linejoin="round" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00184189 -0.00107005 L 26.878374 -0.00107005 " transform="matrix(0.984828, 0, 0, -0.984828, 58.673967, 27.21379)" />
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="58.670717" y="3.827188" />
+<use class="queen" xlink:href="#glyph-1-0" x="58.670717" y="3.827188" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="67.495005" y="6.774915" />
+<use class="queen" xlink:href="#glyph-1-0" x="67.495005" y="6.774915" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="73.371564" y="9.722643" />
+<use class="queen" xlink:href="#glyph-1-0" x="73.371564" y="9.722643" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="64.547277" y="12.670371" />
+<use class="queen" xlink:href="#glyph-1-0" x="64.547277" y="12.670371" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="82.195851" y="15.618098" />
+<use class="queen" xlink:href="#glyph-1-0" x="82.195851" y="15.618098" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="61.599549" y="18.565826" />
+<use class="queen" xlink:href="#glyph-1-0" x="61.599549" y="18.565826" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="79.248124" y="21.513553" />
+<use class="queen" xlink:href="#glyph-1-0" x="79.248124" y="21.513553" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="70.423837" y="24.461281" />
+<use class="queen" xlink:href="#glyph-1-0" x="70.423837" y="24.461281" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="76.300396" y="27.409009" />
+<use class="queen" xlink:href="#glyph-1-0" x="76.300396" y="27.409009" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
 <use xlink:href="#glyph-0-0" x="92.411206" y="16.190615" />
@@ -224,32 +225,32 @@
 <path fill="none" stroke-width="0.121849" stroke-linecap="round" stroke-linejoin="round" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00108931 -0.00107005 L 26.879409 -0.00107005 " transform="matrix(0.984828, 0, 0, -0.984828, 103.817479, 27.21379)" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="103.815312" y="3.827188" />
+<use class="queen" xlink:href="#glyph-1-0" x="103.815312" y="3.827188" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="124.411614" y="6.774915" />
+<use class="queen" xlink:href="#glyph-1-0" x="124.411614" y="6.774915" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="112.6396" y="9.722643" />
+<use class="queen" xlink:href="#glyph-1-0" x="112.6396" y="9.722643" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="106.76304" y="12.670371" />
+<use class="queen" xlink:href="#glyph-1-0" x="106.76304" y="12.670371" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="121.463887" y="15.618098" />
+<use class="queen" xlink:href="#glyph-1-0" x="121.463887" y="15.618098" />
 </g>
 <g clip-path="url(#clip-11)">
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="127.340446" y="18.565826" />
+<use class="queen" xlink:href="#glyph-1-0" x="127.340446" y="18.565826" />
 </g>
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="118.516159" y="21.513553" />
+<use class="queen" xlink:href="#glyph-1-0" x="118.516159" y="21.513553" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="109.691872" y="24.461281" />
+<use class="queen" xlink:href="#glyph-1-0" x="109.691872" y="24.461281" />
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="115.568432" y="27.409009" />
+<use class="queen" xlink:href="#glyph-1-0" x="115.568432" y="27.409009" />
 </g>
 </svg>

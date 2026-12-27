@@ -74,9 +74,7 @@ $$
 
 <a id="eq-7-2"></a>
 
-![16阶兰福德配对的平衡杆布局及配对连接](/figures/v4a/diagram-7-2-langford.svg)
-
-(2)
+![16阶兰福德配对的平衡杆布局及配对连接](/figures/v4a/diagram-7-2-langford.svg)　(2)
 
 换句话说，我们有 $15.5\cdot16+14.5\cdot6+\cdots+0.5\cdot8=0.5\cdot11+\cdots+14.5\cdot4+15.5\cdot7$。同时，其中还有另一种平衡 $16+6+\cdots+8=11+16+\cdots+7$，因此还有 $16\cdot16+15\cdot6+\cdots+1\cdot8=1\cdot11+\cdots+15\cdot4+16\cdot7$。
 
@@ -113,7 +111,20 @@ $$
 
 当 $n=2$ 时，问题显然无解。但是，当 $n=6$ 时，欧拉在检验了“数量非常可观的”不符合要求的方阵排列后遇到了困难。他证明任何实际解都将导致另外一些显得不同的解，而且他不认为自己忽视了所有这样的解。因此他宣称：“我毫不犹豫地得出结论，不可能生成一个完全的 36 格方阵，而且这种不可能性会延伸到 $n=10,n=14,\ldots$ 以及所有剩余的 $n\bmod4=2$.”
 
-按照 36 名军官的军团和军衔，欧拉给他们起名为 $a\alpha,a\beta,a\gamma,a\delta,a\epsilon,a\zeta,b\alpha,b\beta,b\gamma,b\delta,b\epsilon,b\zeta,c\alpha,c\beta,c\gamma,c\delta,c\epsilon,c\zeta,d\alpha,d\beta,d\gamma,d\delta,d\epsilon,d\zeta,e\alpha,e\beta,e\gamma,e\delta,e\epsilon,e\zeta,f\alpha,f\beta,f\gamma,f\delta,f\epsilon,f\zeta$。他注意到，任何解都会有两个独立的方阵，一个是拉丁字母方阵，另一个是希腊字母方阵。假定每个方阵在各行和各列有不同的项。欧拉从 $\{a,b,c,d,e,f\}$ 的可能构造（称为**拉丁方**）着手研究。拉丁方可以同希腊方配对构成“希腊-拉丁方”，只要这两个方阵是彼此**正交**的，也就是说，如果重叠两个方阵，同样的（拉丁，希腊）配对不会出现在一处以上的地方。例如，如果我们令 $a=\mathrm A$，$b=\mathrm K$，$c=\mathrm Q$，$d=\mathrm J$，$\alpha=\clubsuit$，$\beta=\spadesuit$，$\gamma=\diamondsuit$，$\delta=\heartsuit$，那么，[图 1](#fig-7-1) 等价于以下拉丁方、希腊方和希腊-拉丁方：
+按照 36 名军官的军团和军衔，欧拉给他们起名为
+
+$$
+\begin{aligned}
+&a\alpha,a\beta,a\gamma,a\delta,a\epsilon,a\zeta,\\
+&b\alpha,b\beta,b\gamma,b\delta,b\epsilon,b\zeta,\\
+&c\alpha,c\beta,c\gamma,c\delta,c\epsilon,c\zeta,\\
+&d\alpha,d\beta,d\gamma,d\delta,d\epsilon,d\zeta,\\
+&e\alpha,e\beta,e\gamma,e\delta,e\epsilon,e\zeta,\\
+&f\alpha,f\beta,f\gamma,f\delta,f\epsilon,f\zeta.
+\end{aligned}
+$$
+
+他注意到，任何解都会有两个独立的方阵，一个是拉丁字母方阵，另一个是希腊字母方阵。假定每个方阵在各行和各列有不同的项。欧拉从 $\{a,b,c,d,e,f\}$ 的可能构造（称为**拉丁方**）着手研究。拉丁方可以同希腊方配对构成“希腊-拉丁方”，只要这两个方阵是彼此**正交**的，也就是说，如果重叠两个方阵，同样的（拉丁，希腊）配对不会出现在一处以上的地方。例如，如果我们令 $a=\mathrm A$，$b=\mathrm K$，$c=\mathrm Q$，$d=\mathrm J$，$\alpha=\clubsuit$，$\beta=\spadesuit$，$\gamma=\diamondsuit$，$\delta=\heartsuit$，那么，[图 1](#fig-7-1) 等价于以下拉丁方、希腊方和希腊-拉丁方：
 
 <a id="eq-7-5"></a>
 
@@ -158,6 +169,7 @@ $$
 <a id="eq-7-6"></a>
 
 $$
+\begin{gathered}
 L=\begin{bmatrix}
 0&1&2&3&4&5&6&7&8&9\\
 1&8&3&2&5&4&7&6&9&0\\
@@ -169,7 +181,7 @@ L=\begin{bmatrix}
 7&4&1&8&0&2&9&3&5&6\\
 8&3&6&0&9&1&5&2&4&7\\
 9&2&8&1&6&7&4&0&3&5
-\end{bmatrix},\quad
+\end{bmatrix},\\
 M=\begin{bmatrix}
 0&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup\\
 1&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup\\
@@ -181,7 +193,8 @@ M=\begin{bmatrix}
 7&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup\\
 8&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup\\
 9&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup&\sqcup
-\end{bmatrix}.\tag{6}
+\end{bmatrix}.
+\end{gathered}\tag{6}
 $$
 
 <a id="pdf-020"></a><a id="p-5"></a>
@@ -201,7 +214,7 @@ $$
 <a id="eq-7-7"></a>
 
 $$
-\begin{bmatrix}
+\small \begin{bmatrix}
 0&1&2&3&4&5&6&7&8&9\\
 1&8&3&2&5&4&7&6&9&0\\
 2&9&5&6&3&0&8&4&7&1\\
@@ -212,7 +225,7 @@ $$
 7&4&1&8&0&2&9&3&5&6\\
 8&3&6&0&9&1&5&2&4&7\\
 9&2&8&1&6&7&4&0&3&5
-\end{bmatrix}\quad\perp\quad
+\end{bmatrix}\perp
 \begin{bmatrix}
 0&2&8&5&9&4&7&3&6&1\\
 1&7&4&9&3&6&5&0&2&8\\
@@ -277,9 +290,9 @@ $$
 
 （共有 5757 个单词——太多了，无法全部显示在这里，但是可以很容易想到那些未列出的单词。）这是一张个人列表，在 1972 年到 1992 年间汇集而成。我意识到这样的单词将成为检验很多类组合算法的 $\mathtt{ideal}$ （理想）[^p7-1] 数据，从而开始这项工作。
 
-这张表特意限制在我实际使用过的那些单词，它们是英语语言中的 $\mathtt{truly}$ （真实）词汇。在未删节的字典中，包含数以千计难以理解的词条，如 $\mathtt{aalii,abamp,\ldots,zymin,zyxst}$，这样的单词对玩拼字游戏 Scrabble® 的人特别有用。但是，对于不知道它们的人而言，陌生的单词往往会 $\mathtt{spoil}$ （败坏）他们的兴致。所以，我用了 20 年，分门别类地记录所有这样的 $\mathtt{words}$ （单词），看来它们对于阐释《计算机程序设计艺术》的 $\mathtt{goals}$ （目标）是 $\mathtt{right}$ （恰当）的。
+这张表特意限制在我实际使用过的那些单词，它们是英语语言中的 $\mathtt{truly}$ （真实）词汇。在未删节的字典中，包含数以千计难以理解的词条，如 $\mathtt{aalii,}\,\allowbreak \mathtt{abamp,}\,\allowbreak \mathtt{\ldots,zymin,zyxst}$，这样的单词对玩拼字游戏 Scrabble® 的人特别有用。但是，对于不知道它们的人而言，陌生的单词往往会 $\mathtt{spoil}$ （败坏）他们的兴致。所以，我用了 20 年，分门别类地记录所有这样的 $\mathtt{words}$ （单词），看来它们对于阐释《计算机程序设计艺术》的 $\mathtt{goals}$ （目标）是 $\mathtt{right}$ （恰当）的。
 
-最后，为了有个可重复试验的 $\mathtt{fixed}$ （固定）$\mathtt{point}$ （点），必须冻结单词集合。英语这门语言总是在演变，但 5757 个 SGB 单词将始终保持不变——虽然我多次受到诱惑，试图添加少量在 1992 年还不知道的单词，如 $\mathtt{chads,stent,blogs,ditzy,phish,bling}$，可能还有 $\mathtt{tetch}$。不，不行，$\mathtt{noway}$ （此路不通）。对 SGB 做出任何改变的时机早已 $\mathtt{ended}$ （终止）：$\mathtt{finis}$ （结束了）。
+最后，为了有个可重复试验的 $\mathtt{fixed}$ （固定）$\mathtt{point}$ （点），必须冻结单词集合。英语这门语言总是在演变，但 5757 个 SGB 单词将始终保持不变——虽然我多次受到诱惑，试图添加少量在 1992 年还不知道的单词，如 $\mathtt{chads,}\,\allowbreak \mathtt{stent,}\,\allowbreak \mathtt{blogs,}\,\allowbreak \mathtt{ditzy,}\,\allowbreak \mathtt{phish,}\,\allowbreak \mathtt{bling}$，可能还有 $\mathtt{tetch}$。不，不行，$\mathtt{noway}$ （此路不通）。对 SGB 做出任何改变的时机早已 $\mathtt{ended}$ （终止）：$\mathtt{finis}$ （结束了）。
 
 > 下述词汇表旨在包含所有众所周知的英文单词……<br>
 > ……这些单词可在社会中普遍使用，也可用作“链环”……<br>
@@ -297,11 +310,11 @@ $$
 \lVert(24,20,2,2,0)-(0,1,20,25,25)\rVert_2=\sqrt{24^2+19^2+18^2+23^2+25^2}=\sqrt{2415}.
 $$
 
-整个斯坦福图库，包括它的全部程序和数据集，可以直接从我的网站 <https://www-cs-faculty.stanford.edu/~knuth/sgb.html> 下载。SGB 的全部单词表更容易获取，它保存在同一地点的 `sgb-words.txt` 文件中。该文件有 5757 行，每行一个单词，从 $\mathtt{which}$ 开始，以 $\mathtt{pupal}$ 结束，单词按其使用频度排序。例如，排列在 1000、2000、3000、4000、5000 位的单词分别是 $\mathtt{ditch,galls,visas,faker,pismo}$。本章将用记号 $\operatorname{WORDS}(n)$ 代表与这一顺序对应的 $n$ 个最常见单词。
+整个斯坦福图库，包括它的全部程序和数据集，可以直接从我的网站 <https://www-cs-faculty.stanford.edu/~knuth/sgb.html> 下载。SGB 的全部单词表更容易获取，它保存在同一地点的 `sgb-words.txt` 文件中。该文件有 5757 行，每行一个单词，从 $\mathtt{which}$ 开始，以 $\mathtt{pupal}$ 结束，单词按其使用频度排序。例如，排列在 1000、2000、3000、4000、5000 位的单词分别是 $\mathtt{ditch,}\,\allowbreak \mathtt{galls,}\,\allowbreak \mathtt{visas,}\,\allowbreak \mathtt{faker,}\,\allowbreak \mathtt{pismo}$。本章将用记号 $\operatorname{WORDS}(n)$ 代表与这一顺序对应的 $n$ 个最常见单词。
 
 顺便说一下，五字母单词包括很多四字母单词的复数形式，也没有做过维多利亚式的考究审查。可能的唐突词汇已从 *The Official Scrabble® Players Dictionary* 中删除，但没有从 SGB 中删除。为了保证在以 SGB 词汇表为基础的专业论文中不出现语义上不恰当的术语，一种方法是仅限制 $\operatorname{WORDS}(n)$，比如说 $n=3000$。
 
-[习题 26](#ex-7-26)–37 可以用作初步利用 SGB 词汇的预备练习，其中可以见到这一整章中的许多不同组合状态。例如，在关注覆盖问题时，我们注意到 $\mathtt{third\ flock\ began\ jumps}$ 这四个单词包含字母表前 21 个字母中的 20 个字母。例如在 $\{\mathtt{becks,fjord,glitz,nymph,squaw}\}$ 中，五个单词最多可以包含 24 个不同的字母——除非我们利用一个罕见的非 SGB 单词，如 $\mathtt{waqfs}$ （伊斯兰宗教捐赠），它同 $\{\mathtt{gyved,bronx,chimp,klutz}\}$ 组合可以包含 25 个字母。
+[习题 26](#ex-7-26)–37 可以用作初步利用 SGB 词汇的预备练习，其中可以见到这一整章中的许多不同组合状态。例如，在关注覆盖问题时，我们注意到 $\mathtt{third\ flock\ began\ jumps}$ 这四个单词包含字母表前 21 个字母中的 20 个字母。例如在 $\{\mathtt{becks,}\,\allowbreak \mathtt{fjord,}\,\allowbreak \mathtt{glitz,}\,\allowbreak \mathtt{nymph,}\,\allowbreak \mathtt{squaw}\}$ 中，五个单词最多可以包含 24 个不同的字母——除非我们利用一个罕见的非 SGB 单词，如 $\mathtt{waqfs}$ （伊斯兰宗教捐赠），它同 $\{\mathtt{gyved,bronx,chimp,klutz}\}$ 组合可以包含 25 个字母。
 
 仅用取自 $\operatorname{WORDS}(400)$ 的单词就足以构成一个词方（word square）：
 
@@ -360,7 +373,10 @@ $$
 <a id="eq-7-12"></a>
 
 $$
-\mathtt{basic}\mathrel{\text{—}}\mathtt{basis}\mathrel{\text{—}}\mathtt{bases}\mathrel{\text{—}}\mathtt{based}\mathrel{\text{—}}\mathtt{baked}\mathrel{\text{—}}\mathtt{naked}\mathrel{\text{—}}\mathtt{named}\mathrel{\text{—}}\mathtt{names}\mathrel{\text{—}}\mathtt{games}\tag{12}
+\begin{aligned}
+&\mathtt{basic}\mathrel{\text{—}}\mathtt{basis}\mathrel{\text{—}}\mathtt{bases}\mathrel{\text{—}}\mathtt{based}\mathrel{\text{—}}\mathtt{baked}\\
+&\quad{}\mathrel{\text{—}}\mathtt{naked}\mathrel{\text{—}}\mathtt{named}\mathrel{\text{—}}\mathtt{names}\mathrel{\text{—}}\mathtt{games}
+\end{aligned}\tag{12}
 $$
 
 是一个值得注意的例子。
@@ -370,7 +386,10 @@ $$
 <a id="eq-7-13"></a>
 
 $$
-\mathtt{chaos}\mathrel{\text{—}}\mathtt{chose}\mathrel{\text{—}}\mathtt{chore}\mathrel{\text{—}}\mathtt{score}\mathrel{\text{—}}\mathtt{store}\mathrel{\text{—}}\mathtt{stare}\mathrel{\text{—}}\mathtt{spare}\mathrel{\text{—}}\mathtt{space}\mathrel{\text{—}}\mathtt{peace}.\tag{13}
+\begin{aligned}
+&\mathtt{chaos}\mathrel{\text{—}}\mathtt{chose}\mathrel{\text{—}}\mathtt{chore}\mathrel{\text{—}}\mathtt{score}\mathrel{\text{—}}\mathtt{store}\\
+&\quad{}\mathrel{\text{—}}\mathtt{stare}\mathrel{\text{—}}\mathtt{spare}\mathrel{\text{—}}\mathtt{space}\mathrel{\text{—}}\mathtt{peace}.
+\end{aligned}\tag{13}
 $$
 
 （在这个规则中，我们删除一个字母，然后插入另一个字母，可能在不同的位置。）或者，我们可以选择一种完全不同的策略，例如，在单词矢量 $a_1a_2a_3a_4a_5$ 与 $b_1b_2b_3b_4b_5$ 之间设置一条边，当且仅当它们的点积 $a_1b_1+a_2b_2+a_3b_3+a_4b_4+a_5b_5$ 是某个参数 $m$ 的倍数。图算法在不同数据类型的基础上兴盛起来。
@@ -405,7 +424,7 @@ $$
 
 一个包含 $n$ 个顶点和 $e$ 条边的图，我们说它有 $n$ 阶和 $e$ 大小。最简单和最重要的 $n$ 阶图是完全图 $K_n$、路径 $P_n$ 和圈 $C_n$。假定顶点集为 $V=\{1,2,\ldots,n\}$，那么
 
-- 对于 $1\le u<v\le n$，$K_n$ 有 $C_{n}^{2}=\dfrac12n(n-1)$ 条边 $u\mathrel{\text{—}}v$；每个 $n$ 顶点图是 $K_n$ 的生成子图。
+- 对于 $1\le u<v\le n$，$K_n$ 有 $C_{n}^{2}=n(n-1)/2$ 条边 $u\mathrel{\text{—}}v$；每个 $n$ 顶点图是 $K_n$ 的生成子图。
 - 当 $n\ge1$ 时，对于 $1\le v<n$，$P_n$ 有 $n-1$ 条边 $v\mathrel{\text{—}}(v+1)$；它是一条长度为 $n-1$ 的从 $1$ 到 $n$ 的路径。
 - 当 $n\ge1$ 时，对于 $1\le v\le n$，$C_n$ 有 $n$ 条边 $v\mathrel{\text{—}}((v\bmod n)+1)$；仅当 $n\ge3$ 时它是一个图（但是 $C_1$ 和 $C_2$ 是多重图）。
 
@@ -435,9 +454,7 @@ $$
 
 <a id="eq-7-16"></a>
 
-![与3立方同构的六种画法](/figures/v4a/diagram-7-16-six-cubes.svg)
-
-(16)
+![与3立方同构的六种画法](/figures/v4a/diagram-7-16-six-cubes.svg)　(16)
 
 的每一个与[图 2](#fig-7-2)(d) 的 3 立方都是同构的。[图 2](#fig-7-2)(f) 中赫瓦塔尔图的形式是约翰·邦迪在赫瓦塔尔的文章发表多年之后发现的，由此揭示了意外的对称性。
 
@@ -447,9 +464,7 @@ $$
 
 <a id="eq-7-17"></a>
 
-![以两字母邮政编码标记的美国本土各州及DC的图](/figures/v4a/diagram-7-17-us-states.svg)
-
-(17)
+![以两字母邮政编码标记的美国本土各州及DC的图](/figures/v4a/diagram-7-17-us-states.svg)　(17)
 
 它表示的是美国本土各州（含 DC），在后面的若干例子中我们将会用到它。为方便起见，这个示意图的 49 个顶点没有用空心圆圈，而是用两字母邮政编码作了标记。
 
@@ -509,9 +524,7 @@ $$
 
 <a id="eq-7-22"></a>
 
-![连接blood、sweat和tears的15边树](/figures/v4a/diagram-7-22-word-steiner.svg)
-
-(22)
+![连接blood、sweat和tears的15边树](/figures/v4a/diagram-7-22-word-steiner.svg)　(22)
 
 有 $15$ 条边，并且没有合适的 $14$ 条边子图。
 
@@ -539,9 +552,7 @@ $2$ 可着色图的情况在实践中特别重要。一个 $2$ 部的图通常�
 
 <a id="eq-7-23"></a>
 
-![完全多部图K1,5、K3,3和K2,2,2的例子](/figures/v4a/diagram-7-23-complete-multipartite.svg)
-
-(23)
+![完全多部图K1,5、K3,3和K2,2,2的例子](/figures/v4a/diagram-7-23-complete-multipartite.svg)　(23)
 
 <a id="pdf-029"></a><a id="p-14"></a>
 
@@ -566,9 +577,7 @@ $2$ 可着色图的情况在实践中特别重要。一个 $2$ 部的图通常�
 
 <a id="eq-7-24"></a>
 
-![可迁竞赛图、定向路径和定向圈，各有5个顶点](/figures/v4a/diagram-7-24-directed-graphs.svg)
-
-(24)
+![可迁竞赛图、定向路径和定向圈，各有5个顶点](/figures/v4a/diagram-7-24-directed-graphs.svg)　(24)
 
 我们同样有完全有向图 $J_n$，它是 $n$ 个顶点上最大的简单有向图。它包含 $n^2$ 条弧 $u\longrightarrow v$，对于 $u$ 和 $v$ 的每一种选择各有一条弧。
 
@@ -608,7 +617,11 @@ $$
 | 15 | Colonel Arbuthnot，来自印度的英国军官 |
 | 16 | Cyrus Bethman Hardman，美国侦探 |
 
+<div class="figure-caption">
+
 [图 3](#fig-7-3)　阿加莎·克里斯蒂设计的大小为 $18$ 的 $17$ 阶有向图
+
+</div>
 
 在简单有向图中，只列举顶点就足够了。例如，$1\longrightarrow0\longrightarrow8\longrightarrow14\longrightarrow8\longrightarrow3$ 是[图 3](#fig-7-3) 中的一条通道。如果顶点 $\{v_0,v_1,\ldots,v_k\}$ 互不相同，则 [(25)](#eq-7-25) 中的通道是一条定向路径；如果除 $v_k=v_0$ 之外的顶点互不相同，则它是一个定向圈。
 
@@ -620,9 +633,7 @@ $$
 
 <a id="eq-7-26"></a>
 
-![三个顶点、六条边的多重图](/figures/v4a/diagram-7-26-multigraph.svg)
-
-(26)
+![三个顶点、六条边的多重图](/figures/v4a/diagram-7-26-multigraph.svg)　(26)
 
 是一个 $3$ 阶多重图，有 $6$ 条边 $\{1,1\}$、$\{1,2\}$、$\{2,3\}$、$\{2,3\}$、$\{3,3\}$、$\{3,3\}$。在这个例子中，顶点的度是 $d(1)=d(2)=3$ 和 $d(3)=6$，因为顶点的每个环对其度的贡献为 $2$。如果我们把多重图看成有向图，那么一个边环 $v\mathrel{\text{—}}v$ 就变成了两个弧环 $v\longrightarrow v$。
 
@@ -631,11 +642,13 @@ $$
 <a id="eq-7-27"></a>
 
 $$
+\begin{gathered}
 K_3^{\rightarrow}=\begin{bmatrix}0&1&1\\0&0&1\\0&0&0\end{bmatrix},\quad
 P_3^{\rightarrow}=\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix},\quad
-C_3^{\rightarrow}=\begin{bmatrix}0&1&0\\0&0&1\\1&0&0\end{bmatrix},\quad
+C_3^{\rightarrow}=\begin{bmatrix}0&1&0\\0&0&1\\1&0&0\end{bmatrix},\\
 J_3=\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix},\quad
-A=\begin{bmatrix}2&1&0\\1&0&2\\0&2&4\end{bmatrix}.\tag{27}
+A=\begin{bmatrix}2&1&0\\1&0&2\\0&2&4\end{bmatrix}.
+\end{gathered}\tag{27}
 $$
 
 借助矩阵论的强有力的数学工具，通过研究图的邻接矩阵可以证明图的很多重要结果，[习题 65](#ex-7-65) 给出了一个特别显著的例子，说明能做什么。一个主要原因在于，矩阵乘法在有向图的情形下有一种简单的解释。考虑邻接矩阵 $A$ 的乘方，根据定义，它在 $u$ 行 $v$ 列的元素是
@@ -665,12 +678,14 @@ $$
 <a id="eq-7-30"></a>
 
 $$
+\begin{gathered}
 \begin{bmatrix}2&1&0\\1&0&2\\0&2&4\end{bmatrix},\quad
 \begin{bmatrix}2&0&1\\0&4&2\\1&2&0\end{bmatrix},\quad
-\begin{bmatrix}0&1&2\\1&2&0\\2&0&4\end{bmatrix},\quad
+\begin{bmatrix}0&1&2\\1&2&0\\2&0&4\end{bmatrix},\\
 \begin{bmatrix}0&2&1\\2&4&0\\1&0&2\end{bmatrix},\quad
 \begin{bmatrix}4&0&2\\0&2&1\\2&1&0\end{bmatrix},\quad
-\begin{bmatrix}4&2&0\\2&0&1\\0&1&2\end{bmatrix}\tag{30}
+\begin{bmatrix}4&2&0\\2&0&1\\0&1&2\end{bmatrix}
+\end{gathered}\tag{30}
 $$
 
 是图 [(26)](#eq-7-26) 的全部邻接矩阵，没有其他的了。
@@ -771,7 +786,7 @@ $$
 >
 > - **B7. [对 $a$ 循环。]** 置 $a\leftarrow\operatorname{NEXT}(a)$，返回 B5。
 >
-> - **B8. [栈非空？]** 如果 $s\ne\Lambda$，返回 B4。否则返回 B2$。\quad\blacksquare$
+> - **B8. [栈非空？]** 如果 $s\ne\Lambda$，返回 B4。否则返回 B2。$\quad\blacksquare$
 
 这是一个称为“深度优先搜索”的通用算法的图遍历过程的变形，我们将在 7.4.1.2 节详细讨论它。当存在 $m$ 条弧和 $n$ 个顶点时，它的运行时间是 $O(m+n)$ （见[习题 70](#ex-7-70)）。所以它很适合于稀疏图的常见情况。通过少量修改，我们可以使它在以失败终止时输出一个奇数长度的圈，从而证明 $2$ 着色是不可能的（见[习题 72](#ex-7-72)）。
 
@@ -908,8 +923,10 @@ $$
 <a id="eq-7-43"></a>
 
 $$
-A\longrightarrow(B\longrightarrow C)=(A\longrightarrow B)\longrightarrow C,\quad
-A\longleftarrow(B\longleftarrow C)=(A\longleftarrow B)\longleftarrow C;\tag{43}
+\begin{gathered}
+A\longrightarrow(B\longrightarrow C)=(A\longrightarrow B)\longrightarrow C,\\
+A\longleftarrow(B\longleftarrow C)=(A\longleftarrow B)\longleftarrow C;
+\end{gathered}\tag{43}
 $$
 
 <a id="eq-7-44"></a>
@@ -958,17 +975,13 @@ $$
 
 <a id="eq-7-49"></a>
 
-![两个图及其笛卡儿积](/figures/v4a/diagram-7-49-graph-products.svg)
-
-(49)
+![两个图及其笛卡儿积](/figures/v4a/diagram-7-49-graph-products.svg)　(49)
 
 照例，这种一般结构的最简单的特殊情形在实践中是特别重要的。当 $G$ 和 $H$ 是路径或圈时，我们得到“图-纸图”，即 $m\times n$ 网格 $P_m\mathbin{\square}P_n$、$m\times n$ 柱面 $P_m\mathbin{\square}C_n$ 和 $m\times n$ 环面 $C_m\mathbin{\square}C_n$。下面是对应于 $m=3$ 和 $n=4$ 的这三种图：
 
 <a id="eq-7-50"></a>
 
-![3乘4网格、柱面及环面的图](/figures/v4a/diagram-7-50-graph-products.svg)
-
-(50)
+![3乘4网格、柱面及环面的图](/figures/v4a/diagram-7-50-graph-products.svg)　(50)
 
 其他四种值得注意的定义图积的方法被证实是有用的。在以下每一种情形，乘积图的顶点是序偶 $(u,v)$。
 
@@ -1066,7 +1079,7 @@ $$
 >
 > - **H3. [开始对 $j$ 循环。]** 置 $i\leftarrow1$，$t\leftarrow d_1$，$r\leftarrow c_t$，$j\leftarrow d_n$。
 >
-> - **H4. [生成新的边。]** 置 $c_j\leftarrow c_j-1$，$m\leftarrow c_t$。建立边 $n\mathrel{\text{—}}m$，置 $d_m\leftarrow d_m-1$，$c_t\leftarrow m-1$，$j\leftarrow j-1$。如果 $j=0$，返回 H2。否则，如果 $m=i$，置 $i\leftarrow r+1$，$t\leftarrow d_i$，$r\leftarrow c_t$ （见[习题 104](#ex-7-104)）。重复 H4$。\quad\blacksquare$
+> - **H4. [生成新的边。]** 置 $c_j\leftarrow c_j-1$，$m\leftarrow c_t$。建立边 $n\mathrel{\text{—}}m$，置 $d_m\leftarrow d_m-1$，$c_t\leftarrow m-1$，$j\leftarrow j-1$。如果 $j=0$，返回 H2。否则，如果 $m=i$，置 $i\leftarrow r+1$，$t\leftarrow d_i$，$r\leftarrow c_t$ （见[习题 104](#ex-7-104)）。重复 H4。$\quad\blacksquare$
 
 当[算法 H](#alg-7-H) 取得成功时，它定然构建出一个带有所求度序列的图。但是当它失败时，我们如何能够确定它的任务是无法完成的？基本论据以所谓“优化”的重要概念为基础：如果 $d_1\ldots d_n$ 和 $d'_1\ldots d'_n$ 是同一整数的两个分划（即假定 $d_1\geq\cdots\geq d_n$，$d'_1\geq\cdots\geq d'_n$，$d_1+\cdots+d_n=d'_1+\cdots+d'_n$），那么，如果对于 $1\leq k\leq n$ 有 $d_1+\cdots+d_k\geq d'_1+\cdots+d'_k$，我们就说 $d_1\ldots d_n$ 优化 $d'_1\ldots d'_n$。
 
@@ -1115,12 +1128,12 @@ $$
 
 $$
 \begin{gathered}
-[\mathtt{001}]=\{\mathtt{010},\mathtt{100},\mathtt{110}\};\quad
-[\mathtt{010}]=\{\mathtt{001},\mathtt{100},\mathtt{101}\};\quad
+[\mathtt{001}]=\{\mathtt{010},\mathtt{100},\mathtt{110}\};\\
+[\mathtt{010}]=\{\mathtt{001},\mathtt{100},\mathtt{101}\};\\
 [\mathtt{011}]=\{\mathtt{011},\mathtt{100},\mathtt{111}\};\\
-[\mathtt{100}]=\{\mathtt{001},\mathtt{010},\mathtt{011}\};\quad
+[\mathtt{100}]=\{\mathtt{001},\mathtt{010},\mathtt{011}\};\\
 [\mathtt{101}]=\{\mathtt{010},\mathtt{101},\mathtt{111}\};\\
-[\mathtt{110}]=\{\mathtt{001},\mathtt{110},\mathtt{111}\};\quad
+[\mathtt{110}]=\{\mathtt{001},\mathtt{110},\mathtt{111}\};\\
 [\mathtt{111}]=\{\mathtt{011},\mathtt{101},\mathtt{110}\}.
 \end{gathered}\tag{56}
 $$
@@ -1142,19 +1155,17 @@ $$
 <a id="eq-7-57"></a>
 
 $$
-\begin{array}{rc}&\begin{array}{ccccccc}[\mathtt{001}]&[\mathtt{010}]&[\mathtt{011}]&[\mathtt{100}]&[\mathtt{101}]&[\mathtt{110}]&[\mathtt{111}]\end{array}\\\begin{array}{r}\mathtt{001}\\\mathtt{010}\\\mathtt{011}\\\mathtt{100}\\\mathtt{101}\\\mathtt{110}\\\mathtt{111}\end{array}&\left(\begin{array}{ccccccc}
+\begin{array}{rc}&\begin{array}{ccccccc}[\mathtt{001}]&[\mathtt{010}]&[\mathtt{011}]&[\mathtt{100}]&[\mathtt{101}]&[\mathtt{110}]&[\mathtt{111}]\end{array}\\\begin{array}{r}\mathtt{001}\\\mathtt{010}\\\mathtt{011}\\\mathtt{100}\\\mathtt{101}\\\mathtt{110}\\\mathtt{111}\end{array}&\left[\begin{array}{ccccccc}
 \phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}\\
 \phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}\\
 \phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}\\
 \phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}\\
 \phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}\\
 \phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}\\
-\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}\end{array}\right)\end{array}
+\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{1}\phantom{\mathtt{0}]}&\phantom{[\mathtt{0}}\mathtt{0}\phantom{\mathtt{0}]}\end{array}\right]\end{array}
 $$
 
-![超图56的关联二部图，点和带方括号的边分成两类](/figures/v4a/diagram-7-57-incidence-bipartite.svg)
-
-(57)
+![超图56的关联二部图，点和带方括号的边分成两类](/figures/v4a/diagram-7-57-incidence-bipartite.svg)　(57)
 
 它包含 $28$ 个长度为 $3$ 的圈，例如
 
@@ -1313,7 +1324,7 @@ $$
 
 ### 习题 6 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 28/50：中等（约 15–30 分钟）">M28</span> <span class="taocp-ans-link ignore-header">[答案](./answers/7.md#ans-7-6)</span>
 
-（迈克尔·戈弗雷，2002）令 $f(x_1,\ldots,x_{2n})=\prod_{k=1}^{n}(x_kx_{n+k}\sum_{j=1}^{2n-k-1}x_jx_{j+k+1})$。
+（迈克尔·戈弗雷，2002）令 $f(x_1,\ldots,x_{2n})=\prod_{k=1}^{n}(x_kx_{n+k}\allowbreak \sum_{j=1}^{2n-k-1}x_jx_{j+k+1})$。
 
 (a) 证明
 

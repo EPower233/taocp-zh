@@ -103,9 +103,9 @@ title: "索引与词汇表"
 - <a id="idx-en-0066"></a>$\varepsilon$ (启发式分数的偏移量), [310](./sec-7-2-2-2.md#p-310), [577](./answers/7-2-2-2.md#p-577).
 - <a id="idx-en-0072"></a>$\varpi_n$ (第 $n$ 个贝尔数), [15](./sec-mpr.md#p-15), [101](./sec-7-2-2-1.md#p-101)–[102](./sec-7-2-2-1.md#p-102), [147](./sec-7-2-2-1.md#p-147)–[148](./sec-7-2-2-1.md#p-148), [467](./answers/7-2-2-1.md#p-467), [481](./answers/7-2-2-1.md#p-481), [530](./answers/7-2-2-1.md#p-530).
 - <a id="idx-en-0076"></a>$\varrho$ (子句活跃度的阻尼因子), [258](./sec-7-2-2-2.md#p-258), [309](./sec-7-2-2-2.md#p-309)–[311](./sec-7-2-2-2.md#p-311), [650](./answers/7-2-2-2.md#p-650).
-- <a id="idx-en-2434"></a>$\wp$ (幂集, 全部子集所成的族), [379](./answers/mpr.md#p-379), [537](./answers/7-2-2-1.md#p-537).
-- <a id="idx-en-2435"></a>$\wp$ (重言式, 恒真的子句), [187](./sec-7-2-2-2.md#p-187), [242](./sec-7-2-2-2.md#p-242), [244](./sec-7-2-2-2.md#p-244), [336](./sec-7-2-2-2.md#p-336), [364](./sec-7-2-2-2.md#p-364), [579](./answers/7-2-2-2.md#p-579), [590](./answers/7-2-2-2.md#p-590)–[592](./answers/7-2-2-2.md#p-592), [622](./answers/7-2-2-2.md#p-622).
-- <a id="idx-en-0001"></a># (数号, 或称井号, 可表示十六进制常数, 如 #c0ffee), [x](./frontmatter.md#p-x).
+- <a id="idx-en-2434"></a>$\wp$ (幂集，全部子集所成的族), [379](./answers/mpr.md#p-379), [537](./answers/7-2-2-1.md#p-537).
+- <a id="idx-en-2435"></a>$\wp$ (重言式，恒真的子句), [187](./sec-7-2-2-2.md#p-187), [242](./sec-7-2-2-2.md#p-242), [244](./sec-7-2-2-2.md#p-244), [336](./sec-7-2-2-2.md#p-336), [364](./sec-7-2-2-2.md#p-364), [579](./answers/7-2-2-2.md#p-579), [590](./answers/7-2-2-2.md#p-590)–[592](./answers/7-2-2-2.md#p-592), [622](./answers/7-2-2-2.md#p-622).
+- <a id="idx-en-0001"></a># (数号，或称井号，可表示十六进制常数，如 #c0ffee), [x](./frontmatter.md#p-x).
 - <a id="idx-en-2026"></a>0–1 矩阵, [27](./sec-mpr.md#p-27), [66](./sec-7-2-2-1.md#p-66), [83](./sec-7-2-2-1.md#p-83)–[84](./sec-7-2-2-1.md#p-84), [98](./sec-7-2-2-1.md#p-98)–[99](./sec-7-2-2-1.md#p-99), [124](./sec-7-2-2-1.md#p-124), [126](./sec-7-2-2-1.md#p-126), [127](./sec-7-2-2-1.md#p-127), [146](./sec-7-2-2-1.md#p-146), [290](./sec-7-2-2-2.md#p-290)–[293](./sec-7-2-2-2.md#p-293), [335](./sec-7-2-2-2.md#p-335), [360](./sec-7-2-2-2.md#p-360)–[361](./sec-7-2-2-2.md#p-361), [365](./sec-7-2-2-2.md#p-365), [667](./sec-app-d.md#p-667)–[668](./sec-app-d.md#p-668); 另见[网格图样](#idx-en-1395).
 - <a id="idx-en-0007"></a>0–1 矩阵, 见[由 0 和 1 构成的矩阵](#idx-en-2026).
 - <a id="idx-en-2968"></a>1 的游程, [210](./sec-7-2-2-2.md#p-210), [327](./sec-7-2-2-2.md#p-327), [359](./sec-7-2-2-2.md#p-359).
@@ -590,7 +590,7 @@ title: "索引与词汇表"
 - <a id="idx-en-0511"></a>Carlsen, Ingwer, [482](./answers/7-2-2-1.md#p-482).
 - <a id="idx-en-0512"></a>Carlson, Noble Donald, [507](./answers/7-2-2-1.md#p-507).
 - <a id="idx-en-0514"></a>Carroll, Lewis (即 Charles Lutwidge Dodgson), [v](./frontmatter.md#p-v), [313](./sec-7-2-2-2.md#p-313)–[314](./sec-7-2-2-2.md#p-314).
-- <a id="idx-en-0516"></a>Carteblanche, Filet de (笔名, 很可能属于 C. A. B. Smith), [52](./sec-7-2-2.md#p-52).
+- <a id="idx-en-0516"></a>Carteblanche, Filet de (笔名，很可能属于 C. A. B. Smith), [52](./sec-7-2-2.md#p-52).
 - <a id="idx-en-0518"></a>Cartier, Pierre Emile, [267](./sec-7-2-2-2.md#p-267), [270](./sec-7-2-2-2.md#p-270), [347](./sec-7-2-2-2.md#p-347).
 - <a id="idx-en-0519"></a>Casanova de Seingalt, Giacomo Girolamo, [380](./answers/mpr.md#p-380).
 - <a id="idx-en-0521"></a>Castawords, [444](./answers/7-2-2-1.md#p-444).
@@ -864,7 +864,7 @@ title: "索引与词汇表"
 - <a id="idx-en-0831"></a>Daykin, David Edward, [379](./answers/mpr.md#p-379).
 - <a id="idx-en-0832"></a>de Bruijn, Nicolaas Govert, [82](./sec-7-2-2-1.md#p-82), [123](./sec-7-2-2-1.md#p-123), [168](./sec-7-2-2-1.md#p-168), [526](./answers/7-2-2-1.md#p-526).
   - <a id="idx-en-0833"></a>圈, [91](./sec-7-2-2-1.md#p-91), [134](./sec-7-2-2-1.md#p-134), [155](./sec-7-2-2-1.md#p-155), [670](./sec-app-d.md#p-670).
-- <a id="idx-en-0834"></a>de Carteblanche, Filet (笔名, 很可能属于 C. A. B. Smith), [52](./sec-7-2-2.md#p-52).
+- <a id="idx-en-0834"></a>de Carteblanche, Filet (笔名，很可能属于 C. A. B. Smith), [52](./sec-7-2-2.md#p-52).
 - <a id="idx-en-0835"></a>de Jaenisch, Carl Ferdinand Andreevitch (Янишъ, Карлъ Андреевичъ), [93](./sec-7-2-2-1.md#p-93), [398](./answers/7-2-2.md#p-398).
 - <a id="idx-en-0836"></a>de La Vallée Poussin, Charles Jean Gustave Nicolas, [388](./answers/mpr.md#p-388).
 - <a id="idx-en-0837"></a>de Moivre, Abraham, [382](./answers/mpr.md#p-382).
@@ -1890,7 +1890,7 @@ title: "索引与词汇表"
   - <a id="idx-en-0780"></a>立方体的坐标, [85](./sec-7-2-2-1.md#p-85), [142](./sec-7-2-2-1.md#p-142).
   - <a id="idx-en-0781"></a>形如 $n^3$ 的数, [92](./sec-7-2-2-1.md#p-92).
   - <a id="idx-en-0782"></a>包裹立方体, [157](./sec-7-2-2-1.md#p-157).
-- <a id="idx-en-0783"></a>立方图 (3-正则, 三价), [331](./sec-7-2-2-2.md#p-331), [338](./sec-7-2-2-2.md#p-338), [595](./answers/7-2-2-2.md#p-595).
+- <a id="idx-en-0783"></a>立方图 (3-正则，三价), [331](./sec-7-2-2-2.md#p-331), [338](./sec-7-2-2-2.md#p-338), [595](./answers/7-2-2-2.md#p-595).
 - <a id="idx-en-1027"></a>立即求值的数据结构, [214](./sec-7-2-2-2.md#p-214), [220](./sec-7-2-2-2.md#p-220), [340](./sec-7-2-2-2.md#p-340).
 - <a id="idx-en-3191"></a>立体弯三格骨牌, [509](./answers/7-2-2-1.md#p-509).
 - <a id="idx-en-3192"></a>立体五格骨牌, [167](./sec-7-2-2-1.md#p-167).
@@ -2094,7 +2094,7 @@ title: "索引与词汇表"
 - <a id="idx-en-2010"></a>Marshall, William Rex, [526](./answers/7-2-2-1.md#p-526).
 - <a id="idx-en-2011"></a>Martin, Alexander, [628](./answers/7-2-2-2.md#p-628).
 - <a id="idx-en-2016"></a>Mason, Perry, [30](./sec-7-2-2.md#p-30).
-- <a id="idx-en-2022"></a>Math. Comp.: *Mathematics of Computation* (1960 年起), 1965 年起由美国数学会出版; 美国国家科学院国家研究委员会初创时刊名为 *Mathematical Tables and Other Aids to Computation* (1943–1959).
+- <a id="idx-en-2022"></a>Math. Comp.: *Mathematics of Computation* (1960 年起), 1965 年起由美国数学会出版；美国国家科学院国家研究委员会初创时刊名为 *Mathematical Tables and Other Aids to Computation* (1943–1959).
 - <a id="idx-en-2024"></a>Mathews, Edwin Lee (41), [251](./sec-7-2-2-2.md#p-251).
 - <a id="idx-en-2025"></a>Mathews, Harry, [437](./answers/7-2-2-1.md#p-437).
 - <a id="idx-en-2029"></a>Matsui, Tomomi (松井知己), [422](./answers/7-2-2-1.md#p-422).
@@ -3013,7 +3013,7 @@ title: "索引与词汇表"
 - <a id="idx-en-3181"></a>snark 图, [253](./sec-7-2-2-2.md#p-253), [331](./sec-7-2-2-2.md#p-331), [337](./sec-7-2-2-2.md#p-337), [341](./sec-7-2-2-2.md#p-341).
 - <a id="idx-en-3182"></a>Snevily, Hunter Saint Clair, [189](./sec-7-2-2-2.md#p-189).
 - <a id="idx-en-3183"></a>Snyder, Thomas Marshall, [78](./sec-7-2-2-1.md#p-78), [440](./answers/7-2-2-1.md#p-440).
-- <a id="idx-en-3186"></a>SODA: ACM–SIAM 离散算法研讨会论文集, 创办于 1990 年.
+- <a id="idx-en-3186"></a>SODA: ACM–SIAM 离散算法研讨会论文集，创办于 1990 年.
 - <a id="idx-en-3187"></a>Soduko, 见[数独](#idx-en-3333).
 - <a id="idx-en-3189"></a>Sohler, Christian, [396](./answers/mpr.md#p-396).
 - <a id="idx-en-3190"></a>Sokal, Alan David, [615](./answers/7-2-2-2.md#p-615), [616](./answers/7-2-2-2.md#p-616).
@@ -3033,7 +3033,7 @@ title: "索引与词汇表"
 - <a id="idx-en-3221"></a>Spots Puzzle, [510](./answers/7-2-2-1.md#p-510).
 - <a id="idx-en-3222"></a>Sprague, Thomas Bond, [33](./sec-7-2-2.md#p-33), [34](./sec-7-2-2.md#p-34), [55](./sec-7-2-2.md#p-55).
 - <a id="idx-en-3223"></a>Square Dissection 谜题, [170](./sec-7-2-2-1.md#p-170).
-- <a id="idx-en-3237"></a>STACS: 理论计算机科学研讨会, 创办于 1984 年.
+- <a id="idx-en-3237"></a>STACS: 理论计算机科学研讨会，创办于 1984 年.
 - <a id="idx-en-3238"></a>Stadje, Gert Wolfgang, [383](./answers/mpr.md#p-383).
 - <a id="idx-en-3240"></a>Stålmarck, Gunnar Martin Natanael, [240](./sec-7-2-2-2.md#p-240), [316](./sec-7-2-2-2.md#p-316), [337](./sec-7-2-2-2.md#p-337), [567](./answers/7-2-2-2.md#p-567), [596](./answers/7-2-2-2.md#p-596), [602](./answers/7-2-2-2.md#p-602).
 - <a id="idx-en-3241"></a>Stamm-Wilbrandt, Hermann, [315](./sec-7-2-2-2.md#p-315).
@@ -3059,7 +3059,7 @@ title: "索引与词汇表"
   - <a id="idx-en-3275"></a>斯特林循环数, [58](./sec-7-2-2.md#p-58).
   - <a id="idx-en-3276"></a>斯特林集合划分数, [138](./sec-7-2-2-1.md#p-138), [234](./sec-7-2-2-2.md#p-234), [333](./sec-7-2-2-2.md#p-333), [423](./answers/7-2-2-1.md#p-423), [424](./answers/7-2-2-1.md#p-424), [468](./answers/7-2-2-1.md#p-468), [584](./answers/7-2-2-2.md#p-584), [590](./answers/7-2-2-2.md#p-590).
 - <a id="idx-en-3277"></a>Stirzaker, David Robert, [377](./answers/mpr.md#p-377).
-- <a id="idx-en-3278"></a>STOC: ACM 计算理论研讨会论文集, 创办于 1969 年.
+- <a id="idx-en-3278"></a>STOC: ACM 计算理论研讨会论文集，创办于 1969 年.
 - <a id="idx-en-3280"></a>Stong, Richard Andrew, [440](./answers/7-2-2-1.md#p-440).
 - <a id="idx-en-3283"></a>Stork, David Geoffrey, [371](./answers/mpr.md#p-371).
 - <a id="idx-en-3284"></a>Strahler, Arthur Newell, 数, [336](./sec-7-2-2-2.md#p-336).
@@ -4018,4 +4018,4 @@ title: "索引与词汇表"
 - <a id="idx-en-3863"></a>Zwick, Uri (אורי צוויק), [624](./answers/7-2-2-2.md#p-624).
 - <a id="idx-en-3864"></a>Zwieten, Joris Edward van, [221](./sec-7-2-2-2.md#p-221).
 - <a id="idx-en-3865"></a>Zygmund, Antoni, [24](./sec-mpr.md#p-24), [29](./sec-mpr.md#p-29), [389](./answers/mpr.md#p-389).
-本书在一台 Dell Precision 3600 上用 Computer Modern 字体排成, 使用的软件为 TeX 和 METAFONT, 详见作者所著 *Computers &amp; Typesetting* (Reading, Mass.: Addison–Wesley, 1986) 的 A–E 卷. 插图用 John Hobby 的 METAPOST 系统制作. 索引中某些姓名的排印还使用了以下各位开发的字体: Yannis Haralambous (希腊文、希伯来文、阿拉伯文), Olga G. Lapko (西里尔文), Frans J. Velthuis (天城文), Masatoshi Watanabe (日文) 和 Linbo Zhang (中文).
+本书在一台 Dell Precision 3600 上用 Computer Modern 字体排成，使用的软件为 TeX 和 METAFONT，详见作者所著 *Computers &amp; Typesetting* (Reading, Mass.: Addison–Wesley, 1986) 的 A–E 卷。插图用 John Hobby 的 METAPOST 系统制作。索引中某些姓名的排印还使用了以下各位开发的字体：Yannis Haralambous（希腊文、希伯来文、阿拉伯文），Olga G. Lapko（西里尔文），Frans J. Velthuis（天城文），Masatoshi Watanabe（日文）和 Linbo Zhang（中文）。

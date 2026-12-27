@@ -19,12 +19,14 @@
     }
   }
   svg { color: var(--fg); fill: var(--fg); }
+  :root { --tone-cc: #c6cbd1; --tone-f2: #f2f4f6; }
+  @media (prefers-color-scheme: dark) { :root { --tone-cc: #525d69; --tone-f2: #292e35; } }
 </style>
 <title id="title">图 12 排列网络的内部结构</title><desc id="desc">八条线从左侧进入成对交叉模块，经两层 P(n) 方框分送，再由右侧成对交叉模块输出。</desc>
 <rect x="70" y="59" width="282" height="135" fill="none" />
-<path d="M104.559196 191.381042 L303.764191 191.381042 L314.969208 176.44104 L115.764198 176.44104 L115.764198 76.838043 L104.559196 91.779045" fill="var(--surface)" stroke="none" fill-rule="nonzero" stroke-width="0" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="miter" />
-<path d="M155.606201 171.460999 L252.718201 171.460999 L263.923218 156.520996 L263.923218 96.758995 L166.811203 96.758995 L155.606201 111.699997" fill="var(--surface)" stroke="none" fill-rule="nonzero" stroke-width="0" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="miter" />
-<path d="M303.764191 176.44104 L314.969177 176.44104 L314.969177 76.839043 L115.765198 76.839043 L115.765198 91.779037 L303.764191 91.779037" fill="var(--bg-surface)" stroke="none" fill-rule="nonzero" stroke-width="0" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="miter" />
+<path d="M104.559196 191.381042 L303.764191 191.381042 L314.969208 176.44104 L115.764198 176.44104 L115.764198 76.838043 L104.559196 91.779045" fill="var(--tone-cc)" stroke="none" fill-rule="nonzero" stroke-width="0" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="miter" />
+<path d="M155.606201 171.460999 L252.718201 171.460999 L263.923218 156.520996 L263.923218 96.758995 L166.811203 96.758995 L155.606201 111.699997" fill="var(--tone-cc)" stroke="none" fill-rule="nonzero" stroke-width="0" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="miter" />
+<path d="M303.764191 176.44104 L314.969177 176.44104 L314.969177 76.839043 L115.765198 76.839043 L115.765198 91.779037 L303.764191 91.779037" fill="var(--tone-f2)" stroke="none" fill-rule="nonzero" stroke-width="0" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="miter" />
 <path d="M104.559196 191.381042 L303.764191 191.381042 L314.969208 176.44104 L115.764198 176.44104 L104.559196 191.381042" fill="none" stroke="var(--fg)" fill-rule="nonzero" stroke-width="0.48" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="round" />
 <path d="M115.765205 176.44104 L115.765205 76.839043 L104.560204 91.779037 L104.560204 191.381042" fill="none" stroke="var(--fg)" fill-rule="nonzero" stroke-width="0.48" fill-opacity="1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M115.765205 91.778992 L303.764191 91.778992 L314.970215 76.838989 L115.765205 76.838989" fill="none" stroke="var(--fg)" fill-rule="nonzero" stroke-width="0.48" fill-opacity="1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" />

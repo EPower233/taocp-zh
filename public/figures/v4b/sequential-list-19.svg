@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="81 220 292 80" width="529" height="145" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="77 220 300 80" width="544" height="145" role="img" aria-labelledby="t">
 <style>
   :root {
     --fg: #1f2328;
     --fg-muted: #57606a;
     --bg-surface: #ffffff;
-    --surface: #f6f8fa;
+    --surface: #d8dfe7;
     --surface-mid: #d0d7de;
     --stroke-mid: #8c959f;
   }
@@ -13,7 +13,7 @@
     --fg: #e6edf3;
     --fg-muted: #9da7b3;
     --bg-surface: #1b1f24;
-    --surface: #21262d;
+    --surface: #3c4b5e;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
     }

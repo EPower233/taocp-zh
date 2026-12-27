@@ -5,7 +5,7 @@
     --fg-muted: #57606a;
     --bg-surface: #ffffff;
     --surface: #f6f8fa;
-    --surface-mid: #d0d7de;
+    --surface-mid: #a2b3c5;
     --stroke-mid: #8c959f;
     --tint-1: #ffcccc;
   }
@@ -15,9 +15,9 @@
     --fg-muted: #9da7b3;
     --bg-surface: #1b1f24;
     --surface: #21262d;
-    --surface-mid: #2f363f;
+    --surface-mid: #63788e;
     --stroke-mid: #7d8590;
-    --tint-1: hsla(0, 80%, 56%, 0.26);
+    --tint-1: #b34853;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }

@@ -52,7 +52,7 @@
   <text x="230" y="318" class="serif" font-size="17" text-anchor="middle"><tspan class="math">s</tspan>+<tspan class="math">h</tspan></text>
   <line x1="56" y1="52" x2="230" y2="286" class="dotted"/>
   <line x1="56" y1="84" x2="206.2" y2="286" class="dotted"/>
-  <path d="M 56,84 Q 148,146 230,286 L 276,286" class="curve"/>
+  <path d="M 56,84 Q 143,169 230,286 L 276,286" class="curve"/>
   <line x1="360" y1="286" x2="596" y2="286" class="axis"/>
   <line x1="376" y1="22" x2="376" y2="300" class="axis"/>
   <line x1="362" y1="52" x2="392" y2="52" class="thin"/>
@@ -65,5 +65,5 @@
   <text x="550" y="318" class="serif" font-size="17" text-anchor="middle"><tspan class="math">s</tspan>+<tspan class="math">h</tspan></text>
   <line x1="376" y1="52" x2="550" y2="286" class="dotted"/>
   <line x1="376" y1="84" x2="526.2" y2="286" class="dotted"/>
-  <path d="M 376,52 Q 452,220 550,286 L 596,286" class="curve"/>
+  <path d="M 376,52 Q 463,208 550,286 L 596,286" class="curve"/>
 </svg>

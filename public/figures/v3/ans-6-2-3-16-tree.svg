@@ -161,17 +161,17 @@
 <g data-node="a111" data-role="internal">
 <ellipse cx="333.5" cy="122" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
 <circle cx="333.5" cy="122" r="2.3" fill="var(--fg)" stroke="none" />
-<text x="321.5" y="120" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="345.5" y="120" text-anchor="start" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
 </g>
 <g data-node="a11" data-role="internal">
 <ellipse cx="296.125" cy="88" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
 <circle cx="296.125" cy="88" r="2.3" fill="var(--fg)" stroke="none" />
-<text x="284.125" y="86" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">N</text>
+<text x="308.125" y="86" text-anchor="start" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">N</text>
 </g>
 <g data-node="a1" data-role="internal">
 <ellipse cx="234.312" cy="54" rx="8.5" ry="8.5" fill="var(--bg-surface)" />
 <text x="234.312" y="58" text-anchor="middle" fill="var(--fg)" stroke="none">+</text>
-<text x="222.312" y="52" text-anchor="end" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">K</text>
+<text x="246.312" y="52" text-anchor="start" fill="var(--fg)" stroke="var(--bg-surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">K</text>
 </g>
 <g data-node="a" data-role="internal">
 <ellipse cx="150.219" cy="20" rx="8.5" ry="8.5" fill="var(--bg-surface)" />

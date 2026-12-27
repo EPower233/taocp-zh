@@ -48,16 +48,16 @@ title: "附录 B 记号索引"
 | $a_1a_2\ldots a_n$ | $n$ 个元素的积、串或向量 |  |
 | $(x_1,\ldots,x_n)$ | $n$ 个元素的向量 |  |
 | $\langle x_1x_2\ldots x_{2k-1}\rangle$ | 中位数，即排序后的中间值 | <a href="./sec-7-1-1.html#p-60">60</a> |
-| $\displaystyle\sum_{R(k)} f(k)$ | 使关系 $R(k)$ 为真的所有 $f(k)$ 之和 | §1.2.3 |
+| $\sum_{R(k)} f(k)$ | 使关系 $R(k)$ 为真的所有 $f(k)$ 之和 | §1.2.3 |
 | $\displaystyle\prod_{R(k)} f(k)$ | 使关系 $R(k)$ 为真的所有 $f(k)$ 之积 | §1.2.3 |
 | $\displaystyle\min_{R(k)} f(k)$ | 使关系 $R(k)$ 为真的所有 $f(k)$ 之最小值 | §1.2.3 |
 | $\displaystyle\max_{R(k)} f(k)$ | 使关系 $R(k)$ 为真的所有 $f(k)$ 之最大值 | §1.2.3 |
 | $\displaystyle\bigcup_{R(k)} S(k)$ | 使关系 $R(k)$ 为真的所有 $S(k)$ 之并集 |  |
-| $\displaystyle\sum_{k=a}^b f(k)$ | $\sum_{a\le k\le b}f(k)$ 的简写 | §1.2.3 |
+| $\sum_{k=a}^b f(k)$ | $\sum_{a\le k\le b}f(k)$ 的简写 | §1.2.3 |
 | $\{a\mid R(a)\}$ | 使关系 $R(a)$ 为真的所有 $a$ 的集合 |  |
 | $\sum\{f(k)\mid R(k)\}$ | $\sum_{R(k)} f(k)$ 的另一种写法 |  |
 | $\{a_1,a_2,\ldots,a_n\}$ | 集合或多重集 $\{a_k\mid1\le k\le n\}$ |  |
-| <a id="p-691"></a>$[x..y]$ | 闭区间。$\{a\mid x\le a\le y\}$ | §1.2.2 |
+| <a id="pdf-706"></a><a id="p-691"></a>$[x..y]$ | 闭区间。$\{a\mid x\le a\le y\}$ | §1.2.2 |
 | $(x..y)$ | 开区间。$\{a\mid x\lt a\lt y\}$ | §1.2.2 |
 | $[x..y)$ | 半开区间。$\{a\mid x\le a\lt y\}$ | §1.2.2 |
 | $(x..y]$ | 半闭区间。$\{a\mid x\lt a\le y\}$ | §1.2.2 |
@@ -93,10 +93,10 @@ title: "附录 B 记号索引"
 | $n!$ | $n$ 的阶乘。$\Gamma(n+1)=n^{\underline n}$ | §1.2.5 |
 | $C_{x}^{k}$ | 二项式系数。$(k\lt 0\mathbin?0:x^{\underline k}/k!)$ | §1.2.6 |
 | $C_{n}^{n_1,\ldots,n_m}$ | 多项式系数（当 $n=n_1+\cdots+n_m$ 时）。| §1.2.6 |
-| $\left[\begin{smallmatrix}n\\m\end{smallmatrix}\right]$ | 斯特林循环数。$\displaystyle\sum_{0\lt k_1\lt \cdots\lt k_{n-m}\lt n}k_1\ldots k_{n-m}$ | §1.2.6 |
-| $\left\{\begin{smallmatrix}n\\m\end{smallmatrix}\right\}$ | 斯特林集合划分数。$\displaystyle\sum_{1\le k_1\le\cdots\le k_{n-m}\le m}k_1\ldots k_{n-m}$ | §1.2.6 |
-| <a id="p-692"></a>$\left\langle\begin{smallmatrix}n\\m\end{smallmatrix}\right\rangle$ | 欧拉数。$\displaystyle\sum_{k=0}^m(-1)^kC_{n+1}^{k}(m+1-k)^n$ | §5.1.3 |
-| $\left\vert\begin{smallmatrix}n\\m\end{smallmatrix}\right\vert$ | $n$ 的恰好有 $m$ 个部分的分划数。$\displaystyle\sum_{1\le k_1\le\cdots\le k_m}[k_1+\cdots+k_m=n]$ | <a href="./sec-7-2-1-4.html#p-331">331</a> |
+| $\left[\begin{smallmatrix}n\\m\end{smallmatrix}\right]$ | 斯特林循环数。$\sum_{0\lt k_1\lt \cdots\lt k_{n-m}\lt n}k_1\ldots k_{n-m}$ | §1.2.6 |
+| $\left\{\begin{smallmatrix}n\\m\end{smallmatrix}\right\}$ | 斯特林集合划分数。$\sum_{1\le k_1\le\cdots\le k_{n-m}\le m}k_1\ldots k_{n-m}$ | §1.2.6 |
+| <a id="pdf-707"></a><a id="p-692"></a>$\left\langle\begin{smallmatrix}n\\m\end{smallmatrix}\right\rangle$ | 欧拉数。$\sum_{k=0}^m(-1)^kC_{n+1}^{k}(m+1-k)^n$ | §5.1.3 |
+| $\left\vert\begin{smallmatrix}n\\m\end{smallmatrix}\right\vert$ | $n$ 的恰好有 $m$ 个部分的分划数。$\sum_{1\le k_1\le\cdots\le k_m}[k_1+\cdots+k_m=n]$ | <a href="./sec-7-2-1-4.html#p-331">331</a> |
 | $(\ldots a_1a_0.a_{-1}\ldots)_b$ | 基数为 $b$ 的位置表示。$\sum_k a_kb^k$ | §4.1 |
 | $\Re z$ | $z$ 的实部 | §1.2.2 |
 | $\Im z$ | $z$ 的虚部 | §1.2.2 |
@@ -131,7 +131,7 @@ title: "附录 B 记号索引"
 | $B_n$ | 伯努利数。$n![z^n]z/(e^z-1)$ | §1.2.11.2 |
 | $\det(A)$ | 方阵 $A$ 的行列式 | §1.2.3 |
 | $\operatorname{sign}(x)$ | $x$ 的符号。$[x>0]-[x\lt 0]$ |  |
-| <a id="p-693"></a>$\zeta(x)$ | $\zeta$ 函数。$\lim_{n\to\infty}H_n^{(x)}$，当 $x>1$ 时 | §1.2.7 |
+| <a id="pdf-708"></a><a id="p-693"></a>$\zeta(x)$ | $\zeta$ 函数。$\lim_{n\to\infty}H_n^{(x)}$，当 $x>1$ 时 | §1.2.7 |
 | $\Gamma(x)$ | $\Gamma$ 函数。$(x-1)!=\gamma(x,\infty)$ | §1.2.5 |
 | $\gamma(x,y)$ | 不完全 $\Gamma$ 函数。$\int_0^y e^{-t}t^{x-1}\,dt$ | §1.2.11.3 |
 | $\gamma$ | 欧拉常数。$-\Gamma'(1)=\lim_{n\to\infty}(H_n-\ln n)$ | §1.2.7 |
@@ -171,7 +171,7 @@ title: "附录 B 记号索引"
 | $\mathcal F\cup\mathcal G$ | 族的并。$\{S\mid S\in\mathcal F\text{ 或 }S\in\mathcal G\}$ | <a href="./sec-7-1-4.html#p-227">227</a> |
 | $\mathcal F\cap\mathcal G$ | 族的交。$\{S\mid S\in\mathcal F\text{ 且 }S\in\mathcal G\}$ | <a href="./sec-7-1-4.html#p-227">227</a> |
 | $\mathcal F\setminus\mathcal G$ | 族的差。$\{S\mid S\in\mathcal F\text{ 且 }S\notin\mathcal G\}$ | <a href="./sec-7-1-4.html#p-227">227</a> |
-| <a id="p-694"></a>$\mathcal F\oplus\mathcal G$ | 族的对称差。$(\mathcal F\setminus\mathcal G)\cup(\mathcal G\setminus\mathcal F)$ | <a href="./sec-7-1-4.html#p-227">227</a> |
+| <a id="pdf-709"></a><a id="p-694"></a>$\mathcal F\oplus\mathcal G$ | 族的对称差。$(\mathcal F\setminus\mathcal G)\cup(\mathcal G\setminus\mathcal F)$ | <a href="./sec-7-1-4.html#p-227">227</a> |
 | $\mathcal F\sqcup\mathcal G$ | 族的联合。$\{S\cup T\mid S\in\mathcal F,\,T\in\mathcal G\}$ | <a href="./sec-7-1-4.html#p-227">227</a> |
 | $\mathcal F\sqcap\mathcal G$ | 族的交叉。$\{S\cap T\mid S\in\mathcal F,\,T\in\mathcal G\}$ | <a href="./sec-7-1-4.html#p-227">227</a> |
 | $\mathcal F\boxplus\mathcal G$ | 族的异或。$\{S\oplus T\mid S\in\mathcal F,\,T\in\mathcal G\}$ | <a href="./sec-7-1-4.html#p-227">227</a> |

@@ -27,9 +27,9 @@
     --accent-1: #4cfa4c;
     --accent-2: #fc9292;
     --accent-3: #fafa4c;
-    --tint-1: hsla(240, 80%, 56%, 0.26);
+    --tint-1: #53699a;
     --accent-4: #db8361;
-    --tint-2: hsla(345, 80%, 56%, 0.26);
+    --tint-2: #ab4c70;
     --accent-5: #42fa42;
     --accent-6: #92fc92;
     }

@@ -23,12 +23,12 @@
     --surface: #21262d;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
-    --tint-1: hsla(345, 80%, 56%, 0.26);
+    --tint-1: #ab4c70;
     --accent-1: #42fa42;
     --accent-2: #92fc92;
     --accent-3: #dc8460;
     --accent-4: #fcad7e;
-    --tint-2: hsla(240, 80%, 56%, 0.26);
+    --tint-2: #53699a;
     --accent-5: #9292fc;
     }
   }

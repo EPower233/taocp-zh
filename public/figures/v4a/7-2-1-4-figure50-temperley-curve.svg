@@ -1,26 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="102 61 175 167" width="325" height="310" role="img">
 <style>
-  :root {
-    --fg: #1f2328;
-    --fg-muted: #57606a;
-    --bg-surface: #ffffff;
-    --surface: #f6f8fa;
-    --surface-mid: #d0d7de;
-    --stroke-mid: #8c959f;
-  }
+  :root { --fg: #000; --paper: #fff; --ink: 1; }
   @media (prefers-color-scheme: dark) {
-    :root {
-    --fg: #e6edf3;
-    --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
-    --surface: #21262d;
-    --surface-mid: #2f363f;
-    --stroke-mid: #7d8590;
-    }
+    :root { --paper: #18202a; --ink: .85; }
   }
   svg { color: var(--fg); fill: var(--fg); }
+  text { font-family: 'Times New Roman', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
 </style>
 <title>图50，随机分划的极限形状与坦珀利曲线</title>
+<rect x="102" y="61" width="175" height="167" fill="var(--paper)"/>
+<g style="opacity:var(--ink)">
+<rect x="102" y="61" width="175" height="167" fill="#fff"/>
 <rect x="127.044197" y="77.196045" width="5.758995" height="5.758972" fill="rgb(0.000% 0.000% 0.000%)" stroke="rgb(0.000% 0.000% 0.000%)" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="132.803192" y="82.955017" width="5.759003" height="5.758972" fill="rgb(1.300% 1.300% 1.300%)" stroke="rgb(0.000% 0.000% 0.000%)" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="138.562195" y="88.714050" width="5.759003" height="5.758972" fill="rgb(30.500% 30.500% 30.500%)" stroke="rgb(0.000% 0.000% 0.000%)" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" />
@@ -120,5 +110,6 @@
 <text x="184.6" y="73.1">2√n</text>
 <text x="118.5" y="109.4">√n</text>
 <text x="114.3" y="138.2">2√n</text>
+</g>
 </g>
 </svg>

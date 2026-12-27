@@ -38,8 +38,8 @@ title: "附录 B 记号索引"
 | $[R]$ | 关系 $R$ 的特征函数：$(R\,?\,1:0)$ | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
 | $\delta_{kj}$ | 克罗内克 $\delta$: $[j=k]$ | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
 | $[z^n]g(z)$ | 幂级数 $g(z)$ 中 $z^n$ 的系数 | [1.2.9](../volume1/sec-1-2-9.md#sec-1-2-9) |
-| $\displaystyle\sum_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之和 | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
-| $\displaystyle\prod_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之积 | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
+| $\sum_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之和 | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
+| $\prod_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之积 | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
 | $\displaystyle\min_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之极小值 | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
 | $\displaystyle\max_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之极大值 | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
 | $\Re z$ | $z$ 的实部 | [1.2.2](../volume1/sec-1-2-2.md#sec-1-2-2) |
@@ -47,16 +47,16 @@ title: "附录 B 记号索引"
 | $\bar z$ | 复共轭：$\Re z-i\Im z$ | [1.2.2](../volume1/sec-1-2-2.md#sec-1-2-2) |
 | $A^T$ | 矩阵数组 $A$ 的转置：$A^T[j,k]=A[k,j]$ | — |
 | $x^y$ | $x$ 的 $y$ 次方（$x$ 为正）| [1.2.2](../volume1/sec-1-2-2.md#sec-1-2-2) |
-| $x^k$ | $x$ 的 $k$ 次方：$\displaystyle \left(k\ge0\,?\,\prod_{0\le j<k}x:1/x^{-k}\right)$ | [1.2.2](../volume1/sec-1-2-2.md#sec-1-2-2) |
-| $x^{\overline{k}}$ | $x$ 的 $k$ 次升幂：$\displaystyle \Gamma(x+k)/\Gamma(x)=\left(k\ge0\,?\,\prod_{0\le j<k}(x+j):1/(x+k)^{\overline{-k}}\right)$ | [1.2.5](../volume1/sec-1-2-5.md#sec-1-2-5) |
-| $x^{\underline{k}}$ | $x$ 的 $k$ 次降幂：$\displaystyle x!/(x-k)!=\left(k\ge0\,?\,\prod_{0\le j<k}(x-j):1/(x-k)^{\underline{-k}}\right)$ | [1.2.5](../volume1/sec-1-2-5.md#sec-1-2-5) |
+| $x^k$ | $x$ 的 $k$ 次方：$\left(k\ge0\,?\,\prod_{0\le j<k}x:1/x^{-k}\right)$ | [1.2.2](../volume1/sec-1-2-2.md#sec-1-2-2) |
+| $x^{\overline{k}}$ | $x$ 的 $k$ 次升幂：$\Gamma(x+k)/\Gamma(x)=\left(k\ge0\,?\,\prod_{0\le j<k}(x+j):1/(x+k)^{\overline{-k}}\right)$ | [1.2.5](../volume1/sec-1-2-5.md#sec-1-2-5) |
+| $x^{\underline{k}}$ | $x$ 的 $k$ 次降幂：$x!/(x-k)!=\left(k\ge0\,?\,\prod_{0\le j<k}(x-j):1/(x-k)^{\underline{-k}}\right)$ | [1.2.5](../volume1/sec-1-2-5.md#sec-1-2-5) |
 | $n!$ | $n$ 的阶乘：$\Gamma(n+1)=n^{\underline n}$ | [1.2.5](../volume1/sec-1-2-5.md#sec-1-2-5) |
 | $f'(x)$ | $f$ 在 $x$ 处的导数 | [1.2.9](../volume1/sec-1-2-9.md#sec-1-2-9) |
 | $f''(x)$ | $f$ 在 $x$ 处的二阶导数 | [1.2.10](../volume1/sec-1-2-10.md#sec-1-2-10) |
 | $f^{(n)}(x)$ | $n$ 阶导数：$(n=0\,?\,f(x):g^\prime(x))$，其中 $g(x)=f^{(n-1)}(x)$ | [1.2.11.2](../volume1/sec-1-2-11-2.md#sec-1-2-11-2) |
 | $f^{[n]}(x)$ | 第 $n$ 次迭代：$(n=0\,?\,x:f(f^{[n-1]}(x)))$ | [4.7](./sec-4-7.md#sec-4-7) |
 | $f^{\{n\}}(x)$ | 第 $n$ 次归纳函数：$f^{\{n\}}(x)=f(xf^{\{n\}}(x)^n)$ | [4.7](./sec-4-7.md#sec-4-7) |
-| $H_n^{(x)}$ | $x$ 阶调和数：$\displaystyle\sum_{1\le k\le n}1/k^x$ | [1.2.7](../volume1/sec-1-2-7.md#sec-1-2-7) |
+| $H_n^{(x)}$ | $x$ 阶调和数：$\sum_{1\le k\le n}1/k^x$ | [1.2.7](../volume1/sec-1-2-7.md#sec-1-2-7) |
 | $H_n$ | 调和数：$H_n^{(1)}$ | [1.2.7](../volume1/sec-1-2-7.md#sec-1-2-7) |
 | $F_n$ | 斐波那契数：$(n\le1\,?\,n:F_{n-1}+F_{n-2})$ | [1.2.8](../volume1/sec-1-2-8.md#sec-1-2-8) |
 | $B_n$ | 伯努利数：$n![z^n]z/(e^z-1)$ | [1.2.11.2](../volume1/sec-1-2-11-2.md#sec-1-2-11-2) |
@@ -64,12 +64,12 @@ title: "附录 B 记号索引"
 | $j\backslash k$ | $j$ 整除 $k$: $k\bmod j=0$ 且 $j>0$ | [1.2.4](../volume1/sec-1-2-4.md#sec-1-2-4) |
 | $S\setminus T$ | 集合差：$\{a\mid a\text{ 在 }S\text{ 中且不在 }T\text{ 中}\}$ | — |
 | $\oplus\ \ominus\ \otimes\ \oslash$ | 舍入或特殊运算 | [4.2.1](./sec-4-2-1.md#sec-4-2-1) |
-| $(\ldots a_1a_0.a_{-1}\ldots)_b$ | $b$ 进制按位记数系统：$\displaystyle \sum_k a_kb^k$ | [4.1](./sec-4-1.md#sec-4-1) |
+| $(\ldots a_1a_0.a_{-1}\ldots)_b$ | $b$ 进制按位记数系统：$\sum_k a_kb^k$ | [4.1](./sec-4-1.md#sec-4-1) |
 | $//x_1,x_2,\ldots,x_n//$ | 连分数：$1/(x_1+1/(x_2+1/(\cdots+1/(x_n)\cdots)))$ | [4.5.3](./sec-4-5-3.md#sec-4-5-3) |
 | $C_{x}^{k}$ | 二项式系数：$(k<0\,?\,0:x^{\underline k}/k!)$ | [1.2.6](../volume1/sec-1-2-6.md#sec-1-2-6) |
 | $C_{n}^{n_1,n_2,\ldots,n_m}$ | 多项式系数（仅当 $n=n_1+n_2+\cdots+n_m$ 时）| [1.2.6](../volume1/sec-1-2-6.md#sec-1-2-6) |
-| $\begin{bmatrix}n\\m\end{bmatrix}$ | 第一类斯特林数：$\displaystyle\sum_{0<k_1<k_2<\cdots<k_{n-m}<n}k_1k_2\cdots k_{n-m}$ | [1.2.6](../volume1/sec-1-2-6.md#sec-1-2-6) |
-| $\begin{Bmatrix}n\\m\end{Bmatrix}$ | 第二类斯特林数：$\displaystyle\sum_{1\le k_1\le k_2\le\cdots\le k_{n-m}\le m}k_1k_2\cdots k_{n-m}$ | [1.2.6](../volume1/sec-1-2-6.md#sec-1-2-6) |
+| $\begin{bmatrix}n\\m\end{bmatrix}$ | 第一类斯特林数：$\sum_{0<k_1<k_2<\cdots<k_{n-m}<n}k_1k_2\cdots k_{n-m}$ | [1.2.6](../volume1/sec-1-2-6.md#sec-1-2-6) |
+| $\begin{Bmatrix}n\\m\end{Bmatrix}$ | 第二类斯特林数：$\sum_{1\le k_1\le k_2\le\cdots\le k_{n-m}\le m}k_1k_2\cdots k_{n-m}$ | [1.2.6](../volume1/sec-1-2-6.md#sec-1-2-6) |
 | $\{a\mid R(a)\}$ | 使得关系 $R(a)$ 为真的所有 $a$ 的集合 | — |
 | $\{a_1,\ldots,a_n\}$ | 集合或多重集合 $\{a_k\mid1\le k\le n\}$ | — |
 | $\{x\}$ | 小数部分（用于蕴涵实数值而非集合的范畴时）：$x-\lfloor x\rfloor$ | [1.2.11.2](../volume1/sec-1-2-11-2.md#sec-1-2-11-2) |
@@ -88,7 +88,7 @@ title: "附录 B 记号索引"
 | $\gamma(x,y)$ | 不完全 $\Gamma$ 函数：$\displaystyle \int_0^y e^{-t}t^{x-1}\,dt$ | [1.2.11.3](../volume1/sec-1-2-11-3.md#sec-1-2-11-3) |
 | $\Gamma(x)$ | $\Gamma$ 函数：$(x-1)!=\gamma(x,\infty)$ | [1.2.5](../volume1/sec-1-2-5.md#sec-1-2-5) |
 | $\delta(x)$ | 整数的特征函数 | [3.3.3](./sec-3-3-3.md#sec-3-3-3) |
-| $e$ | 自然对数的底：$\displaystyle \sum_{n\ge0}1/n!$ | [1.2.2](../volume1/sec-1-2-2.md#sec-1-2-2) |
+| $e$ | 自然对数的底：$\sum_{n\ge0}1/n!$ | [1.2.2](../volume1/sec-1-2-2.md#sec-1-2-2) |
 | $\zeta(x)$ | $\zeta$ 函数：$\displaystyle \lim_{n\to\infty}H_n^{(x)}$(when $x>1$) | [1.2.7](../volume1/sec-1-2-7.md#sec-1-2-7) |
 | $K_n(x_1,\ldots,x_n)$ | 连续多项式 | [4.5.3](./sec-4-5-3.md#sec-4-5-3) |
 | $\ell(u)$ | 多项式 $u$ 的前导系数 | [4.6](./sec-4-6.md#sec-4-6) |
@@ -100,11 +100,11 @@ title: "附录 B 记号索引"
 | $O(f(z))$ | 当变量 $z\to0$，$f(z)$ 的大 $O$ | [1.2.11.1](../volume1/sec-1-2-11-1.md#sec-1-2-11-1) |
 | $\Omega(f(n))$ | 当变量 $n\to\infty$，$f(n)$ 的大 $\Omega$ | [1.2.11.1](../volume1/sec-1-2-11-1.md#sec-1-2-11-1) |
 | $\Theta(f(n))$ | 当变量 $n\to\infty$，$f(n)$ 的大 $\Theta$ | [1.2.11.1](../volume1/sec-1-2-11-1.md#sec-1-2-11-1) |
-| $\pi(x)$ | 素数计数：$\displaystyle \sum_{n\le x}[n\text{ 是素数}]$ | [4.5.4](./sec-4-5-4.md#sec-4-5-4) |
-| $\pi$ | 圆周率：$\displaystyle 4\sum_{n\ge0}(-1)^n/(2n+1)$ | [4.3.1](./sec-4-3-1.md#sec-4-3-1) |
-| $\phi$ | 黄金分割比：$\dfrac12(1+\sqrt5)$ | [1.2.8](../volume1/sec-1-2-8.md#sec-1-2-8) |
+| $\pi(x)$ | 素数计数：$\sum_{n\le x}[n\text{ 是素数}]$ | [4.5.4](./sec-4-5-4.md#sec-4-5-4) |
+| $\pi$ | 圆周率：$4\sum_{n\ge0}(-1)^n/(2n+1)$ | [4.3.1](./sec-4-3-1.md#sec-4-3-1) |
+| $\phi$ | 黄金分割比：$(1+\sqrt5)/2$ | [1.2.8](../volume1/sec-1-2-8.md#sec-1-2-8) |
 | $\emptyset$ | 空集：$\{x\mid0=1\}$ | — |
-| $\varphi(n)$ | 欧拉函数：$\displaystyle \sum_{0\le k<n}[k\perp n]$ | [1.2.4](../volume1/sec-1-2-4.md#sec-1-2-4) |
+| $\varphi(n)$ | 欧拉函数：$\sum_{0\le k<n}[k\perp n]$ | [1.2.4](../volume1/sec-1-2-4.md#sec-1-2-4) |
 | $\infty$ | 无穷：大于任何数 | [4.2.2](./sec-4-2-2.md#sec-4-2-2) |
 | $\det(A)$ | 方阵 $A$ 的行列式 | [1.2.3](../volume1/sec-1-2-3.md#sec-1-2-3) |
 | $\operatorname{sign}(x)$ | $x$ 的符号：$(x=0\,?\,0:x/\vert x\vert )$ | — |
@@ -124,7 +124,7 @@ title: "附录 B 记号索引"
 | $x\approx y$ | $x$ 近似等于 $y$ | [3.5](./sec-3-5.md#sec-3-5)，[4.2.2](./sec-4-2-2.md#sec-4-2-2) |
 | $\Pr(S(n))$ | 对于随机正整数 $n$，命题 $S(n)$ 为真的概率 | [3.5](./sec-3-5.md#sec-3-5) |
 | $\Pr(S(X))$ | 对于 $X$ 的随机值，命题 $S(X)$ 为真的概率 | [1.2.10](../volume1/sec-1-2-10.md#sec-1-2-10) |
-| $\mathrm E X$ | $X$ 的期望值：$\displaystyle \sum_x x\Pr(X=x)$ | [1.2.10](../volume1/sec-1-2-10.md#sec-1-2-10) |
+| $\mathrm E X$ | $X$ 的期望值：$\sum_x x\Pr(X=x)$ | [1.2.10](../volume1/sec-1-2-10.md#sec-1-2-10) |
 | $\operatorname{mean}(g)$ | 用生成函数 $g$ 表示的概率分布的均值：$g^\prime(1)$ | [1.2.10](../volume1/sec-1-2-10.md#sec-1-2-10) |
 | $\operatorname{var}(g)$ | 用生成函数 $g$ 表示的概率分布的方差：$g^{\prime\prime}(1)+g^\prime(1)-g^\prime(1)^2$ | [1.2.10](../volume1/sec-1-2-10.md#sec-1-2-10) |
 | $\displaystyle \left(\min x_1,\operatorname{ave}x_2,\max x_3,\operatorname{dev}x_4\right)$ | 具有最小值 $x_1$、平均（期望）值 $x_2$、最大值 $x_3$、标准差 $x_4$ 的随机变量 | [1.2.10](../volume1/sec-1-2-10.md#sec-1-2-10) |

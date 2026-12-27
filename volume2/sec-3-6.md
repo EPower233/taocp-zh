@@ -232,7 +232,7 @@ int main() { register int m; long a[2009];
 
 <a id="pdf-155"></a><a id="p-144"></a>
 
-<img class="taocp-diagram-raster" src="/figures/v2/p155-western-cartoon.png" alt="西部风格短剧中的强盗和治安官" />
+<img src="/figures/v2/p155-western-cartoon.png" alt="西部风格短剧中的强盗和治安官" />
 
 **治安员：**（治安官在窗口旁）看见强盗；（强盗看见治安官）；走到门口。
 

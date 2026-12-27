@@ -20,10 +20,10 @@
     --surface: #21262d;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
-    --accent-1: #fa4242;
-    --accent-2: #fa4242;
-    --accent-3: #4242fa;
-    --accent-4: #4242fa;
+    --accent-1: #ff938c;
+    --accent-2: #ff938c;
+    --accent-3: #95b8ff;
+    --accent-4: #95b8ff;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }

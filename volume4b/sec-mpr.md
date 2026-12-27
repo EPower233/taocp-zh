@@ -25,7 +25,7 @@ $$
 \Pr(A)=\sum_{\omega\in A}\Pr(\omega)=\sum_{\omega\in\Omega}\Pr(\omega)[\omega\in A].\tag{2}
 $$
 
-**随机变量**是给每个基本事件指定一个值的函数。我们通常用大写字母表示随机变量，用小写字母表示它可能取的值。因此，事件 $X=x$ 的概率可以写成 $\Pr(X=x)=\sum_{\omega\in\Omega}\Pr(\omega)[X(\omega)=x]$。在扑克牌的例子中，最上面的牌 $T$ 是一个随机变量，并且 $\Pr(T=\mathtt{Q}\spadesuit)=1/52$.（有时我们也不拘泥于用小写字母表示取值的约定，就像这里一样。）
+**随机变量**是给每个基本事件指定一个值的函数。我们通常用大写字母表示随机变量，用小写字母表示它可能取的值。因此，事件 $X=x$ 的概率可以写成 $\Pr(X=x)=\sum_{\omega\in\Omega}\Pr(\omega)[X(\omega)=x]$。在扑克牌的例子中，最上面的牌 $T$ 是一个随机变量，并且 $\Pr(T=\mathtt{Q}\spadesuit)=1/52$。（有时我们也不拘泥于用小写字母表示取值的约定，就像这里一样。）
 
 如果对于所有的 $(x_1,\ldots,x_k)$ 都有
 
@@ -66,7 +66,7 @@ $$
 \Pr(A)=\Pr(A\mid B)\cdot\Pr(B)+\Pr(A\mid\overline B)\cdot\Pr(\overline B).\tag{5}
 $$
 
-如果随机变量 $[A_1],\ldots,[A_k]$ 独立，就称事件 $A_1,\ldots,A_k$ 是**独立的**.（方括号记法照常适用，无论把事件看作命题还是看作子集都一样。如果 $A$ 为真，就有 $[A]=1$，否则 $[A]=0$。）[习题 20](#ex-mpr-20) 证明，这些事件独立当且仅当
+如果随机变量 $[A_1],\ldots,[A_k]$ 独立，就称事件 $A_1,\ldots,A_k$ 是**独立的**。（方括号记法照常适用，无论把事件看作命题还是看作子集都一样。如果 $A$ 为真，就有 $[A]=1$，否则 $[A]=0$。）[习题 20](#ex-mpr-20) 证明，这些事件独立当且仅当
 
 <a id="eq-mpr-6"></a>
 
@@ -85,7 +85,7 @@ $$
 \mathrm E\,X=\sum_{\omega\in\Omega}X(\omega)\Pr(\omega)=\sum_x x\Pr(X=x),\tag{7}
 $$
 
-只要在对无穷多个非零值求和时这个定义仍然有意义.（和应当绝对收敛。）有一种简单而又极为重要的情形。设 $A$ 是任意事件，二元随机变量 $X=[A]$ 表示该事件的真假，那么
+只要在对无穷多个非零值求和时这个定义仍然有意义。（和应当绝对收敛。）有一种简单而又极为重要的情形。设 $A$ 是任意事件，二元随机变量 $X=[A]$ 表示该事件的真假，那么
 
 <a id="eq-mpr-8"></a>
 
@@ -103,7 +103,7 @@ $$
 =\mathrm E(XY)-(\mathrm E\,X)(\mathrm E\,Y),\tag{9}
 $$
 
-它在一定程度上衡量 $X$ 和 $Y$ 彼此依赖的情形。方差 $\operatorname{var}(X)$ 就是 $\operatorname{covar}(X,X)$。从 (9) 的中间一项可以看出，只要随机变量 $X$ 只取实数值，它的方差便非负。
+它在一定程度上衡量 $X$ 和 $Y$ 彼此依赖的情形。方差 $\operatorname{var}(X)$ 就是 $\operatorname{covar}(X,X)$。从 [(9)](#eq-mpr-9) 的中间一项可以看出，只要随机变量 $X$ 只取实数值，它的方差便非负。
 
 关于期望值的这些概念，全部可以推广到**条件期望**
 
@@ -116,7 +116,7 @@ $$
 
 <a id="pdf-023"></a><a id="p-3"></a>
 
-这里以任意事件 $A$ 为条件，也就是说，我们要在 $A$ 为真的概率空间中进行讨论.（如果 $\Pr(A)=0$，就定义 $\mathrm E(X\mid A)=\mathrm E\,X$。）类似于 (5), 我们有一个极为重要的公式，
+这里以任意事件 $A$ 为条件，也就是说，我们要在 $A$ 为真的概率空间中进行讨论。（如果 $\Pr(A)=0$，就定义 $\mathrm E(X\mid A)=\mathrm E\,X$。）类似于 [(5)](#eq-mpr-5)，我们有一个极为重要的公式，
 
 <a id="eq-mpr-11"></a>
 
@@ -139,7 +139,7 @@ $$
 
 首先，如果 $Y$ 是一个布尔变量，$\mathrm E(X\mid Y)$ 也许看起来像是 $\mathrm E(X\mid Y=1)$，似乎它断定 $Y$ 为真，正如 [(10)](#eq-mpr-10) 中 $\mathrm E(X\mid A)$ 断定 $A$ 为真一样。错了！这样解释就大错特错了。请当心。
 
-其次，你可能会把 $\mathrm E(X\mid Y)$ 看作 $Y$ 的函数。不错，不过要理解 $\mathrm E(X\mid Y)$，最好把它看作一个**随机变量**。正因为如此，我们才能在 (12) 中计算它的期望值。
+其次，你可能会把 $\mathrm E(X\mid Y)$ 看作 $Y$ 的函数。不错，不过要理解 $\mathrm E(X\mid Y)$，最好把它看作一个**随机变量**。正因为如此，我们才能在 [(12)](#eq-mpr-12) 中计算它的期望值。
 
 所有随机变量都是基本事件 $\omega$ 的函数。$\mathrm E(X\mid Y)$ 在 $\omega$ 处的值，就是对满足 $Y(\omega')=Y(\omega)$ 的所有事件 $\omega'$ 取 $X(\omega')$ 的平均值，
 
@@ -152,7 +152,7 @@ $$
 
 类似地，$\mathrm E(X\mid Y_1,\ldots,Y_r)$ 对使 $Y_j(\omega')=Y_j(\omega)$ ($1\leq j\leq r$) 的事件取平均。
 
-例如，设 $X_1$ 至 $X_n$ 是二元随机变量，满足 $\nu(X_1\ldots X_n)=X_1+\cdots+X_n=m$，其中 $m$ 和 $n$ 是常数，$0\leq m\leq n$。假定所有 $\binom{n}{m}$ 个这样的位向量 $X_1\ldots X_n$ 都是等可能的。显然 $\mathrm E\,X_1=m/n$。但是 $\mathrm E(X_2\mid X_1)$ 是多少呢？如果 $X_1=0$，则 $X_2$ 的期望为 $m/(n-1)$，否则为 $(m-1)/(n-1)$。因此 $\mathrm E(X_2\mid X_1)=(m-X_1)/(n-1)$。那么 $\mathrm E(X_k\mid X_1,\ldots,X_{k-1})$ 又是多少呢？只要熟悉了记号，答案就很容易看出。如果 $\nu(X_1\ldots X_{k-1})=r$，那么 $X_k\ldots X_n$ 就是满足 $\nu(X_k\ldots X_n)=m-r$ 的一个随机位向量，所以在这种情形下 $X_k$ 的平均值为 $(m-r)/(n+1-k)$。我们得出
+例如，设 $X_1$ 至 $X_n$ 是二元随机变量，满足 $\nu(X_1\ldots X_n)=X_1+\cdots+X_n=m$，其中 $m$ 和 $n$ 是常数，$0\leq m\leq n$。假定所有 ${C_{n}^{m}}$ 个这样的位向量 $X_1\ldots X_n$ 都是等可能的。显然 $\mathrm E\,X_1=m/n$。但是 $\mathrm E(X_2\mid X_1)$ 是多少呢？如果 $X_1=0$，则 $X_2$ 的期望为 $m/(n-1)$，否则为 $(m-1)/(n-1)$。因此 $\mathrm E(X_2\mid X_1)=(m-X_1)/(n-1)$。那么 $\mathrm E(X_k\mid X_1,\ldots,X_{k-1})$ 又是多少呢？只要熟悉了记号，答案就很容易看出。如果 $\nu(X_1\ldots X_{k-1})=r$，那么 $X_k\ldots X_n$ 就是满足 $\nu(X_k\ldots X_n)=m-r$ 的一个随机位向量，所以在这种情形下 $X_k$ 的平均值为 $(m-r)/(n+1-k)$。我们得出
 
 <a id="eq-mpr-14"></a>
 
@@ -221,7 +221,7 @@ $$
 f(\mathrm E\,X)\leq\mathrm E\,f(X).\tag{20}
 $$
 
-（证明见习题 42.）例如，当 $X$ 为正时，有 $1/\mathrm E\,X\leq\mathrm E(1/X)$, $\ln\mathrm E\,X\geq\mathrm E\ln X$, $(\mathrm E\,X)\ln\mathrm E\,X\leq\mathrm E(X\ln X)$，其中用到了 $\ln x$ 在 $x>0$ 时是凹的。注意，在 $X$ 以概率 $p$ 取值 $x$、以概率 $q=1-p$ 取值 $y$ 的特例中， (20) 恰好归结为凸性的定义 [(19)](#eq-mpr-19)。
+（证明见习题 42。）例如，当 $X$ 为正时，有 $1/\mathrm E\,X\leq\mathrm E(1/X)$, $\ln\mathrm E\,X\geq\mathrm E\ln X$, $(\mathrm E\,X)\ln\mathrm E\,X\leq\mathrm E(X\ln X)$，其中用到了 $\ln x$ 在 $x>0$ 时是凹的。注意，在 $X$ 以概率 $p$ 取值 $x$、以概率 $q=1-p$ 取值 $y$ 的特例中， [(20)](#eq-mpr-20) 恰好归结为凸性的定义 [(19)](#eq-mpr-19)。
 
 在这张格外有用的不等式清单上，接下来是两个经典结果。它们适用于任意取非负整数值的随机变量 $X$。
 
@@ -253,9 +253,9 @@ $$
 \end{aligned}\tag{23}
 $$
 
-事实上，从这个证明可以看出，即便 $X$ 并不限于取整数值，二阶矩原理仍然成立（见[习题 46](#ex-mpr-46)）。 而且还能加强这个论证，说明即便 $X$ 可以取任意**负**值，只要 $\mathrm E\,X\geq0$, (22) 就成立（见[习题 47](#ex-mpr-47)）。 另见习题 118.
+事实上，从这个证明可以看出，即便 $X$ 并不限于取整数值，二阶矩原理仍然成立（见[习题 46](#ex-mpr-46)）。 而且还能加强这个论证，说明即便 $X$ 可以取任意**负**值，只要 $\mathrm E\,X\geq0$, [(22)](#eq-mpr-22) 就成立（见[习题 47](#ex-mpr-47)）。 另见习题 118.
 
-[习题 54](#ex-mpr-54) 把 (21) 和 (22) 用于研究随机图。
+[习题 54](#ex-mpr-54) 把 [(21)](#eq-mpr-21) 和 [(22)](#eq-mpr-22) 用于研究随机图。
 
 在 $X=X_1+\cdots+X_m$ 是**二元**随机变量 $X_j$ 之和的特殊情形下，还有一个重要的不等式。S. M. 罗斯在较晚近的著作 [*Probability, Statistics, and Optimization* (New York: Wiley, 1994), 185–190] 中引入了它，称之为“条件期望不等式”，
 
@@ -265,9 +265,9 @@ $$
 \Pr(X>0)\geq\sum_{j=1}^{m}\frac{\mathrm E\,X_j}{\mathrm E(X\mid X_j=1)}.\tag{24}
 $$
 
-罗斯证明，这个不等式的右边总是至少等于二阶矩原理给出的界 $(\mathrm E\,X)^2/(\mathrm E\,X^2)$（见[习题 50](#ex-mpr-50)）。 此外，尽管 (24) 乍看更复杂些，计算起来却往往更容易。
+罗斯证明，这个不等式的右边总是至少等于二阶矩原理给出的界 $(\mathrm E\,X)^2/(\mathrm E\,X^2)$（见[习题 50](#ex-mpr-50)）。 此外，尽管 [(24)](#eq-mpr-24) 乍看更复杂些，计算起来却往往更容易。
 
-例如，取 $f$ 为单调布尔函数，估计可靠性多项式 $f(p_1,\ldots,p_n)$ 时，这个方法就很合用。这里 $p_j$ 表示系统的第 $j$ 个部件“正常工作”的概率。我们在 [7.1.4 节](../volume4a/sec-7-1-4.md)曾经指出，当 $n$ 相当小时，利用 BDD 方法可以算出可靠性多项式的确切值，但在 $f$ 变得复杂时，就不得不取近似值了。用简单的例子 $f(x_1,\ldots,x_5)=x_1x_2x_3\vee x_2x_3x_4\vee x_4x_5$，就能说明罗斯的一般方法。令 $(Y_1,\ldots,Y_5)$ 是相互独立的二元随机变量，$\mathrm E\,Y_j=p_j$。再令 $X=X_1+X_2+X_3$，其中 $X_1=Y_1Y_2Y_3$, $X_2=Y_2Y_3Y_4$, $X_3=Y_4Y_5$，对应于 $f$ 的素蕴涵元。由于各 $Y$ 独立，我们有 $\Pr(X>0)=\Pr\bigl(f(Y_1,\ldots,Y_5)=1\bigr)=\mathrm E\,f(Y_1,\ldots,Y_5)=f(p_1,\ldots,p_5)$。而且很容易算出 (24) 中的界，
+例如，取 $f$ 为单调布尔函数，估计可靠性多项式 $f(p_1,\ldots,p_n)$ 时，这个方法就很合用。这里 $p_j$ 表示系统的第 $j$ 个部件“正常工作”的概率。我们在 [7.1.4 节](../volume4a/sec-7-1-4.md)曾经指出，当 $n$ 相当小时，利用 BDD 方法可以算出可靠性多项式的确切值，但在 $f$ 变得复杂时，就不得不取近似值了。用简单的例子 $f(x_1,\ldots,x_5)=x_1x_2x_3\vee x_2x_3x_4\vee x_4x_5$，就能说明罗斯的一般方法。令 $(Y_1,\ldots,Y_5)$ 是相互独立的二元随机变量，$\mathrm E\,Y_j=p_j$。再令 $X=X_1+X_2+X_3$，其中 $X_1=Y_1Y_2Y_3$, $X_2=Y_2Y_3Y_4$, $X_3=Y_4Y_5$，对应于 $f$ 的素蕴涵元。由于各 $Y$ 独立，我们有 $\Pr(X>0)=\Pr\bigl(f(Y_1,\ldots,Y_5)=1\bigr)=\mathrm E\,f(Y_1,\ldots,Y_5)=f(p_1,\ldots,p_5)$。而且很容易算出 [(24)](#eq-mpr-24) 中的界，
 
 <a id="eq-mpr-25"></a>
 
@@ -283,7 +283,9 @@ $$
 <a id="pdf-026"></a><a id="p-6"></a>
 <a id="mpr-martingales"></a>
 
-**鞅。** 分析一个由相互依赖的随机变量组成的序列可能很困难，但是如果这些变量遵守某些不变的约束，我们往往就能利用其结构。特别是，以一种经典投注策略命名的“鞅”性质（见[习题 67](#ex-mpr-67)），在适用的时候真是有惊人的用处。约瑟夫·L. 杜布在其开创性著作 *Stochastic Processes* (New York: Wiley, 1953) 中着重介绍了鞅，并系统地发展了有关理论。
+## 鞅
+
+分析一个由相互依赖的随机变量组成的序列可能很困难，但是如果这些变量遵守某些不变的约束，我们往往就能利用其结构。特别是，以一种经典投注策略命名的“鞅”性质（见[习题 67](#ex-mpr-67)），在适用的时候真是有惊人的用处。约瑟夫·L. 杜布在其开创性著作 *Stochastic Processes* (New York: Wiley, 1953) 中着重介绍了鞅，并系统地发展了有关理论。
 
 实值随机变量序列 $\langle Z_n\rangle=Z_0,Z_1,Z_2,\ldots$ 如果满足条件
 
@@ -293,7 +295,7 @@ $$
 \mathrm E(Z_{n+1}\mid Z_0,\ldots,Z_n)=Z_n,\qquad \text{对一切 }n\geq0,\tag{26}
 $$
 
-就称为一个**鞅**.（我们也照常默认，期望 $\mathrm E\,Z_n$ 都有定义。）例如，当 $n=0$ 时，随机变量 $\mathrm E(Z_1\mid Z_0)$ 必须同随机变量 $Z_0$ 相等（见[习题 63](#ex-mpr-63)）。
+就称为一个**鞅**。（我们也照常默认，期望 $\mathrm E\,Z_n$ 都有定义。）例如，当 $n=0$ 时，随机变量 $\mathrm E(Z_1\mid Z_0)$ 必须同随机变量 $Z_0$ 相等（见[习题 63](#ex-mpr-63)）。
 
 图 P 所示为乔治·波利亚著名的“罐子模型” [F. Eggenberger 和 G. Pólya, *Zeitschrift für angewandte Math. und Mech.* **3** (1923), 279–289], 它同一个特别有趣的鞅有关。设想一个罐子里起初有两个球，一个红球和一个黑球。从中随机取出一个球，随后放回，并添入一个同色的新球，如此反复。红球数和黑球数 $(r,b)$ 会沿图中的一条路径变化，每一步的概率标在相应的分支上。
 
@@ -322,7 +324,7 @@ $$
 <a id="pdf-027"></a><a id="p-7"></a>
 <a id="fig-p"></a>
 
-<img src="/figures/v4b/fig-p.svg" alt="波利亚罐子模型的前四层. 向左下走表示添黑球, 向右下走表示添红球. 各边标有相应的条件概率.">
+<img src="/figures/v4b/fig-p.svg" alt="波利亚罐子模型的前四层。向左下走表示添黑球，向右下走表示添红球。各边标有相应的条件概率。">
 
 <div class="figure-caption">
 
@@ -346,11 +348,11 @@ $$
 \mathrm E(Y_{n+1}\mid Y_0,\ldots,Y_n)=0,\qquad \text{对一切 }n\geq0,\tag{30}
 $$
 
-就称 $\langle Y_n\rangle$ 是**公平的**。[习题 77](#ex-mpr-77) 证明，由 [(28)](#eq-mpr-28) 可推出 (26), 由 [(29)](#eq-mpr-29) 可推出 (30)。 因此，定义鞅和公平序列时，有一个辅助序列 $\langle X_n\rangle$ 就已经足够，却并非必不可少。
+就称 $\langle Y_n\rangle$ 是**公平的**。[习题 77](#ex-mpr-77) 证明，由 [(28)](#eq-mpr-28) 可推出 [(26)](#eq-mpr-26)，由 [(29)](#eq-mpr-29) 可推出 [(30)](#eq-mpr-30)。 因此，定义鞅和公平序列时，有一个辅助序列 $\langle X_n\rangle$ 就已经足够，却并非必不可少。
 
 只要 $\langle Z_n\rangle$ 是一个鞅，置 $Y_0=Z_0$，并对 $n>0$ 置 $Y_n=Z_n-Z_{n-1}$，便得到一个公平序列 $\langle Y_n\rangle$。这是因为恒等式 $\mathrm E(Y_{n+1}\mid Z_0,\ldots,Z_n)=\mathrm E(Z_{n+1}-Z_n\mid Z_0,\ldots,Z_n)=Z_n-Z_n$ 表明 $\langle Y_n\rangle$ 关于 $\langle Z_n\rangle$ 是公平的。反过来，只要 $\langle Y_n\rangle$ 是公平的，置 $Z_n=Y_0+\cdots+Y_n$，便得到一个鞅 $\langle Z_n\rangle$。这是因为恒等式 $\mathrm E(Z_{n+1}\mid Y_0,\ldots,Y_n)=\mathrm E(Z_n+Y_{n+1}\mid Y_0,\ldots,Y_n)=Z_n$ 表明 $\langle Z_n\rangle$ 是关于 $\langle Y_n\rangle$ 的鞅。换言之，公平性和鞅性质实质上是等价的。各个 $Y$ 表示不偏不倚的“微调”， 使一个 $Z$ 变成下一个 $Z$。
 
-公平序列很容易构造。例如，由均值为 $0$ 的**独立**随机变量构成的每个序列都是公平的。又如，如果 $\langle Y_n\rangle$ 关于 $\langle X_n\rangle$ 是公平的，由 $Y'_n=f_n(X_0,\ldots,X_{n-1})Y_n$ 定义的序列 $\langle Y'_n\rangle$ 也具有这个性质，即使 $f_n(X_0,\ldots,X_{n-1})$ 是几乎**随意**选定的函数也无妨!（只须限制 $f_n$ 的大小，使 $\mathrm E\,Y'_n$ 有定义。）特别地，对于所有足够大的 $n$，我们可以取 $f_n(X_0,\ldots,X_{n-1})=0$，从而使 $\langle Z_n\rangle$ 最终保持不变。
+公平序列很容易构造。例如，由均值为 $0$ 的**独立**随机变量构成的每个序列都是公平的。又如，如果 $\langle Y_n\rangle$ 关于 $\langle X_n\rangle$ 是公平的，由 $Y'_n=f_n(X_0,\ldots,X_{n-1})Y_n$ 定义的序列 $\langle Y'_n\rangle$ 也具有这个性质，即使 $f_n(X_0,\ldots,X_{n-1})$ 是几乎**随意**选定的函数也无妨！（只须限制 $f_n$ 的大小，使 $\mathrm E\,Y'_n$ 有定义。）特别地，对于所有足够大的 $n$，我们可以取 $f_n(X_0,\ldots,X_{n-1})=0$，从而使 $\langle Z_n\rangle$ 最终保持不变。
 
 如果函数序列 $N_n(x_0,\ldots,x_{n-1})$ 中每个函数的值都是 $0$ 或 $1$，而且由 $N_n(x_0,\ldots,x_{n-1})=0$ 可推出 $N_{n+1}(x_0,\ldots,x_n)=0$，就称这个序列为一条**停止规则**。可以假定 $N_0=1$。对于随机变量序列 $\langle X_n\rangle$，停止前经过的步数就是随机变量
 
@@ -380,7 +382,7 @@ $$
 \mathrm E(Z_{n+1}\mid Z_0,\ldots,Z_n)\geq Z_n,\qquad \text{对一切 }n\geq0,\tag{32}
 $$
 
-就称它为**下鞅**。类似地，将这一定义左侧条件中的“$\geq$”换成“$\leq$”， 就称它为**上鞅**.（因此，鞅兼为下鞅和上鞅。）对 (32) 取期望便知，对下鞅有 $\mathrm E\,Z_0\leq\mathrm E\,Z_1\leq\mathrm E\,Z_2\leq\cdots$。同样，上鞅的期望随 $n$ 的增长而**不增**。记住它们区别的一个办法，是留意这两个名称恰好同你原先想的相反。
+就称它为**下鞅**。类似地，将这一定义左侧条件中的“$\geq$”换成“$\leq$”， 就称它为**上鞅**。（因此，鞅兼为下鞅和上鞅。）对 [(32)](#eq-mpr-32) 取期望便知，对下鞅有 $\mathrm E\,Z_0\leq\mathrm E\,Z_1\leq\mathrm E\,Z_2\leq\cdots$。同样，上鞅的期望随 $n$ 的增长而**不增**。记住它们区别的一个办法，是留意这两个名称恰好同你原先想的相反。
 
 下鞅之所以重要，在很大程度上是因为它相当常见。的确，如果 $\langle Z_n\rangle$ 为任意鞅，$f$ 为任意凸函数，那么 $\langle f(Z_n)\rangle$ 就是下鞅（见[习题 84](#ex-mpr-84)）。 例如，只要已知 $\langle Z_n\rangle$ 是一个鞅，$\langle|Z_n|\rangle$、$\langle\max(Z_n,c)\rangle$、$\langle Z_n^2\rangle$ 和 $\langle e^{Z_n}\rangle$ 就都是下鞅。如果 $Z_n$ 还总是正的，那么 $\langle Z_n^3\rangle$、$\langle1/Z_n\rangle$、$\langle\ln(1/Z_n)\rangle$ 和 $\langle Z_n\ln Z_n\rangle$ 等也都是下鞅。
 
@@ -494,7 +496,7 @@ $$
 \Pr(Z_t-Z_0\geq x)=\Pr(Y_1+\cdots+Y_t\geq x)\leq e^{-2x^2/t}.\tag{43}
 $$
 
-此外，这个例子中的 $Z_0$ 为 $m(m-1)^t/m^t$，因为在 $m^t$ 个可能的散列序列中，恰有 $(m-1)^t$ 个让任意指定的一张表保持空着。而随机变量 $Z_t$ 是算法运行后实际的空表数。因此我们可以在 (43) 中取 $x=\sqrt{t\ln f(t)}$，从而证明
+此外，这个例子中的 $Z_0$ 为 $m(m-1)^t/m^t$，因为在 $m^t$ 个可能的散列序列中，恰有 $(m-1)^t$ 个让任意指定的一张表保持空着。而随机变量 $Z_t$ 是算法运行后实际的空表数。因此我们可以在 [(43)](#eq-mpr-43) 中取 $x=\sqrt{t\ln f(t)}$，从而证明
 
 <a id="eq-mpr-44"></a>
 
@@ -504,7 +506,7 @@ $$
 
 同一上界也适用于 $\Pr\bigl(Z_t\leq(m-1)^t/m^{t-1}-\sqrt{t\ln f(t)}\bigr)$。
 
-注意，不等式 [(41)](#eq-mpr-41) 在这个分析中起了决定性的作用。因而我们用来证明 (43) 的策略常称为“有界差分法”。 一般地，函数 $Q(x_1,\ldots,x_t)$ 如果对一切 $x$ 和 $x'$ 都满足
+注意，不等式 [(41)](#eq-mpr-41) 在这个分析中起了决定性的作用。因而我们用来证明 [(43)](#eq-mpr-43) 的策略常称为“有界差分法”。 一般地，函数 $Q(x_1,\ldots,x_t)$ 如果对一切 $x$ 和 $x'$ 都满足
 
 <a id="eq-mpr-45"></a>
 
@@ -512,7 +514,7 @@ $$
 \bigl|Q(x_1,\ldots,x_{n-1},x,x_{n+1},\ldots,x_t)-Q(x_1,\ldots,x_{n-1},x',x_{n+1},\ldots,x_t)\bigr|\leq c_n,\tag{45}
 $$
 
-就说它在坐标 $n$ 上满足**利普希茨条件**. (这个名称仿照的是鲁道夫·利普希茨很早以前引入泛函分析的一个著名约束 [*Crelle* **63** (1864), 296–308], 尽管两种约束仅略有相似之处。) 对于**独立**随机变量 $X_1,\ldots,X_t$ 的杜布鞅所对应的函数 $Q$，只要 (45) 成立，我们就能证明 $\Pr(Y_1+\cdots+Y_t\geq x)\leq\exp\bigl(-2x^2/(c_1^2+\cdots+c_t^2)\bigr)$。
+就说它在坐标 $n$ 上满足**利普希茨条件**. (这个名称仿照的是鲁道夫·利普希茨很早以前引入泛函分析的一个著名约束 [*Crelle* **63** (1864), 296–308], 尽管两种约束仅略有相似之处。) 对于**独立**随机变量 $X_1,\ldots,X_t$ 的杜布鞅所对应的函数 $Q$，只要 [(45)](#eq-mpr-45) 成立，我们就能证明 $\Pr(Y_1+\cdots+Y_t\geq x)\leq\exp\bigl(-2x^2/(c_1^2+\cdots+c_t^2)\bigr)$。
 
 再来仔细分析一个例子，它出自科林·麦克迪尔米德 [*London Math. Soc. Lecture Notes* **141** (1989), 148–188, §8(a)]. 我们仍然考虑相互独立的整值随机变量 $X_1,\ldots,X_t$，对于 $1\leq n\leq t$ 有 $1\leq X_n\leq m$,<a id="pdf-031"></a><a id="p-11"></a> 不过，这次允许各个 $X_n$ 具有不同的概率分布。此外，我们把 $Q(x_1,\ldots,x_t)$ 定义为装得下大小分别为 $x_1,\ldots,x_t$ 的各物件所需的**最少箱数**, 每个箱子的容量都是 $m$。
 
@@ -546,7 +548,7 @@ $$
 
 如果 $A_n$ 和 $B_n$ 都是几乎必然的，那么不管两者是否独立，组合事件 $C_n=A_n\cap B_n$ 也几乎必然。这是因为 $\Pr(\overline C_n)=\Pr(\overline A_n\cup\overline B_n)\leq\Pr(\overline A_n)+\Pr(\overline B_n)$，当 $n\to\infty$ 时趋于 $0$。
 
-因此，为了证明 (46), 只须证明几乎必然有 $X_1+\cdots+X_n>.49n$，又几乎必然有 $X_1+\cdots+X_n<.51n$，也就是说，只须证明 $\Pr(X_1+\cdots+X_n\leq.49n)$<a id="pdf-032"></a><a id="p-12"></a> 和 $\Pr(X_1+\cdots+X_n\geq.51n)$ 都趋于 $0$。由于正面和反面对称，这两个概率其实相等，所以只要证明 $p_n=\Pr(X_1+\cdots+X_n\leq.49n)$ 趋于 $0$ 就行了。这毫不费力，因为我们从[习题 1.2.10–21](../volume1/sec-1-2-10.md#ex-1-2-10-21) 已经知道 $p_n\leq e^{-.0001n}$。
+因此，为了证明 [(46)](#eq-mpr-46)，只须证明几乎必然有 $X_1+\cdots+X_n>.49n$，又几乎必然有 $X_1+\cdots+X_n<.51n$，也就是说，只须证明 $\Pr(X_1+\cdots+X_n\leq.49n)$<a id="pdf-032"></a><a id="p-12"></a> 和 $\Pr(X_1+\cdots+X_n\geq.51n)$ 都趋于 $0$。由于正面和反面对称，这两个概率其实相等，所以只要证明 $p_n=\Pr(X_1+\cdots+X_n\leq.49n)$ 趋于 $0$ 就行了。这毫不费力，因为我们从[习题 1.2.10–21](../volume1/sec-1-2-10.md#ex-1-2-10-21) 已经知道 $p_n\leq e^{-.0001n}$。
 
 实际上，我们证明的还不止这些。我们已经证明 $p_n$ **超多项式地小**, 也就是说，
 
@@ -578,7 +580,7 @@ $$
 
 （**非传递骰子。**）设有三枚骰子，各个面上的点数如下图所示。分别独立地随机投掷它们。
 
-<img src="/figures/v4b/mpr-ex-1.svg" alt="骰子 A 的六面为 5, 1, 5, 5, 1, 5. B 为 4, 3, 4, 4, 3, 6. C 为 3, 2, 3, 6, 2, 6.">
+<img src="/figures/v4b/mpr-ex-1.svg" alt="骰子 A 的六面为 5, 1, 5, 5, 1, 5。B 为 4, 3, 4, 4, 3, 6。C 为 3, 2, 3, 6, 2, 6。">
 
 (a) 证明 $\Pr(A>B)=\Pr(B>C)=\Pr(C>A)=5/9$。
 
@@ -595,19 +597,25 @@ $$
 
 ### 习题 2 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 32/50：较难（约 1–2 小时）">M32</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-2)</span>
 
-证明上题的结果是渐近最优的，意即无论有多少个面，都有 $\min\bigl(\Pr(A>B),\Pr(B>C),\Pr(C>A)\bigr)<1/\phi$.
+证明上题的结果是渐近最优的，意即无论有多少个面，都有 $\min\bigl(\Pr(A>B),\Pr(B>C),\Pr(C>A)\bigr)<1/\phi$。
 
 <a id="ex-mpr-3"></a>
 
 ### 习题 3 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 22/50：中等（约 15–30 分钟）">22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-3)</span>
 
-（**沃比冈湖的骰子。**）接着前两题，找出三枚骰子，使 $\Pr\bigl(A>\frac13(A+B+C)\bigr)\geq\Pr\bigl(B>\frac13(A+B+C)\bigr)\geq\Pr\bigl(C>\frac13(A+B+C)\bigr)\geq16/27$。每枚骰子的各面都应取 ⚀、⚁、⚂、⚃、⚄、⚅ 之一。
+（**沃比冈湖的骰子。**）接着前两题，找出三枚骰子，使
+
+$$
+\Pr{\bigl(A>(A+B+C)/3\bigr)}\geq\Pr{\bigl(B>(A+B+C)/3\bigr)}\geq\Pr{\bigl(C>(A+B+C)/3\bigr)}\geq16/27.
+$$
+
+每枚骰子的各面都应取 ⚀、⚁、⚂、⚃、⚄、⚅ 之一。
 
 <a id="ex-mpr-4"></a>
 
 ### 习题 4 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 22/50：中等（约 15–30 分钟）">22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-4)</span>
 
-（**非传递宾果。**）在袖珍宾果游戏 NanoBingo 中，每位玩家有一张卡片，其中从集合 $S=\{1,2,3,4,5,6\}$ 取四个数，排成两行。报号员以随机次序报出 $S$ 中的元素。谁的卡片上最先有一横行的两个数都已报到，谁就喊“宾果!”并获胜.（如果同时有多人喊宾果，<a id="pdf-033"></a><a id="p-13"></a> 他们就分享胜利。）例如，考虑下面四张卡片。
+（**非传递宾果。**）在袖珍宾果游戏 NanoBingo 中，每位玩家有一张卡片，其中从集合 $S=\{1,2,3,4,5,6\}$ 取四个数，排成两行。报号员以随机次序报出 $S$ 中的元素。谁的卡片上最先有一横行的两个数都已报到，谁就喊“宾果！”并获胜。（如果同时有多人喊宾果，<a id="pdf-033"></a><a id="p-13"></a> 他们就分享胜利。）例如，考虑下面四张卡片。
 
 $$
 A=\begin{array}{|c:c|}\hline1&2\\\hline3&5\\\hline\end{array},\quad
@@ -679,13 +687,13 @@ $$
 
 ### 习题 12 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 21/50：中等（约 15–30 分钟）">21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-12)</span>
 
-下面四个命题中，哪些等价于命题 $\Pr(A\mid B)>\Pr(A)$? (i) $\Pr(B\mid A)>\Pr(B)$. (ii) $\Pr(A\mid B)>\Pr(A\mid\overline B)$. (iii) $\Pr(B\mid A)>\Pr(B\mid\overline A)$. (iv) $\Pr(\overline A\mid\overline B)>\Pr(\overline A\mid B)$.
+下面四个命题中，哪些等价于命题 $\Pr(A\mid B)>\Pr(A)$? (i) $\Pr(B\mid A)>\Pr(B)$. (ii) $\Pr(A\mid B)>\Pr(A\mid\overline B)$. (iii) $\Pr(B\mid A)>\Pr(B\mid\overline A)$. (iv) $\Pr(\overline A\mid\overline B)>\Pr(\overline A\mid B)$。
 
 <a id="ex-mpr-13"></a>
 
 ### 习题 13 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 15/50：简单（约 15 分钟）">15</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-13)</span>
 
-判断正误：如果 $\Pr(A\mid B)>\Pr(A)$ 且 $\Pr(B\mid C)>\Pr(B)$，那么 $\Pr(A\mid C)>\Pr(A)$.
+判断正误：如果 $\Pr(A\mid B)>\Pr(A)$ 且 $\Pr(B\mid C)>\Pr(B)$，那么 $\Pr(A\mid C)>\Pr(A)$。
 
 <a id="pdf-034"></a><a id="p-14"></a>
 
@@ -703,7 +711,7 @@ $$
 
 ### 习题 15 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 12/50：简单（约 15 分钟）">12</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-15)</span>
 
-判断正误：$\Pr(A\mid B\cap C)\Pr(B\mid C)=\Pr(A\cap B\mid C)$.
+判断正误：$\Pr(A\mid B\cap C)\Pr(B\mid C)=\Pr(A\cap B\mid C)$。
 
 <a id="ex-mpr-16"></a>
 
@@ -715,19 +723,19 @@ $$
 
 ### 习题 17 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 15/50：简单（约 15 分钟）">15</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-17)</span>
 
-在正文的扑克牌例子中，$T$ 和 $B$ 分别表示最上面和最下面的一张牌。求条件概率 $\Pr(T\text{ 是 A}\mid B=\mathtt Q\spadesuit)$.
+在正文的扑克牌例子中，$T$ 和 $B$ 分别表示最上面和最下面的一张牌。求条件概率 $\Pr(T\text{ 是 A}\mid B=\mathtt Q\spadesuit)$。
 
 <a id="ex-mpr-18"></a>
 
 ### 习题 18 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 20/50：中等（约 15–30 分钟）">20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-18)</span>
 
-设 $M$ 和 $m$ 分别是随机变量 $X$ 的最大值和最小值。证明 $\operatorname{var}X\leq(M-\mathrm E\,X)(\mathrm E\,X-m)$.
+设 $M$ 和 $m$ 分别是随机变量 $X$ 的最大值和最小值。证明 $\operatorname{var}X\leq(M-\mathrm E\,X)(\mathrm E\,X-m)$。
 
 <a id="ex-mpr-19"></a>
 
 ### 习题 19 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 28/50：较难（约 1–2 小时）">HM28</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-19)</span>
 
-设 $X$ 是一个随机非负整数，$\Pr(X=x)=1/2^{x+1}$。用二进制记法写成 $X=(\ldots X_2X_1X_0)_2$, $X+1=(\ldots Y_2Y_1Y_0)_2$.
+设 $X$ 是一个随机非负整数，$\Pr(X=x)=1/2^{x+1}$。用二进制记法写成 $X=(\ldots X_2X_1X_0)_2$, $X+1=(\ldots Y_2Y_1Y_0)_2$。
 
 (a) $\mathrm E\,X_n$ 是多少？ **提示。** 用二进制表示这个数。
 
@@ -769,9 +777,9 @@ $$
 
 ### 习题 23 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-23)</span>
 
-设各 $X_k$ 是独立二元随机变量，$\mathrm E\,X_k=p$. **累积二项分布** $B_{m,n}(p)$ 就是 $X_1+\cdots+X_n\leq m$ 的概率。因此很容易看出 $B_{m,n}(p)=\sum_{k=0}^{m}\binom nk p^k(1-p)^{n-k}$.
+设各 $X_k$ 是独立二元随机变量，$\mathrm E\,X_k=p$. **累积二项分布** $B_{m,n}(p)$ 就是 $X_1+\cdots+X_n\leq m$ 的概率。因此很容易看出 $B_{m,n}(p)=\sum_{k=0}^{m}{C_{n}^{k}} p^k(1-p)^{n-k}$。
 
-证明当 $0\leq m\leq n$ 时，$B_{m,n}(p)$ **也**等于 $\sum_{k=0}^{m}\binom{n-m-1+k}{k}p^k(1-p)^{n-m}$. **提示。** 考虑按下述规则定义的随机变量 $J_1,J_2,\ldots$ 和 $T$: $X_j=0$ 当且仅当 $j$ 取 $T$ 个值 $\{J_1,J_2,\ldots,J_T\}$ 之一，其中 $1\leq J_1<J_2<\cdots<J_T\leq n$. $\Pr(T\geq r\text{ 且 }J_r=s)$ 是多少？
+证明当 $0\leq m\leq n$ 时，$B_{m,n}(p)$ **也**等于 $\sum_{k=0}^{m}{C_{n-m-1+k}^{k}}p^k(1-p)^{n-m}$. **提示。** 考虑按下述规则定义的随机变量 $J_1,J_2,\ldots$ 和 $T$: $X_j=0$ 当且仅当 $j$ 取 $T$ 个值 $\{J_1,J_2,\ldots,J_T\}$ 之一，其中 $1\leq J_1<J_2<\cdots<J_T\leq n$. $\Pr(T\geq r\text{ 且 }J_r=s)$ 是多少？
 
 <a id="ex-mpr-24"></a>
 
@@ -779,27 +787,27 @@ $$
 
 累积二项分布还有许多别的性质。
 
-(a) 证明对于 $0\leq m<n$，有 $B_{m,n}(p)=(n-m)\binom nm\int_p^1 x^m(1-x)^{n-1-m}\,dx$。
+(a) 证明对于 $0\leq m<n$，有 $B_{m,n}(p)=(n-m){C_{n}^{m}}\int_p^1 x^m(1-x)^{n-1-m}\,dx$。
 
-(b) 利用这个公式证明当 $0\leq m<n/2$ 时 $B_{m,n}(m/n)>\frac12$. **提示。** 证明 $\int_0^{m/n}x^m(1-x)^{n-1-m}\,dx<\int_{m/n}^1 x^m(1-x)^{n-1-m}\,dx$。
+(b) 利用这个公式证明当 $0\leq m<n/2$ 时 $B_{m,n}(m/n)>1/2$. **提示。** 证明 $\int_0^{m/n}x^m(1-x)^{n-1-m}\,dx<\int_{m/n}^1 x^m(1-x)^{n-1-m}\,dx$。
 
-(c) 再证明当 $n/2\leq m\leq n$ 时，也有 $B_{m,n}(m/n)>\frac12$. [所以当 $p=m/n$ 且 $m$ 是整数时，$m$ 就是 $X_1+\cdots+X_n$ 的**中位数**.]
+(c) 再证明当 $n/2\leq m\leq n$ 时，也有 $B_{m,n}(m/n)>1/2$. [所以当 $p=m/n$ 且 $m$ 是整数时，$m$ 就是 $X_1+\cdots+X_n$ 的**中位数**.]
 
 <a id="ex-mpr-25"></a>
 
 ### 习题 25 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 25/50：中等（约 15–30 分钟）">M25</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-25)</span>
 
-设 $X_1,X_2,\ldots$ 是独立二元随机变量，均值为 $\mathrm E\,X_k=p_k$。用 $\left(\!\binom nk\!\right)$ 表示 $X_1+\cdots+X_n=k$ 的概率，于是 $\left(\!\binom nk\!\right)=p_n\left(\!\binom{n-1}{k-1}\!\right)+q_n\left(\!\binom{n-1}k\!\right)=[z^k](q_1+p_1z)\cdots(q_n+p_nz)$，其中 $q_k=1-p_k$.
+设 $X_1,X_2,\ldots$ 是独立二元随机变量，均值为 $\mathrm E\,X_k=p_k$。用 $\left(\!\binom nk\!\right)$ 表示 $X_1+\cdots+X_n=k$ 的概率，于是 $\left(\!\binom nk\!\right)=p_n\left(\!\binom{n-1}{k-1}\!\right)+q_n\left(\!\binom{n-1}k\!\right)=[z^k](q_1+p_1z)\cdots(q_n+p_nz)$，其中 $q_k=1-p_k$。
 
 (a) 证明如果 $1\leq j\leq n$ 时都有 $p_j\leq(k+1)/(n+1)$，那么 $\left(\!\binom nk\!\right)\geq\left(\!\binom n{k+1}\!\right)$。
 
-(b) 还要证明，如果 $1\leq j\leq n$ 时都有 $p_j\leq p\leq k/n$，那么 $\left(\!\binom nk\!\right)\leq\binom nk p^kq^{n-k}$。
+(b) 还要证明，如果 $1\leq j\leq n$ 时都有 $p_j\leq p\leq k/n$，那么 $\left(\!\binom nk\!\right)\leq{C_{n}^{k}} p^kq^{n-k}$。
 
 <a id="ex-mpr-26"></a>
 
 ### 习题 26 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 27/50：较难（约 1–2 小时）">M27</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-26)</span>
 
-接着[习题 25](#ex-mpr-25)，证明对于 $0<k<n$ 有 $\left(\!\binom nk\!\right)^2\geq\left(\!\binom n{k-1}\!\right)\left(\!\binom n{k+1}\!\right)\bigl(1+\frac1k\bigr)\bigl(1+\frac1{n-k}\bigr)$. **提示。** 考虑 $r_{n,k}=\left(\!\binom nk\!\right)/\binom nk$.
+接着[习题 25](#ex-mpr-25)，证明对于 $0<k<n$ 有 $\left(\!\binom nk\!\right)^2\geq\left(\!\binom n{k-1}\!\right)\left(\!\binom n{k+1}\!\right)\bigl(1+1/k\bigr)\bigl(1+1/(n-k)\bigr)$. **提示。** 考虑 $r_{n,k}=\left(\!\binom nk\!\right)/{C_{n}^{k}}$。
 
 <a id="pdf-035"></a><a id="p-15"></a>
 
@@ -813,9 +821,9 @@ $$
 
 ### 习题 28 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 28/50：较难（约 1–2 小时）">HM28</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-28)</span>
 
-（W. 霍夫丁， 1956.）在[习题 25](#ex-mpr-25) 中，令 $X=X_1+\cdots+X_n$, $p_1+\cdots+p_n=np$。设对于某个函数 $g$，有 $\mathrm E\,g(X)=\sum_{k=0}^n g(k)\left(\!\binom nk\!\right)$.
+（W. 霍夫丁， 1956.）在[习题 25](#ex-mpr-25) 中，令 $X=X_1+\cdots+X_n$, $p_1+\cdots+p_n=np$。设对于某个函数 $g$，有 $\mathrm E\,g(X)=\sum_{k=0}^n g(k)\left(\!\binom nk\!\right)$。
 
-(a) 证明如果 $g$ 在 $[0\mathinner{.\,.}n]$ 上是凸的，那么 $\mathrm E\,g(X)\leq\sum_{k=0}^{n}g(k)\binom nk p^k(1-p)^{n-k}$。
+(a) 证明如果 $g$ 在 $[0\mathinner{.\,.}n]$ 上是凸的，那么 $\mathrm E\,g(X)\leq\sum_{k=0}^{n}g(k){C_{n}^{k}} p^k(1-p)^{n-k}$。
 
 (b) 如果 $g$ 不是凸的，证明在满足 $p_1+\cdots+p_n=np$ 的所有 $\{p_1,\ldots,p_n\}$ 中，总能选出这样一组概率使 $\mathrm E\,g(X)$ 达到最大值：各个 $p_j$ 至多取 $\{0,a,1\}$ 中的三个不同值。
 
@@ -825,13 +833,13 @@ $$
 
 ### 习题 29 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 29/50：较难（约 1–2 小时）">HM29</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-29)</span>
 
-（S. M. 塞缪尔斯， 1965.）接着[习题 28](#ex-mpr-28)，证明只要 $np\leq m+1$，就有 $B_{m,n}(p)\geq\bigl((1-p)(m+1)/((1-p)m+1)\bigr)^{n-m}$.
+（S. M. 塞缪尔斯， 1965.）接着[习题 28](#ex-mpr-28)，证明只要 $np\leq m+1$，就有 $B_{m,n}(p)\geq\bigl((1-p)(m+1)/((1-p)m+1)\bigr)^{n-m}$。
 
 <a id="ex-mpr-30"></a>
 
 ### 习题 30 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 34/50：较难（约 1–2 小时）">HM34</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-30)</span>
 
-设 $X_1,\ldots,X_n$ 是取非负整数值的独立随机变量，对每个 $k$ 都有 $\mathrm E\,X_k=1$。令 $p=\Pr(X_1+\cdots+X_n\leq n)$.
+设 $X_1,\ldots,X_n$ 是取非负整数值的独立随机变量，对每个 $k$ 都有 $\mathrm E\,X_k=1$。令 $p=\Pr(X_1+\cdots+X_n\leq n)$。
 
 (a) 如果每个 $X_k$ 只取 $0$ 和 $n+1$ 两个值，$p$ 是多少？
 
@@ -843,7 +851,7 @@ $$
 
 ### 习题 31 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-31)</span>
 
-设 $A_1,\ldots,A_n$ 是随机事件，对每个子集 $I\subseteq\{1,\ldots,n\}$, $i\in I$ 的所有 $A_i$ 同时发生的概率 $\Pr(\bigcap_{i\in I}A_i)$ 为 $\pi_I$。这里 $0\leq\pi_I\leq1$，且 $\pi_{\varnothing}=1$。证明对于任意布尔函数 $f$，事件组合的概率 $\Pr(f([A_1],\ldots,[A_n]))$ 可以用下述方法求得：展开 $f$ 的多重线性可靠性多项式 $f([A_1],\ldots,[A_n])$，再用 $\pi_I$ 代替每一项中的 $\prod_{i\in I}[A_i]$。例如，$x_1\oplus x_2\oplus x_3$ 的可靠性多项式为 $x_1+x_2+x_3-2x_1x_2-2x_1x_3-2x_2x_3+4x_1x_2x_3$，因而 $\Pr([A_1]\oplus[A_2]\oplus[A_3])=\pi_1+\pi_2+\pi_3-2\pi_{12}-2\pi_{13}-2\pi_{23}+4\pi_{123}$.（这里用 $\pi_{12}$ 简记 $\pi_{\{1,2\}}$，其余类推。）
+设 $A_1,\ldots,A_n$ 是随机事件，对每个子集 $I\subseteq\{1,\ldots,n\}$, $i\in I$ 的所有 $A_i$ 同时发生的概率 $\Pr(\bigcap_{i\in I}A_i)$ 为 $\pi_I$。这里 $0\leq\pi_I\leq1$，且 $\pi_{\varnothing}=1$。证明对于任意布尔函数 $f$，事件组合的概率 $\Pr(f([A_1],\ldots,[A_n]))$ 可以用下述方法求得：展开 $f$ 的多重线性可靠性多项式 $f([A_1],\ldots,[A_n])$，再用 $\pi_I$ 代替每一项中的 $\prod_{i\in I}[A_i]$。例如，$x_1\oplus x_2\oplus x_3$ 的可靠性多项式为 $x_1+x_2+x_3-2x_1x_2-2x_1x_3-2x_2x_3+4x_1x_2x_3$，因而 $\Pr([A_1]\oplus[A_2]\oplus[A_3])=\pi_1+\pi_2+\pi_3-2\pi_{12}-2\pi_{13}-2\pi_{23}+4\pi_{123}$。（这里用 $\pi_{12}$ 简记 $\pi_{\{1,2\}}$，其余类推。）
 
 <a id="ex-mpr-32"></a>
 
@@ -855,25 +863,25 @@ $$
 
 ### 习题 33 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-33)</span>
 
-设二元随机变量 $X$ 和 $Y$ 的联合分布由概率生成函数 $G(w,z)=\mathrm E(w^Xz^Y)=pw+qz+rwz$ 给出，其中 $p,q,r>0$, $p+q+r=1$。利用正文中的定义计算条件期望 $\mathrm E(X\mid Y)$ 的概率生成函数 $\mathrm E\bigl(z^{\mathrm E(X\mid Y)}\bigr)$.
+设二元随机变量 $X$ 和 $Y$ 的联合分布由概率生成函数 $G(w,z)=\mathrm E(w^Xz^Y)=pw+qz+rwz$ 给出，其中 $p,q,r>0$, $p+q+r=1$。利用正文中的定义计算条件期望 $\mathrm E(X\mid Y)$ 的概率生成函数 $\mathrm E\bigl(z^{\mathrm E(X\mid Y)}\bigr)$。
 
 <a id="ex-mpr-34"></a>
 
 ### 习题 34 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 17/50：中等（约 15–30 分钟）">M17</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-34)</span>
 
-利用定义 [(7)](#eq-mpr-7) 和 (13), 写出 (12) 的一个代数证明。
+利用定义 [(7)](#eq-mpr-7) 和 [(13)](#eq-mpr-13)，写出 [(12)](#eq-mpr-12) 的一个代数证明。
 
 <a id="ex-mpr-35"></a>
 
 ### 习题 35 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 22/50：中等（约 15–30 分钟）">M22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-35)</span>
 
-判断正误：(a) $\mathrm E(\mathrm E(X\mid Y)\mid Y)=\mathrm E(X\mid Y)$. (b) $\mathrm E(\mathrm E(X\mid Y)\mid Z)=\mathrm E(X\mid Z)$.
+判断正误：(a) $\mathrm E(\mathrm E(X\mid Y)\mid Y)=\mathrm E(X\mid Y)$. (b) $\mathrm E(\mathrm E(X\mid Y)\mid Z)=\mathrm E(X\mid Z)$。
 
 <a id="ex-mpr-36"></a>
 
 ### 习题 36 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-36)</span>
 
-化简下列公式。 (a) $\mathrm E(f(X)\mid X)$. (b) $\mathrm E\bigl(f(Y)\,\mathrm E(g(X)\mid Y)\bigr)$.
+化简下列公式。 (a) $\mathrm E(f(X)\mid X)$. (b) $\mathrm E\bigl(f(Y)\,\mathrm E(g(X)\mid Y)\bigr)$。
 
 <a id="ex-mpr-37"></a>
 
@@ -891,13 +899,13 @@ $$
 
 ### 习题 39 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 21/50：中等（约 15–30 分钟）">HM21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-39)</span>
 
-一只母鸡下了 $N$ 个蛋，其中 $\Pr(N=n)=e^{-\mu}\mu^n/n!$，服从泊松分布。每个蛋以概率 $p$ 孵出小鸡，各个蛋是否孵出小鸡相互独立。令 $K$ 是孵出的小鸡数。用 $N,K,\mu,p$ 表示 (a) $\mathrm E(K\mid N)$, (b) $\mathrm E\,K$, (c) $\mathrm E(N\mid K)$.
+一只母鸡下了 $N$ 个蛋，其中 $\Pr(N=n)=e^{-\mu}\mu^n/n!$，服从泊松分布。每个蛋以概率 $p$ 孵出小鸡，各个蛋是否孵出小鸡相互独立。令 $K$ 是孵出的小鸡数。用 $N,K,\mu,p$ 表示 (a) $\mathrm E(K\mid N)$, (b) $\mathrm E\,K$, (c) $\mathrm E(N\mid K)$。
 
 <a id="ex-mpr-40"></a>
 
 ### 习题 40 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 16/50：中等（约 15–30 分钟）">M16</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-40)</span>
 
-设 $X$ 是满足 $X\leq M$ 的随机变量，而 $m$ 是满足 $m<M$ 的任意数。证明 $\Pr(X>m)\geq(\mathrm E\,X-m)/(M-m)$.
+设 $X$ 是满足 $X\leq M$ 的随机变量，而 $m$ 是满足 $m<M$ 的任意数。证明 $\Pr(X>m)\geq(\mathrm E\,X-m)/(M-m)$。
 
 <a id="pdf-036"></a><a id="p-16"></a>
 
@@ -917,43 +925,43 @@ $$
 
 ### 习题 43 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 18/50：中等（约 15–30 分钟）">M18</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-43)</span>
 
-利用 [(12)](#eq-mpr-12) 和 (20) 来加强 (20): **若 $f$ 在 $I$ 上是凸的，且随机变量 $X$ 在 $I$ 中取值，则** $f(\mathrm E\,X)\leq\mathrm E\bigl(f(\mathrm E(X\mid Y))\bigr)\leq\mathrm E\,f(X)$.
+利用 [(12)](#eq-mpr-12) 和 [(20)](#eq-mpr-20) 来加强 [(20)](#eq-mpr-20): **若 $f$ 在 $I$ 上是凸的，且随机变量 $X$ 在 $I$ 中取值，则** $f(\mathrm E\,X)\leq\mathrm E\bigl(f(\mathrm E(X\mid Y))\bigr)\leq\mathrm E\,f(X)$。
 
 <a id="ex-mpr-44"></a>
 
 ### 习题 44 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 25/50：中等（约 15–30 分钟）">M25</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-44)</span>
 
-若 $f$ 在实直线上是凸的，且 $\mathrm E\,X=0$，证明只要 $0\leq a\leq b$，就有 $\mathrm E\,f(aX)\leq\mathrm E\,f(bX)$.
+若 $f$ 在实直线上是凸的，且 $\mathrm E\,X=0$，证明只要 $0\leq a\leq b$，就有 $\mathrm E\,f(aX)\leq\mathrm E\,f(bX)$。
 
 <a id="ex-mpr-45"></a>
 
 ### 习题 45 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 18/50：中等（约 15–30 分钟）">M18</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-45)</span>
 
-从马尔可夫不等式 [(15)](#eq-mpr-15) 推出一阶矩原理 (21)。
+从马尔可夫不等式 [(15)](#eq-mpr-15) 推出一阶矩原理 [(21)](#eq-mpr-21)。
 
 <a id="ex-mpr-46"></a>
 
 ### 习题 46 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 15/50：简单（约 15 分钟）">M15</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-46)</span>
 
-说明为什么在 (23) 中有 $\mathrm E(X^2\mid X>0)\geq\bigl(\mathrm E(X\mid X>0)\bigr)^2$.
+说明为什么在 [(23)](#eq-mpr-23) 中有 $\mathrm E(X^2\mid X>0)\geq\bigl(\mathrm E(X\mid X>0)\bigr)^2$。
 
 <a id="ex-mpr-47"></a>
 
 ### 习题 47 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 15/50：简单（约 15 分钟）">M15</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-47)</span>
 
-若 $X$ 是随机变量且 $Y=\max(0,X)$，证明 $\mathrm E\,Y\geq\mathrm E\,X$ 且 $\mathrm E\,Y^2\leq\mathrm E\,X^2$.
+若 $X$ 是随机变量且 $Y=\max(0,X)$，证明 $\mathrm E\,Y\geq\mathrm E\,X$ 且 $\mathrm E\,Y^2\leq\mathrm E\,X^2$。
 
 <a id="ex-mpr-48"></a>
 
 ### 习题 48 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-48)</span>
 
-设 $X_1,\ldots,X_n$ 是独立随机变量，对 $1\leq k\leq n$，有 $\mathrm E\,X_k=0$ 且 $\mathrm E\,X_k^2=\sigma_k^2$。切比雪夫不等式告诉我们，$\Pr(|X_1+\cdots+X_n|\geq a)\leq(\sigma_1^2+\cdots+\sigma_n^2)/a^2$。证明当 $a\geq0$ 时，二阶矩原理给出一个稍好的单侧估计，即 $\Pr(X_1+\cdots+X_n\geq a)\leq(\sigma_1^2+\cdots+\sigma_n^2)/(a^2+\sigma_1^2+\cdots+\sigma_n^2)$.
+设 $X_1,\ldots,X_n$ 是独立随机变量，对 $1\leq k\leq n$，有 $\mathrm E\,X_k=0$ 且 $\mathrm E\,X_k^2=\sigma_k^2$。切比雪夫不等式告诉我们，$\Pr(|X_1+\cdots+X_n|\geq a)\leq(\sigma_1^2+\cdots+\sigma_n^2)/a^2$。证明当 $a\geq0$ 时，二阶矩原理给出一个稍好的单侧估计，即 $\Pr(X_1+\cdots+X_n\geq a)\leq(\sigma_1^2+\cdots+\sigma_n^2)/(a^2+\sigma_1^2+\cdots+\sigma_n^2)$。
 
 <a id="ex-mpr-49"></a>
 
 ### 习题 49 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-49)</span>
 
-如果 $X$ 是非负随机变量，证明 $\Pr(X=0)\leq(\mathrm E\,X^2)/(\mathrm E\,X)^2-1$.
+如果 $X$ 是非负随机变量，证明 $\Pr(X=0)\leq(\mathrm E\,X^2)/(\mathrm E\,X)^2-1$。
 
 <a id="ex-mpr-50"></a>
 
@@ -963,19 +971,19 @@ $$
 
 (a) 证明 $\Pr(X>0)=\sum_{j=1}^m\mathrm E(X_j/X\mid X_j>0)\cdot\Pr(X_j>0)$。
 
-(b) 从而证明 (24) 成立。 **提示。** 对 $f(x)=1/x$ 应用延森不等式。
+(b) 从而证明 [(24)](#eq-mpr-24) 成立。 **提示。** 对 $f(x)=1/x$ 应用延森不等式。
 
 (c) $\Pr(X_J=1)$ 和 $\Pr(J=j\mid X_J=1)$ 各是多少？
 
 (d) 令 $t_j=\mathrm E(X\mid J=j\text{ 且 }X_J=1)$。证明 $\mathrm E\,X^2=\sum_{j=1}^m p_jt_j$。
 
-(e) 现在由延森不等式推出， (24) 的右边 $\geq(\mathrm E\,X)^2/(\mathrm E\,X^2)$。
+(e) 现在由延森不等式推出， [(24)](#eq-mpr-24) 的右边 $\geq(\mathrm E\,X)^2/(\mathrm E\,X^2)$。
 
 <a id="ex-mpr-51"></a>
 
 ### 习题 51 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-51)</span>
 
-说明怎样利用条件期望不等式 [(24)](#eq-mpr-24) 也给可靠性多项式的值求一个**上**界，并把你的方法用于 (25) 的例子。
+说明怎样利用条件期望不等式 [(24)](#eq-mpr-24) 也给可靠性多项式的值求一个**上**界，并把你的方法用于 [(25)](#eq-mpr-25) 的例子。
 
 <a id="ex-mpr-52"></a>
 
@@ -1011,7 +1019,7 @@ $$
 
 ### 习题 57 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-57)</span>
 
-用条件期望不等式 [(24)](#eq-mpr-24) 代替二阶矩原理 (22), 求[习题 54](#ex-mpr-54)(b) 所问概率的一个下界。
+用条件期望不等式 [(24)](#eq-mpr-24) 代替二阶矩原理 [(22)](#eq-mpr-22)，求[习题 54](#ex-mpr-54)(b) 所问概率的一个下界。
 
 <a id="pdf-037"></a><a id="p-17"></a>
 
@@ -1025,7 +1033,7 @@ $$
 
 ### 习题 59 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 30/50：较难（约 1–2 小时）">HM30</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-59)</span>
 
-（**四函数定理。**）本题要证明一个不等式，它适用于由非负数构成的四个序列 $\langle a_n\rangle$, $\langle b_n\rangle$, $\langle c_n\rangle$, $\langle d_n\rangle$:
+（**四函数定理。**）本题要证明一个不等式，它适用于由非负数构成的四个序列 $\langle a_n\rangle$, $\langle b_n\rangle$, $\langle c_n\rangle$, $\langle d_n\rangle$：
 
 $$
 a_jb_k\leq c_{j\mathbin{\vert}k}d_{j\mathbin{\&}k}\quad(0\leq j,k<\infty)
@@ -1070,7 +1078,7 @@ $$
 
 又设 $U=\bigcup_{\mu(S)>0}S$ 是有限集。
 
-(a) 证明 **FKG 不等式**（以 C. M. Fortuin、P. W. Kasteleyn 和 J. Ginibre 命名）：若 $f$ 和 $g$ 为实值集函数，对一切 $S\subseteq T$ 都有 $f(S)\leq f(T)$ 和 $g(S)\leq g(T)$，则 $\mathrm E(fg)\geq(\mathrm E\,f)(\mathrm E\,g)$。这里照例用 $\mathrm E\,f$ 表示 $\sum_S\mu(S)\,f(S)$。借助 (9) 的记号，结论也可以写为“$\operatorname{covar}(f,g)\geq0$”； 我们说这时 $f$ 和 $g$ “正相关”。（用“非负相关”这个拗口的词会更准确，因为 $f$ 和 $g$ 实际上可能相互独立。） **提示:** 先证 $f$ 和 $g$ 均为非负的特殊情形。
+(a) 证明 **FKG 不等式**（以 C. M. Fortuin、P. W. Kasteleyn 和 J. Ginibre 命名）：若 $f$ 和 $g$ 为实值集函数，对一切 $S\subseteq T$ 都有 $f(S)\leq f(T)$ 和 $g(S)\leq g(T)$，则 $\mathrm E(fg)\geq(\mathrm E\,f)(\mathrm E\,g)$。这里照例用 $\mathrm E\,f$ 表示 $\sum_S\mu(S)\,f(S)$。借助 [(9)](#eq-mpr-9) 的记号，结论也可以写为“$\operatorname{covar}(f,g)\geq0$”； 我们说这时 $f$ 和 $g$ “正相关”。（用“非负相关”这个拗口的词会更准确，因为 $f$ 和 $g$ 实际上可能相互独立。） **提示：** 先证 $f$ 和 $g$ 均为非负的特殊情形。
 
 (b) 进一步证明，若对一切 $S\subseteq T$ 都有 $f(S)\geq f(T)$ 和 $g(S)\geq g(T)$，则 $\mathrm E(fg)\geq(\mathrm E\,f)(\mathrm E\,g)$；若对一切 $S\subseteq T$ 都有 $f(S)\leq f(T)$ 和 $g(S)\geq g(T)$，则 $\mathrm E(fg)\leq(\mathrm E\,f)(\mathrm E\,g)$。
 
@@ -1087,7 +1095,7 @@ $$
        \left(\prod_{j=1}^m(1-p_j)^{[j\notin S]}\right).
 $$
 
-（因此各元素独立地入选，元素 $j$ 入选的概率为 $p_j$，如习题 25.）证明这个分布满足 $(**)$。
+（因此各元素独立地入选，元素 $j$ 入选的概率为 $p_j$，如习题 25。）证明这个分布满足 $(**)$。
 
 (e) 请举出满足 $(**)$ 的其他简单分布。
 
@@ -1095,7 +1103,7 @@ $$
 
 ### 习题 62 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-62)</span>
 
-设 $n$ 个顶点的随机图 $G$ 的边集 $E$ 是按照伯努利分布 $B(p_1,\ldots,p_m)$ 从 $m=\binom n2$ 条可能的边中选出的。令 $f(E)=[G\text{ 连通}]$, $g(E)=[G\text{ 可用四种颜色着色}]$。证明 $f$ 和 $g$ 负相关。
+设 $n$ 个顶点的随机图 $G$ 的边集 $E$ 是按照伯努利分布 $B(p_1,\ldots,p_m)$ 从 $m={C_{n}^{2}}$ 条可能的边中选出的。令 $f(E)=[G\text{ 连通}]$, $g(E)=[G\text{ 可用四种颜色着色}]$。证明 $f$ 和 $g$ 负相关。
 
 <a id="ex-mpr-63"></a>
 
@@ -1113,19 +1121,19 @@ $$
 
 ### 习题 65 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-65)</span>
 
-设 $\langle Z_n\rangle$ 为任意一个鞅。证明任意子序列 $\langle Z_{m(n)}\rangle$ 也是鞅，其中非负整数 $\langle m(n)\rangle$ 满足 $m(0)<m(1)<m(2)<\cdots$.
+设 $\langle Z_n\rangle$ 为任意一个鞅。证明任意子序列 $\langle Z_{m(n)}\rangle$ 也是鞅，其中非负整数 $\langle m(n)\rangle$ 满足 $m(0)<m(1)<m(2)<\cdots$。
 
 <a id="ex-mpr-66"></a>
 
 ### 习题 66 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 22/50：中等（约 15–30 分钟）">M22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-66)</span>
 
-求出所有使每个随机变量 $Z_n$ 只取值 $\pm n$ 的鞅 $Z_0,Z_1,\ldots$.
+求出所有使每个随机变量 $Z_n$ 只取值 $\pm n$ 的鞅 $Z_0,Z_1,\ldots$。
 
 <a id="ex-mpr-67"></a>
 
 ### 习题 67 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-67)</span>
 
-黄金国的公平银行有一台钱币机。投入 $k$ 美元，你有恰好 $1/2$ 的概率取回 $2k$ 美元，否则什么也得不到。这样，你或者赢 $k$ 美元，或者输 $k$ 美元，期望收益为零.（当然，所有这些交易都是电子交易。）
+黄金国的公平银行有一台钱币机。投入 $k$ 美元，你有恰好 $1/2$ 的概率取回 $2k$ 美元，否则什么也得不到。这样，你或者赢 $k$ 美元，或者输 $k$ 美元，期望收益为零。（当然，所有这些交易都是电子交易。）
 
 (a) 不过，考虑下面的办法：投入 1 美元；如果输了，再投入 2 美元；如果又输了，投入 4 美元；再输就投入 8 美元，依此类推。如果在投入 $2^n$ 美元后第一次获胜，就收手（拿走 $2^{n+1}$ 美元）。 到头来的期望净收益是多少？
 
@@ -1137,7 +1145,7 @@ $$
 
 ### 习题 68 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 23/50：中等（约 15–30 分钟）">HM23</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-68)</span>
 
-学生 J. H. Quick 到黄金国游览时，决定每次只赌 1 美元，一有盈余就收手.（他不急于求成，也深知[习题 67](#ex-mpr-67) 中那样下大注的危险。）
+学生 J. H. Quick 到黄金国游览时，决定每次只赌 1 美元，一有盈余就收手。（他不急于求成，也深知[习题 67](#ex-mpr-67) 中那样下大注的危险。）
 
 (a) 与这个较保守的策略相应的鞅 $\langle Z_n\rangle$ 是什么？
 
@@ -1183,9 +1191,9 @@ $$
 
 ### 习题 73 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 24/50：中等（约 15–30 分钟）">M24</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-73)</span>
 
-图 P 的结点 $(r,n+2-r)$ 处的比例 $Z_n=r/(n+2)$ 并非波利亚罐子上可定义的唯一一个鞅。例如，$r[n=r-1]$ 是另一个鞅，$r\binom{n+1}{r}/2^n$ 也是。
+图 P 的结点 $(r,n+2-r)$ 处的比例 $Z_n=r/(n+2)$ 并非波利亚罐子上可定义的唯一一个鞅。例如，$r[n=r-1]$ 是另一个鞅，$r{C_{n+1}^{r}}/2^n$ 也是。
 
-求这个模型最一般的鞅 $\langle Z_n\rangle$: 给定任意序列 $a_0,a_1,\ldots$，证明恰有一个合适的函数 $Z_n=f(r,n)$ 满足 $f(1,k)=a_k$。
+求这个模型最一般的鞅 $\langle Z_n\rangle$：给定任意序列 $a_0,a_1,\ldots$，证明恰有一个合适的函数 $Z_n=f(r,n)$ 满足 $f(1,k)=a_k$。
 
 <a id="ex-mpr-74"></a>
 
@@ -1193,7 +1201,7 @@ $$
 
 （**伯纳德·弗里德曼的罐子。**）假设我们每取出一个球就添入一个**异色**球，把图 P 添入同色球的做法倒过来。过程便变为
 
-<img src="/figures/v4b/mpr-ex-74.svg" alt="弗里德曼罐子前四层的结点和分支概率. 左支添黑球, 右支添红球.">
+<img src="/figures/v4b/mpr-ex-74.svg" alt="弗里德曼罐子前四层的结点和分支概率。左支添黑球，右支添红球。">
 
 到达各结点的概率也大不相同了。这些概率是多少？
 
@@ -1225,27 +1233,27 @@ $$
 
 ### 习题 79 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-79)</span>
 
-（**棣莫弗的鞅。**）设 $X_1,X_2,\ldots$ 是一系列独立的硬币抛掷，对每个 $n$ 都有 $\Pr([\text{第 }n\text{ 次抛出正面}])=\Pr(X_n=1)=p$。证明 $Z_n=(q/p)^{2(X_1+\cdots+X_n)-n}$ 定义一个鞅，其中 $q=1-p$.
+（**棣莫弗的鞅。**）设 $X_1,X_2,\ldots$ 是一系列独立的硬币抛掷，对每个 $n$ 都有 $\Pr([\text{第 }n\text{ 次抛出正面}])=\Pr(X_n=1)=p$。证明 $Z_n=(q/p)^{2(X_1+\cdots+X_n)-n}$ 定义一个鞅，其中 $q=1-p$。
 
 <a id="ex-mpr-80"></a>
 
 ### 习题 80 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-80)</span>
 
-对每一个公平序列 $\langle Y_n\rangle$，下列命题各是真是假？ (a) $\mathrm E(Y_3^2Y_5)=0$. (b) $\mathrm E(Y_3Y_5^2)=0$. (c) 若 $n_1<n_2<\cdots<n_m$，则 $\mathrm E(Y_{n_1}Y_{n_2}\ldots Y_{n_m})=0$.
+对每一个公平序列 $\langle Y_n\rangle$，下列命题各是真是假？ (a) $\mathrm E(Y_3^2Y_5)=0$. (b) $\mathrm E(Y_3Y_5^2)=0$. (c) 若 $n_1<n_2<\cdots<n_m$，则 $\mathrm E(Y_{n_1}Y_{n_2}\ldots Y_{n_m})=0$。
 
 <a id="ex-mpr-81"></a>
 
 ### 习题 81 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-81)</span>
 
-假设对 $n\geq0$ 有 $\mathrm E(X_{n+1}\mid X_0,\ldots,X_n)=X_n+X_{n-1}$，其中 $X_{-1}=0$。求系数序列 $a_n$ 和 $b_n$，使 $Z_n=a_nX_n+b_nX_{n-1}$ 为鞅，其中 $Z_0=X_0$, $Z_1=2X_0-X_1$.（我们不妨称之为“斐波那契鞅”。）
+假设对 $n\geq0$ 有 $\mathrm E(X_{n+1}\mid X_0,\ldots,X_n)=X_n+X_{n-1}$，其中 $X_{-1}=0$。求系数序列 $a_n$ 和 $b_n$，使 $Z_n=a_nX_n+b_nX_{n-1}$ 为鞅，其中 $Z_0=X_0$, $Z_1=2X_0-X_1$。（我们不妨称之为“斐波那契鞅”。）
 
 <a id="ex-mpr-82"></a>
 
 ### 习题 82 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-82)</span>
 
-在“现在要 A”的游戏中，令 $X_n=[\text{第 }n\text{ 张是 A}]$，并令 $X_0=0$.
+在“现在要 A”的游戏中，令 $X_n=[\text{第 }n\text{ 张是 A}]$，并令 $X_0=0$。
 
-(a) 对 $0\leq n\leq51$ 令 $Z_n=(4-X_1-\cdots-X_n)/(52-n)$。证明 (28) 在 $0\leq n<51$ 的各步成立。
+(a) 对 $0\leq n\leq51$ 令 $Z_n=(4-X_1-\cdots-X_n)/(52-n)$。证明 [(28)](#eq-mpr-28) 在 $0\leq n<51$ 的各步成立。
 
 (b) 因此，无论用什么停止规则，都有 $\mathrm E\,Z_N=1/13$。
 
@@ -1257,13 +1265,13 @@ $$
 
 ### 习题 83 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 22/50：中等（约 15–30 分钟）">HM22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-83)</span>
 
-给定独立非负随机变量序列 $\langle X_n\rangle$，令 $S_n=X_1+\cdots+X_n$。若 $N_n(x_0,\ldots,x_{n-1})$ 为任意停止规则，$N$ 由 [(31)](#eq-mpr-31) 定义，证明 $\mathrm E\,S_N=\mathrm E\sum_{k=1}^N\mathrm E\,X_k$.（特别地，若所有 $n>0$ 都有 $\mathrm E\,X_n=\mathrm E\,X_1$，就得到“瓦尔德等式” $\mathrm E\,S_N=(\mathrm E\,N)(\mathrm E\,X_1)$.）
+给定独立非负随机变量序列 $\langle X_n\rangle$，令 $S_n=X_1+\cdots+X_n$。若 $N_n(x_0,\ldots,x_{n-1})$ 为任意停止规则，$N$ 由 [(31)](#eq-mpr-31) 定义，证明 $\mathrm E\,S_N=\mathrm E\sum_{k=1}^N\mathrm E\,X_k$。（特别地，若所有 $n>0$ 都有 $\mathrm E\,X_n=\mathrm E\,X_1$，就得到“瓦尔德等式” $\mathrm E\,S_N=(\mathrm E\,N)(\mathrm E\,X_1)$。）
 
 <a id="ex-mpr-84"></a>
 
 ### 习题 84 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 21/50：中等（约 15–30 分钟）">HM21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-84)</span>
 
-设 $f(x)$ 在 $a\leq x\leq b$ 上为凸函数，并设 $\langle Z_n\rangle$ 为鞅，对一切 $n\geq0$ 均有 $a\leq Z_n\leq b$.（允许 $a=-\infty$ 或 $b=+\infty$，或两者兼有。）
+设 $f(x)$ 在 $a\leq x\leq b$ 上为凸函数，并设 $\langle Z_n\rangle$ 为鞅，对一切 $n\geq0$ 均有 $a\leq Z_n\leq b$。（允许 $a=-\infty$ 或 $b=+\infty$，或两者兼有。）
 
 (a) 证明 $\langle f(Z_n)\rangle$ 是下鞅。
 
@@ -1279,7 +1287,7 @@ $$
 
 ### 习题 86 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 22/50：中等（约 15–30 分钟）">M22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-86)</span>
 
-试设计一个适当的停止规则 $N_{n+1}(Z_0,\ldots,Z_n)$ 来证明 (33)。
+试设计一个适当的停止规则 $N_{n+1}(Z_0,\ldots,Z_n)$ 来证明 [(33)](#eq-mpr-33)。
 
 <a id="ex-mpr-87"></a>
 
@@ -1297,7 +1305,7 @@ $$
 
 (b) 类似地，证明 $\Pr(S>2/3)=\ln3-\pi/\sqrt{27}\approx.494$。
 
-(c) 推广到一切 $t\geq2$ 的 $\Pr(S>(t-1)/t)$. **提示:** 见[习题 7.2.1.6–36](../volume4a/sec-7-2-1-6.md#ex-7-2-1-6-36).
+(c) 推广到一切 $t\geq2$ 的 $\Pr(S>(t-1)/t)$。 **提示：** 见[习题 7.2.1.6–36](../volume4a/sec-7-2-1-6.md#ex-7-2-1-6-36)。
 
 <a id="ex-mpr-89"></a>
 
@@ -1320,13 +1328,13 @@ $$
 
 (b) 若 $0\leq p\leq1$ 且 $q=1-p$，证明当 $-p\leq y\leq q$, $t>0$ 时，有 $e^{yt}\leq e^{f(t)}+ye^{g(t)}$，其中 $f(t)=-pt+\ln(q+pe^t)$, $g(t)=-pt+\ln(e^t-1)$。
 
-(c) 证明 $f(t)\leq t^2/8$. **提示:** 使用泰勒公式 [1.2.11.3–(5)](../volume1/sec-1-2-11-3.md#eq-1-2-11-3-5)。
+(c) 证明 $f(t)\leq t^2/8$。 **提示：** 使用泰勒公式 [1.2.11.3–(5)](../volume1/sec-1-2-11-3.md#eq-1-2-11-3-5)。
 
 (d) 因此，若 $a\leq Y\leq b$，就有 $e^{Yt}\leq e^{(b-a)^2t^2/8}+Yh(t)$，其中 $h(t)$ 是某个函数。
 
 (e) 令 $c=(c_1^2+\cdots+c_n^2)/2$，其中 $c_k=b_k-a_k$。证明 $\mathrm E(e^{(Y_1+\cdots+Y_n)t})\leq e^{ct^2/4}$。
 
-(f) 选取最佳的 $t$ 值就得到 (37)。
+(f) 选取最佳的 $t$ 值就得到 [(37)](#eq-mpr-37)。
 
 <a id="ex-mpr-91"></a>
 
@@ -1338,13 +1346,13 @@ $$
 
 ### 习题 92 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-92)</span>
 
-在波利亚的罐子 (27) 中，对某个固定的 $m>0$，取 $Q=X_m$。设 $\langle Q_n\rangle$ 是与它对应的杜布鞅。计算 $Q_0,Q_1,Q_2$ 等。
+在波利亚的罐子 [(27)](#eq-mpr-27) 中，对某个固定的 $m>0$，取 $Q=X_m$。设 $\langle Q_n\rangle$ 是与它对应的杜布鞅。计算 $Q_0,Q_1,Q_2$ 等。
 
 <a id="ex-mpr-93"></a>
 
 ### 习题 93 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-93)</span>
 
-用装箱问题中那个更一般的模型来解正文中的散列问题：对于 $1\leq n\leq t$, $1\leq k\leq m$，每个变量 $X_n$ 以概率 $p_{nk}$ 等于 $k$。代替 (44) 的是什么公式？
+用装箱问题中那个更一般的模型来解正文中的散列问题：对于 $1\leq n\leq t$, $1\leq k\leq m$，每个变量 $X_n$ 以概率 $p_{nk}$ 等于 $k$。代替 [(44)](#eq-mpr-44) 的是什么公式？
 
 <a id="ex-mpr-94"></a>
 
@@ -1377,7 +1385,7 @@ $$
 
 ### 习题 97 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 21/50：中等（约 15–30 分钟）">HM21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-97)</span>
 
-设将 $\lfloor n^{1+\delta}\rfloor$ 个对象散列到 $n$ 个箱子里，其中 $\delta$ 是正常数。证明相当必然每个箱子里都有 $\tfrac12 n^\delta$ 至 $2n^\delta$ 个对象。
+设将 $\lfloor n^{1+\delta}\rfloor$ 个对象散列到 $n$ 个箱子里，其中 $\delta$ 是正常数。证明相当必然每个箱子里都有 $n^\delta/2$ 至 $2n^\delta$ 个对象。
 
 <a id="pdf-041"></a><a id="p-21"></a>
 
@@ -1393,31 +1401,31 @@ $$
 
 其中 $F(X)$ 是 $[1\mathinner{.\,.}X]$ 内的随机整数。我们假设每次给出的整数 $F(X)$ 都与从前生成的各个值完全独立，唯一的要求是 $\mathrm E\,F(j)\geq g_j$，其中 $0<g_1\leq g_2\leq\cdots\leq g_n$。
 
-证明这个循环平均至多执行 $1/g_1+1/g_2+\cdots+1/g_n$ 次赋值 $X\gets X-F(X)$.（“若一步能减少 $g_n$，那么 $1/g_n$ 步也许就能减少 1.”）
+证明这个循环平均至多执行 $1/g_1+1/g_2+\cdots+1/g_n$ 次赋值 $X\gets X-F(X)$。（“若一步能减少 $g_n$，那么 $1/g_n$ 步也许就能减少 1.”）
 
 <a id="ex-mpr-99"></a>
 
 ### 习题 99 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 30/50：较难（约 1–2 小时）">HM30</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-99)</span>
 
-证明即使 $F(X)$ 的取值范围扩展为 $(-\infty\mathinner{.\,.}X]$，上一题的结果也成立，其中 $0<g_1\leq\cdots\leq g_n\leq g_{n+1}\leq\cdots$.（这样 $X$ 也可能**增大**.）
+证明即使 $F(X)$ 的取值范围扩展为 $(-\infty\mathinner{.\,.}X]$，上一题的结果也成立，其中 $0<g_1\leq\cdots\leq g_n\leq g_{n+1}\leq\cdots$。（这样 $X$ 也可能**增大**.）
 
 <a id="ex-mpr-100"></a>
 
 ### 习题 100 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 17/50：中等（约 15–30 分钟）">HM17</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-100)</span>
 
-某个随机化算法需要 $T$ 步，其中对 $1\leq t\leq\infty$ 有 $\Pr(T=t)=p_t$。证明 (a) $\lim_{m\to\infty}\mathrm E\min(m,T)=\mathrm E\,T$; (b) $\mathrm E\,T<\infty$ 蕴涵 $p_\infty=0$.
+某个随机化算法需要 $T$ 步，其中对 $1\leq t\leq\infty$ 有 $\Pr(T=t)=p_t$。证明 (a) $\lim_{m\to\infty}\mathrm E\min(m,T)=\mathrm E\,T$; (b) $\mathrm E\,T<\infty$ 蕴涵 $p_\infty=0$。
 
 <a id="ex-mpr-101"></a>
 
 ### 习题 101 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 22/50：中等（约 15–30 分钟）">HM22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-101)</span>
 
-设 $X=X_1+\cdots+X_m$ 是相互独立、服从几何分布的随机整数之和，其中对 $n\geq1$ 有 $\Pr(X_k=n)=p_k(1-p_k)^{n-1}$。证明对一切 $r\geq1$ 有 $\Pr(X\geq r\mu)\leq r e^{1-r}$，其中 $\mu=\mathrm E\,X=\sum_{k=1}^m1/p_k$.
+设 $X=X_1+\cdots+X_m$ 是相互独立、服从几何分布的随机整数之和，其中对 $n\geq1$ 有 $\Pr(X_k=n)=p_k(1-p_k)^{n-1}$。证明对一切 $r\geq1$ 有 $\Pr(X\geq r\mu)\leq r e^{1-r}$，其中 $\mu=\mathrm E\,X=\sum_{k=1}^m1/p_k$。
 
 <a id="ex-mpr-102"></a>
 
 ### 习题 102 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-102)</span>
 
-科拉通过某个随机过程收集优惠券。已经有 $k-1$ 张时，她每试一次取得第 $k$ 张的机会至少是 $s_k$ 分之一，与先前的成败无关。证明她几乎必然会在试满 $(s_1+\cdots+s_m)\ln n$ 次以前集齐 $m$ 张。又若 $m=O(n^{1000})$，则相当必然对于每个 $k\leq m$，她至多试 $s_k\ln n\ln\ln n$ 次就能取得第 $k$ 张.（这里“几乎必然”和“相当必然”所指的隐含参数都是 $n$.）
+科拉通过某个随机过程收集优惠券。已经有 $k-1$ 张时，她每试一次取得第 $k$ 张的机会至少是 $s_k$ 分之一，与先前的成败无关。证明她几乎必然会在试满 $(s_1+\cdots+s_m)\ln n$ 次以前集齐 $m$ 张。又若 $m=O(n^{1000})$，则相当必然对于每个 $k\leq m$，她至多试 $s_k\ln n\ln\ln n$ 次就能取得第 $k$ 张。（这里“几乎必然”和“相当必然”所指的隐含参数都是 $n$。）
 
 <a id="ex-mpr-103"></a>
 
@@ -1429,7 +1437,7 @@ $$
 f_0(x)=\max(0,x-1),\qquad f_1(x)=\min(2,x+1).
 $$
 
-(a) 设 $X_1,X_2,\ldots,X_n$ 为相互独立且均匀的随机比特。对每对 $i,j\in\{0,1,2\}$, $\Pr\bigl(f_{X_1}(f_{X_2}(\ldots(f_{X_n}(i))\ldots))=j\bigr)$ 是多少？
+(a) 设 $X_1,X_2,\ldots,X_n$ 为相互独立且均匀的随机比特。对每对 $i,j\in\{0,1,2\}$, $\Pr\allowbreak \bigl(f_{X_1}(f_{X_2}(\ldots(f_{X_n}(i))\ldots))\allowbreak {{}=j}\bigr)$ 是多少？
 
 (b) 下面的算法对 $i\in\{0,1,2\}$ 计算 $f_{X_1}(f_{X_2}(\ldots(f_{X_n}(i))\ldots))$，当三个值合并为同一值时停下：
 
@@ -1441,7 +1449,7 @@ $$
 
 (d) (b) 和 (c) 的结果怎么会如此不同？
 
-(e) (c) 中的算法实际上并未用到 $a_1$。因此我们不妨试着巧妙地按相反方向求各函数值，以加快 (b) 的过程。考虑下面的子程序 $\operatorname{sub}(T)$:
+(e) (c) 中的算法实际上并未用到 $a_1$。因此我们不妨试着巧妙地按相反方向求各函数值，以加快 (b) 的过程。考虑下面的子程序 $\operatorname{sub}(T)$：
 
 > 置 $a_0a_2\gets02$, $n\gets0$。当 $n<T$ 时，置 $n\gets n+1$, $X_n\gets\text{随机比特}$, $a_0a_2\gets\bigl(X_n\mathbin{?}f_1(a_0)f_1(a_2)\mathbin{:}f_0(a_0)f_0(a_2)\bigr)$。若 $a_0=a_2$，则输出 $a_0$，否则输出 $-1$。
 
@@ -1449,7 +1457,7 @@ $$
 
 > 置 $T\gets1$, $a\gets-1$；当 $a<0$ 时，置 $T\gets2T$, $a\gets\operatorname{sub}(T)$；输出 $a$。
 
-然而，证明此法行不通.（随机化算法有时可真微妙!）
+然而，证明此法行不通。（随机化算法有时可真微妙！）
 
 (f) 修补 (e) 中的算法，得到 (b) 的一种正确的替代方法。
 
@@ -1485,7 +1493,7 @@ $$
 
 (a) 证明若 $\Omega'$ 和 $\Omega''$ 各恰有三个事件，概率分别为 $\{p_1,p_2,p_3\}$ 和 $\{q_1,q_2,q_3\}$，总能在一个含五个事件的空间 $\Omega$ 中将它们耦合。
 
-(b) 若 $\{p_1,p_2,p_3\}=\{\tfrac1{12},\tfrac5{12},\tfrac6{12}\}$, $\{q_1,q_2,q_3\}=\{\tfrac2{12},\tfrac3{12},\tfrac7{12}\}$，四个事件就足够了。
+(b) 若 $\{p_1,p_2,p_3\}=\{1/12,5/12,6/12\}$, $\{q_1,q_2,q_3\}=\{2/12,3/12,7/12\}$，四个事件就足够了。
 
 (c) 但是，有些三事件分布至少要用五个事件才能耦合。
 
@@ -1508,7 +1516,7 @@ $$
 
 我们要证明存在一种耦合，使 $X\preceq Y$ 恒成立。
 
-(a) 先考虑简单情形 $P=\{1,2,3\}$，偏序关系为 $1\prec3$, $2\prec3$。把需要证明的命题准确写出.（对 $k\in P$ 置 $p_k=\Pr'(X=k)$, $q_k=\Pr''(Y=k)$。当 $P=\{1,\ldots,n\}$ 时，一个耦合就是由非负概率组成的 $n\times n$ 矩阵 $(p_{ij})$，行和为 $\sum_jp_{ij}=p_i$，列和为 $\sum_ip_{ij}=q_j$。）与上一题所证的结果作比较。
+(a) 先考虑简单情形 $P=\{1,2,3\}$，偏序关系为 $1\prec3$, $2\prec3$。把需要证明的命题准确写出。（对 $k\in P$ 置 $p_k=\Pr'(X=k)$, $q_k=\Pr''(Y=k)$。当 $P=\{1,\ldots,n\}$ 时，一个耦合就是由非负概率组成的 $n\times n$ 矩阵 $[p_{ij}]$，行和为 $\sum_jp_{ij}=p_i$，列和为 $\sum_ip_{ij}=q_j$。）与上一题所证的结果作比较。
 
 (b) 证明对所有 $B\subseteq P$ 都有 $\Pr'(X\preceq b\text{ 对某个 }b\in B)\geq\Pr''(Y\preceq b\text{ 对某个 }b\in B)$。
 
@@ -1518,7 +1526,7 @@ $$
 
 ### 习题 110 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 25/50：中等（约 15–30 分钟）">M25</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-110)</span>
 
-若 $X$ 和 $Y$ 在 $\{1,\ldots,n\}$ 中取值，对 $1\leq k\leq n$，令 $p_k=\Pr'(X=k)$, $q_k=\Pr''(Y=k)$, $r_k=\min(p_k,q_k)$。显然任何耦合中 $X=Y$ 的概率至多是 $r=\sum_{k=1}^n r_k$.
+若 $X$ 和 $Y$ 在 $\{1,\ldots,n\}$ 中取值，对 $1\leq k\leq n$，令 $p_k=\Pr'(X=k)$, $q_k=\Pr''(Y=k)$, $r_k=\min(p_k,q_k)$。显然任何耦合中 $X=Y$ 的概率至多是 $r=\sum_{k=1}^n r_k$。
 
 <a id="pdf-043"></a><a id="p-23"></a>
 
@@ -1550,7 +1558,7 @@ $$
 
 按定义，最小值独立排列族 $F$ 的大小必须是每个 $k\leq n$ 的倍数。本题将说明怎样构造大小最小的这种族，即 $N=\operatorname{lcm}(1,2,\ldots,n)$ 的情形。
 
-基本想法是这样的：若把 $F$ 中各排列大于 $m$ 的元素都换成 $\infty$，那么“截断”的族仍在如下意义下最小值独立：当 $\min_{a\in A}a\pi=\infty$ 时，可以认为最小值出现在 $A$ 的某个随机元素上.（这只有当 $\pi$ 把 $A$ 的**所有**元素都变为 $\infty$ 时才会发生。）
+基本想法是这样的：若把 $F$ 中各排列大于 $m$ 的元素都换成 $\infty$，那么“截断”的族仍在如下意义下最小值独立：当 $\min_{a\in A}a\pi=\infty$ 时，可以认为最小值出现在 $A$ 的某个随机元素上。（这只有当 $\pi$ 把 $A$ 的**所有**元素都变为 $\infty$ 时才会发生。）
 
 (a) 反过来证明，一个 $m$ 截断的族可以提升为一个 $(m+1)$ 截断的族，只要对每个大小为 $n-m$ 的集合 $B$，在那些 $\infty$ 的位置集为 $B$ 的排列中，将 $m+1$ 等次数地插入 $B$ 的每个位置。
 
@@ -1562,7 +1570,7 @@ $$
 
 虽然最小值独立排列只用求最小值的运算来定义，最小值独立的族实际上也是最大值独立的；而且还能说得更强！
 
-(a) 给定互不相交的集合 $\{a_1,\ldots,a_l\}$, $\{b\}$, $\{c_1,\ldots,c_r\}\subseteq\{1,\ldots,n\}$，令 $E$ 为各 $a_i\pi<k$, $b\pi=k$，各 $c_j\pi>k$ 的事件。证明若从一个最小值独立的族中随机选取 $\pi$，则 $\Pr(E)$ 与从所有排列中等可能地选取 $\pi$ 时相同.（例如，当 $n>8$ 时，$\Pr(5\pi<7,2\pi=7,1\pi>7,8\pi>7)=6(n-7)(n-8)(n-4)!/n!$。）
+(a) 给定互不相交的集合 $\{a_1,\ldots,a_l\}$, $\{b\}$, $\{c_1,\ldots,c_r\}\subseteq\{1,\ldots,n\}$，令 $E$ 为各 $a_i\pi<k$, $b\pi=k$，各 $c_j\pi>k$ 的事件。证明若从一个最小值独立的族中随机选取 $\pi$，则 $\Pr(E)$ 与从所有排列中等可能地选取 $\pi$ 时相同。（例如，当 $n>8$ 时，$\Pr(5\pi<7,2\pi=7,1\pi>7,8\pi>7)=6(n-7)(n-8)(n-4)!/n!$。）
 
 (b) 因此，若 $\{a_1,\ldots,a_k\}\subseteq\{1,\ldots,n\}$，则对 $1\leq j,r\leq k$, $a_j\pi$ 是 $\{a_1\pi,\ldots,a_k\pi\}$ 中第 $r$ 大元素的概率为 $1/k$。
 
@@ -1577,13 +1585,13 @@ $$
 \frac{|S_1|+\cdots+|S_n|-(d_1+\cdots+d_n+n)+1}{|S_1|\ldots|S_n|}.
 $$
 
-**提示:** 见[习题 4.6.1–16](../volume2/sec-4-6-1.md#ex-4-6-1-16).
+**提示：** 见[习题 4.6.1–16](../volume2/sec-4-6-1.md#ex-4-6-1-16)。
 
 <a id="ex-mpr-115"></a>
 
 ### 习题 115 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-115)</span>
 
-证明若 $m=p+2\lfloor r/2\rfloor+1$ 且 $n=q+2\lceil r/2\rceil+1$，一个 $m\times n$ 的方格阵列不可能被 $p$ 条水平线、$q$ 条竖直线、$r$ 条斜率为 $+1$ 的对角线和 $r$ 条斜率为 $-1$ 的对角线完全覆盖。 **提示:** 把[习题 114](#ex-mpr-114) 应用于适当的多项式 $f(x,y)$.
+证明若 $m=p+2\lfloor r/2\rfloor+1$ 且 $n=q+2\lceil r/2\rceil+1$，一个 $m\times n$ 的方格阵列不可能被 $p$ 条水平线、$q$ 条竖直线、$r$ 条斜率为 $+1$ 的对角线和 $r$ 条斜率为 $-1$ 的对角线完全覆盖。 **提示：** 把[习题 114](#ex-mpr-114) 应用于适当的多项式 $f(x,y)$。
 
 <a id="pdf-044"></a><a id="p-24"></a>
 
@@ -1591,13 +1599,13 @@ $$
 
 ### 习题 116 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 25/50：中等（约 15–30 分钟）">HM25</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-116)</span>
 
-用[习题 114](#ex-mpr-114) 证明，若 $p$ 为素数，一个有 $n$ 个顶点、边数多于 $(p-1)n$ 的多重图 $G$，总含有一个非空子图，其中每个顶点的度都是 $p$ 的倍数.（特别地，若 $G$ 中每个顶点的度都小于 $2p$，则 $G$ 包含一个 $p$ 正则子图。从 $v$ 回到自身的环使 $v$ 的度增加 2.） **提示:** 为 $G$ 的每条边 $e$ 在多项式中引入一个变量 $x_e$.
+用[习题 114](#ex-mpr-114) 证明，若 $p$ 为素数，一个有 $n$ 个顶点、边数多于 $(p-1)n$ 的多重图 $G$，总含有一个非空子图，其中每个顶点的度都是 $p$ 的倍数。（特别地，若 $G$ 中每个顶点的度都小于 $2p$，则 $G$ 包含一个 $p$ 正则子图。从 $v$ 回到自身的环使 $v$ 的度增加 2.） **提示：** 为 $G$ 的每条边 $e$ 在多项式中引入一个变量 $x_e$。
 
 <a id="ex-mpr-117"></a>
 
 ### 习题 117 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 25/50：中等（约 15–30 分钟）">HM25</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-117)</span>
 
-令 $X$ 服从二项分布 $B_n(p)$，即 $0\leq k\leq n$ 时 $\Pr(X=k)=\binom nk p^k(1-p)^{n-k}$。证明 $X\bmod m$ 近似均匀分布：
+令 $X$ 服从二项分布 $B_n(p)$，即 $0\leq k\leq n$ 时 $\Pr(X=k)={C_{n}^{k}} p^k(1-p)^{n-k}$。证明 $X\bmod m$ 近似均匀分布：
 
 $$
 \left|\Pr(X\bmod m=r)-\frac1m\right|
@@ -1649,7 +1657,7 @@ $$
 
 (d) 假设对一个 $m$ 元集合 $S$ 中的所有 $t$ 都有 $x(t)=1/m$，且仅当 $t\in S$ 时才可能有 $y(t)\ne0$。用熵 $H_Y=\mathrm E\lg(1/y(Y))$ 表示 $D(y\mathbin{\Vert}x)$ (见式 [6.2.2–(18)](../volume3/sec-6-2-2.md#eq-6-2-2-18)).
 
-(e) 当 $X$ 和 $Y$ 具有任意联合分布时，令 $Z(u,v)=\Pr(X=u\text{ 且 }Y=v)$；令 $W(u,v)$ 为假设 $X$ 与 $Y$ 独立时的相应概率。 **联合熵** $H_{X,Y}$ 定义为 $H_Z$, **互信息** $I_{X,Y}$ 定义为 $D(z\mathbin{\Vert}w)$。证明 $H_W=H_X+H_Y$, $I_{X,Y}=H_W-H_Z$.（因而 $H_{X,Y}\leq H_X+H_Y$，而 $I_{X,Y}$ 度量了两者之差。）
+(e) 当 $X$ 和 $Y$ 具有任意联合分布时，令 $Z(u,v)=\Pr(X=u\text{ 且 }Y=v)$；令 $W(u,v)$ 为假设 $X$ 与 $Y$ 独立时的相应概率。 **联合熵** $H_{X,Y}$ 定义为 $H_Z$, **互信息** $I_{X,Y}$ 定义为 $D(z\mathbin{\Vert}w)$。证明 $H_W=H_X+H_Y$, $I_{X,Y}=H_W-H_Z$。（因而 $H_{X,Y}\leq H_X+H_Y$，而 $I_{X,Y}$ 度量了两者之差。）
 
 (f) 令 $H_{X\mid Y}=H_X-I_{X,Y}=H_{X,Y}-H_Y=\sum_ty(t)H_{X\mid t}$ 为已知 $Y$ 后 $X$ 的平均不确定性，单位是比特。证明 $H_{X\mid(Y,Z)}\leq H_{X\mid Y}$。
 
@@ -1657,11 +1665,11 @@ $$
 
 ### 习题 122 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 24/50：中等（约 15–30 分钟）">HM24</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-122)</span>
 
-接着[习题 121](#ex-mpr-121)，在下列情形中计算 $D(y\mathbin{\Vert}x)$ 和 $D(x\mathbin{\Vert}y)$.
+接着[习题 121](#ex-mpr-121)，在下列情形中计算 $D(y\mathbin{\Vert}x)$ 和 $D(x\mathbin{\Vert}y)$。
 
 (a) $x(t)=1/2^{t+1}$, $y(t)=3^t/4^{t+1}$，其中 $t=0,1,2,\ldots$。
 
-(b) $x(t)=e^{-np}(np)^t/t!$, $y(t)=\binom nt p^t(1-p)^{n-t}$，其中 $t\geq0$, $0<p<1$.（给出固定 $p$, $n\to\infty$ 时绝对误差为 $O(1/n)$ 的渐近答案。）
+(b) $x(t)=e^{-np}(np)^t/t!$, $y(t)={C_{n}^{t}} p^t(1-p)^{n-t}$，其中 $t\geq0$, $0<p<1$。（给出固定 $p$, $n\to\infty$ 时绝对误差为 $O(1/n)$ 的渐近答案。）
 
 <a id="pdf-045"></a><a id="p-25"></a>
 
@@ -1669,13 +1677,13 @@ $$
 
 ### 习题 123 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-123)</span>
 
-设 $X$ 和 $Y$ 同习题 121. 随机变量 $Z=A\mathbin{?}Y\mathbin{:}X$ 的分布要么是 $x(t)$，要么是 $y(t)$，但我们不知道 $A$ 为真还是为假。若认为假设 $Z=Y$ 成立的**先验**概率为 $\Pr(A)=p_k$，就应取 $z_k(t)=\Pr_k(Z=t)=(1-p_k)x(t)+p_k y(t)$。观察到 $Z$ 的一个新值，比如说 $Z=Z_k$，便以**后验**概率 $p_{k+1}=\Pr(A\mid Z_k)$ 相信这个假设。证明按 $Y$ 的分布取平均，“信息增益” $\lg\bigl(p_{k+1}/(1-p_{k+1})\bigr)-\lg\bigl(p_k/(1-p_k)\bigr)$ 的期望等于 $D(y\mathbin{\Vert}x)$.
+设 $X$ 和 $Y$ 同习题 121. 随机变量 $Z=A\mathbin{?}Y\mathbin{:}X$ 的分布要么是 $x(t)$，要么是 $y(t)$，但我们不知道 $A$ 为真还是为假。若认为假设 $Z=Y$ 成立的**先验**概率为 $\Pr(A)=p_k$，就应取 $z_k(t)=\Pr_k(Z=t)=(1-p_k)x(t)+p_k y(t)$。观察到 $Z$ 的一个新值，比如说 $Z=Z_k$，便以**后验**概率 $p_{k+1}=\Pr(A\mid Z_k)$ 相信这个假设。证明按 $Y$ 的分布取平均，“信息增益” $\lg\bigl(p_{k+1}/(1-p_{k+1})\bigr)-\lg\bigl(p_k/(1-p_k)\bigr)$ 的期望等于 $D(y\mathbin{\Vert}x)$。
 
 <a id="ex-mpr-124"></a>
 
 ### 习题 124 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 22/50：中等（约 15–30 分钟）">HM22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-124)</span>
 
-（**重要性抽样。**）在[习题 121](#ex-mpr-121) 的情形中，对任意函数 $f$ 都有 $\mathrm E\,f(Y)=\mathrm E\bigl(\rho(X)f(X)\bigr)$。因此 $\rho(t)$ 度量了 $X$ 取值 $t$ 相对于 $Y$ 取值 $t$ 时的“重要性”。 我们常常容易按近似分布 $x(t)$ 生成随机数，却很难按确切分布 $y(t)$ 生成。这时可以用 $E_n(f)=\bigl(\rho(X_1)f(X_1)+\cdots+\rho(X_n)f(X_n)\bigr)/n$ 估计平均值 $E(f)=\mathrm E\,f(Y)$，其中 $X_j$ 相互独立，每个都服从分布 $x(t)$.
+（**重要性抽样。**）在[习题 121](#ex-mpr-121) 的情形中，对任意函数 $f$ 都有 $\mathrm E\,f(Y)=\mathrm E\bigl(\rho(X)f(X)\bigr)$。因此 $\rho(t)$ 度量了 $X$ 取值 $t$ 相对于 $Y$ 取值 $t$ 时的“重要性”。 我们常常容易按近似分布 $x(t)$ 生成随机数，却很难按确切分布 $y(t)$ 生成。这时可以用 $E_n(f)=\bigl(\rho(X_1)f(X_1)+\cdots+\rho(X_n)f(X_n)\bigr)/n$ 估计平均值 $E(f)=\mathrm E\,f(Y)$，其中 $X_j$ 相互独立，每个都服从分布 $x(t)$。
 
 令 $n=c^4 2^{D(y\mathbin{\Vert}x)}$。证明若 $c>1$，则估计值 $E_n$ 相当准确：
 
@@ -1706,29 +1714,29 @@ $$
 
 (d) 若 $\langle a_n\rangle$ 和 $\langle b_n\rangle$ 是对数凸的，证明 $\langle a_n+b_n\rangle$ 也是对数凸的。
 
-(e) 若 $\langle a_n\rangle$ 和 $\langle b_n\rangle$ 是对数凸的，证明 $\bigl\langle\sum_k\binom nk a_kb_{n-k}\bigr\rangle$ 也是对数凸的。
+(e) 若 $\langle a_n\rangle$ 和 $\langle b_n\rangle$ 是对数凸的，证明 $\bigl\langle\sum_k{C_{n}^{k}} a_kb_{n-k}\bigr\rangle$ 也是对数凸的。
 
 (f) 若 $\langle a_n\rangle$ 和 $\langle b_n\rangle$ 是对数凹的，$\bigl\langle\sum_k a_kb_{n-k}\bigr\rangle$ 也是对数凹的吗？
 
-(g) 若 $\langle a_n\rangle$ 和 $\langle b_n\rangle$ 是对数凹的，$\bigl\langle\sum_k\binom nk a_kb_{n-k}\bigr\rangle$ 也是对数凹的吗？
+(g) 若 $\langle a_n\rangle$ 和 $\langle b_n\rangle$ 是对数凹的，$\bigl\langle\sum_k{C_{n}^{k}} a_kb_{n-k}\bigr\rangle$ 也是对数凹的吗？
 
 <a id="ex-mpr-126"></a>
 
 ### 习题 126 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 22/50：中等（约 15–30 分钟）">HM22</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-126)</span>
 
-设 $X_1,\ldots,X_n$ 为独立的二元随机变量，其中对每个 $k$ 都有 $\mathrm E\,X_k=m/n$, $m$ 为 $0\leq m\leq n$ 的整数。证明 $\Pr(X_1+\cdots+X_n=m)=\Omega(n^{-1/2})$.
+设 $X_1,\ldots,X_n$ 为独立的二元随机变量，其中对每个 $k$ 都有 $\mathrm E\,X_k=m/n$, $m$ 为 $0\leq m\leq n$ 的整数。证明 $\Pr(X_1+\cdots+X_n=m)=\Omega(n^{-1/2})$。
 
 <a id="ex-mpr-127"></a>
 
 ### 习题 127 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 30/50：较难（约 1–2 小时）">HM30</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-127)</span>
 
-若二元向量 $x=x_1\ldots x_n$ 满足 $\nu x\leq\theta n$，就称它为**稀疏**向量，其中阈值参数 $\theta$ 满足 $0<\theta<\tfrac12$。令 $S(n,\theta)$ 为稀疏向量数。
+若二元向量 $x=x_1\ldots x_n$ 满足 $\nu x\leq\theta n$，就称它为**稀疏**向量，其中阈值参数 $\theta$ 满足 $0<\theta<1/2$。令 $S(n,\theta)$ 为稀疏向量数。
 
 (a) 证明 $S(n,\theta)\leq2^{H(\theta)n}$，其中 $H$ 表示熵。
 
 (b) 另一方面，$S(n,\theta)$ 也是 $\Omega(2^{H(\theta)n}/\sqrt n)$。
 
-(c) 设 $X'$ 和 $X''$ 为独立、均匀分布的稀疏向量，$x$ 为任意二元向量，它们的长度皆为 $n$。证明 $x\oplus X'\oplus X''$ 相当必然不是稀疏向量。[**提示:** $X'$ 和 $X''$ 相当必然各有近于 $\theta n$ 个 1. 此外，可用[习题 126](#ex-mpr-126) 来把 $x\oplus X'\oplus X''$ 的各比特当作独立比特处理。]
+(c) 设 $X'$ 和 $X''$ 为独立、均匀分布的稀疏向量，$x$ 为任意二元向量，它们的长度皆为 $n$。证明 $x\oplus X'\oplus X''$ 相当必然不是稀疏向量。[**提示：** $X'$ 和 $X''$ 相当必然各有近于 $\theta n$ 个 1. 此外，可用[习题 126](#ex-mpr-126) 来把 $x\oplus X'\oplus X''$ 的各比特当作独立比特处理。]
 
 <a id="ex-mpr-128"></a>
 
@@ -1740,7 +1748,7 @@ $$
 
 (b) 一个特定的处理器平均要等多少轮才会成功？（给出精确到 $O(1/n)$ 的渐近答案。）
 
-(c) 设 $\epsilon$ 为任意正常数。证明在开头的 $(1+\epsilon)en\ln n$ 轮中，各处理器几乎必然都会至少成功一次。 **提示:** 见[习题 3.3.2–10](../volume2/sec-3-3-2.md#ex-3-3-2-10).
+(c) 设 $\epsilon$ 为任意正常数。证明在开头的 $(1+\epsilon)en\ln n$ 轮中，各处理器几乎必然都会至少成功一次。 **提示：** 见[习题 3.3.2–10](../volume2/sec-3-3-2.md#ex-3-3-2-10)。
 
 (d) 还要证明，只有 $(1-\epsilon)en\ln n$ 轮时，几乎必然至少有一个处理器尚未成功。
 
@@ -1755,7 +1763,7 @@ $$
 =-\pi\sum_{j=1}^t\operatorname*{Res}_{z=z_j}\bigl(r(z)\cot\pi z\bigr),
 $$
 
-其中 $z_1,\ldots,z_t$ 是 $q$ 的各个不同的根。 **提示:** 证明 $(2\pi i)^{-1}\oint r(z)\cot\pi z\,dz=O(1/M)$，其中积分沿满足 $\max(|\Re z|,|\Im z|)=M+\tfrac12$ 的正方形边界进行。
+其中 $z_1,\ldots,z_t$ 是 $q$ 的各个不同的根。 **提示：** 证明 $(2\pi i)^{-1}\oint r(z)\cot\pi z\,dz=O(1/M)$，其中积分沿满足 $\max(|\Re z|,|\Im z|)=M+1/2$ 的正方形边界进行。
 
 用此法求下列各和的“闭式”：
 
@@ -1794,7 +1802,7 @@ $$
 
 ### 习题 131 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 30/50：较难（约 1–2 小时）">HM30</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-131)</span>
 
-为方便起见，把柯西随机数的一个整值类似物称作“iCauchy 分布”。 它满足 $\Pr(X=n)=c/(1+n^2)$, $-\infty<n<\infty$.
+为方便起见，把柯西随机数的一个整值类似物称作“iCauchy 分布”。 它满足 $\Pr(X=n)=c/(1+n^2)$, $-\infty<n<\infty$。
 
 (a) 常数 $c$ 取何值时，这才是一个概率分布？
 
@@ -1808,7 +1816,7 @@ $$
 
 (a) 恰取出 $k$ 个绿球的概率 $p_k$ 为多少？
 
-(b) 求均值、众数和方差.（概率分布中的**众数**是一个局部极大点 $k$，即 $p_{k-1}\leq p_k\geq p_{k+1}$ 且 $p_k>0$。）
+(b) 求均值、众数和方差。（概率分布中的**众数**是一个局部极大点 $k$，即 $p_{k-1}\leq p_k\geq p_{k+1}$ 且 $p_k>0$。）
 
 <a id="pdf-047"></a><a id="p-27"></a>
 
@@ -1820,7 +1828,7 @@ $$
 
 若二元矩阵的某 $t$ 行中出现了全部 $2^t$ 种可能的列，就说这 $t$ 行**被打散**了。
 
-(a) 证明任一有 $m$ 行且不同列数超过 $f(m,t)=\binom m0+\binom m1+\cdots+\binom m{t-1}$ 的二元矩阵中，都有 $t$ 行被打散。
+(a) 证明任一有 $m$ 行且不同列数超过 $f(m,t)={C_{m}^{0}}+{C_{m}^{1}}+\cdots+{C_{m}^{t-1}}$ 的二元矩阵中，都有 $t$ 行被打散。
 
 (b) 构造一个有 $m$ 行、$f(m,t)$ 个不同列的矩阵，使其中没有 $t$ 行被打散。
 
@@ -1828,7 +1836,7 @@ $$
 
 ### 习题 134 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 28/50：较难（约 1–2 小时）">HM28</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-134)</span>
 
-（V. N. Vapnik 和 A. Ya. Chervonenkis, 1971.）我们可能同时关心许多以复杂方式相互依赖的事件 $\mathcal A=\{A_1,\ldots,A_n\}$，并常常想通过观察一个充分大的样本来求得它们的概率 $p_j=\Pr(A_j)$。若 $\mathcal X=(X_1,\ldots,X_m)$ 是从概率空间 $\Omega$ 有放回地抽取的样本，则抽中这一列的概率为 $\Pr(X_1)\ldots\Pr(X_m)$.
+（V. N. Vapnik 和 A. Ya. Chervonenkis, 1971.）我们可能同时关心许多以复杂方式相互依赖的事件 $\mathcal A=\{A_1,\ldots,A_n\}$，并常常想通过观察一个充分大的样本来求得它们的概率 $p_j=\Pr(A_j)$。若 $\mathcal X=(X_1,\ldots,X_m)$ 是从概率空间 $\Omega$ 有放回地抽取的样本，则抽中这一列的概率为 $\Pr(X_1)\ldots\Pr(X_m)$。
 
 考虑随机 $m\times n$ 二元矩阵，其元素为 $X_{ij}=[X_i\in A_j]=[\text{基本事件 }X_i\text{ 是 }A_j\text{ 的一个实例}]$。根据样本 $\mathcal X$ 得到的经验概率 $\widehat P_j(\mathcal X)$ 为 $M_j(\mathcal X)/m$，其中 $M_j(\mathcal X)=X_{1j}+\cdots+X_{mj}$, $1\leq j\leq n$。
 
@@ -1836,7 +1844,7 @@ $$
 
 (a) 对一切 $\epsilon>0$ 和 $1\leq j\leq n$，证明 $\Pr(E_j(\mathcal X)>\epsilon)\leq1/(4\epsilon^2m)$。
 
-(b) 给定相互独立的 $m$ 元样本 $\mathcal X$ 和 $\mathcal X'$，令 $\widehat E_j(\mathcal X,\mathcal X')=|\widehat P_j(\mathcal X)-\widehat P_j(\mathcal X')|$。证明 $\Pr(\widehat E_j(\mathcal X,\mathcal X')>\epsilon)\leq2e^{-\epsilon^2m/2}$. **提示:** 见习题 132.
+(b) 给定相互独立的 $m$ 元样本 $\mathcal X$ 和 $\mathcal X'$，令 $\widehat E_j(\mathcal X,\mathcal X')=|\widehat P_j(\mathcal X)-\widehat P_j(\mathcal X')|$。证明 $\Pr(\widehat E_j(\mathcal X,\mathcal X')>\epsilon)\leq2e^{-\epsilon^2m/2}$。 **提示：** 见习题 132.
 
 (c) 令 $\Delta_m(\mathcal A)$ 为大小为 $m$ 的样本 $\mathcal X$ 所能给出的全部 $m\times n$ 二元矩阵中，不同列数的最大值。若 $m\geq2/\epsilon^2$，用 (a) 和 (b) 证明 $\Pr(E(\mathcal X)>\epsilon)\leq4\Delta_{2m}(\mathcal A)e^{-\epsilon^2m/8}$。
 
@@ -1854,19 +1862,19 @@ $$
 
 ### 习题 136 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 20/50：中等（约 15–30 分钟）">HM20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-136)</span>
 
-设 $f(x)=[x>0]x\ln x$，这是熵公式所依据的基本凸函数。证明或反驳：若 $0\leq x\leq y\leq1$，则 $|f(y)-f(x)|\leq|f(y-x)|$.
+设 $f(x)=[x>0]x\ln x$，这是熵公式所依据的基本凸函数。证明或反驳：若 $0\leq x\leq y\leq1$，则 $|f(y)-f(x)|\leq|f(y-x)|$。
 
 <a id="ex-mpr-137"></a>
 
 ### 习题 137 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 31/50：较难（约 1–2 小时）">HM31</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-137)</span>
 
-实值随机变量 $X$ 的**中位数**是一个满足 $\Pr(X\leq m)\geq\tfrac12$ 和 $\Pr(X\geq m)\geq\tfrac12$ 的值 $m$。例如，若 $X$ 是一个二元随机变量，$\mathrm E\,X=p$，则 1 是中位数当且仅当 $p\geq\tfrac12$, 0 是中位数当且仅当 $p\leq\tfrac12$，而 0 和 1 之间的值是中位数当且仅当 $p=\tfrac12$。令 $\operatorname{med}X$ 为 $X$ 的所有中位数的集合。
+实值随机变量 $X$ 的**中位数**是一个满足 $\Pr(X\leq m)\geq1/2$ 和 $\Pr(X\geq m)\geq1/2$ 的值 $m$。例如，若 $X$ 是一个二元随机变量，$\mathrm E\,X=p$，则 1 是中位数当且仅当 $p\geq1/2$, 0 是中位数当且仅当 $p\leq1/2$，而 0 和 1 之间的值是中位数当且仅当 $p=1/2$。令 $\operatorname{med}X$ 为 $X$ 的所有中位数的集合。
 
 (a) 证明 $\operatorname{med}X$ 总是一个闭区间 $[\underline m\mathinner{.\,.}\overline m]$，其中 $\underline m\leq\overline m$ 为实数。
 
-(b) 若 $\underline m<\overline m$，则 $\Pr(X\leq\underline m)=\Pr(X\geq\overline m)=\tfrac12$.（在离散情形中，除了两个端点 $\underline m$ 和 $\overline m$ 以外，$X$ 实际上永远不会取到 $\operatorname{med}X$ 中的任何值。）
+(b) 若 $\underline m<\overline m$，则 $\Pr(X\leq\underline m)=\Pr(X\geq\overline m)=1/2$。（在离散情形中，除了两个端点 $\underline m$ 和 $\overline m$ 以外，$X$ 实际上永远不会取到 $\operatorname{med}X$ 中的任何值。）
 
-(c) 判断真假：若 $\Pr(X\in[x\mathinner{.\,.}y])\geq\tfrac12$，则 $[x\mathinner{.\,.}y]\supseteq\operatorname{med}X$。
+(c) 判断真假：若 $\Pr(X\in[x\mathinner{.\,.}y])\geq1/2$，则 $[x\mathinner{.\,.}y]\supseteq\operatorname{med}X$。
 
 (d) 假定对一切 $c$ 都存在 $\mathrm E\,|X-c|$。证明 $\mathrm E\,|X-m|=\min_c\mathrm E\,|X-c|$ 当且仅当 $m\in\operatorname{med}X$。
 
@@ -1880,7 +1888,7 @@ $$
 
 ### 习题 138 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 21/50：中等（约 15–30 分钟）">M21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-138)</span>
 
-（**全方差公式。**）那个常称为全期望公式的“真正绝妙的恒等式” (12), 还有一个更绝妙的对应式：
+（**全方差公式。**）那个常称为全期望公式的“真正绝妙的恒等式” [(12)](#eq-mpr-12)，还有一个更绝妙的对应式：
 
 $$
 \operatorname{var}(X)=\operatorname{var}\bigl(\mathrm E(X\mid Y)\bigr)
@@ -1919,7 +1927,7 @@ $$
 
 (a) 给定 $\{1,\ldots,n\}$ 的排列 $\overline X$，以概率 $p$ 独立地对各 $\bar x_k$ 作标记，再将所有带标记的元素均匀随机地排列，得到 $X$。当 $\overline X=1\,2\,\ldots\,n$（这是 $\lambda(\overline X)=n$ 的唯一情形）且 $0<p<1$ 固定时，$\mathrm E\,\lambda(X)$ 是多少？
 
-(b) 接着 (a), 考察 $\overline X=(n-m+1)\ldots n\,1\ldots(n-m)$, $p=\tfrac12$ 时的 $\mathrm E\,\lambda(X)$。
+(b) 接着 (a), 考察 $\overline X=(n-m+1)\ldots n\,1\ldots(n-m)$, $p=1/2$ 时的 $\mathrm E\,\lambda(X)$。
 
 (c) 接着 (a) 和 (b), 证明对一切 $\overline X$ 均有 $\mathrm E\,\lambda(X)=O\bigl(\sqrt{(n\log n)/p}\bigr)$。
 
@@ -1946,11 +1954,11 @@ $$
 
 ### 习题 142 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 30/50：较难（约 1–2 小时）">M30</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-142)</span>
 
-(L. J. Rogers, 1887.) 令 $M_r=\mathrm E\,|X|^r$ 为随机变量 $X$ 的第 $r$ 阶绝对“矩”。（特别地，若 $r<0$ 且 $\Pr(X=0)>0$，则 $M_r=\infty$.）
+(L. J. Rogers, 1887.) 令 $M_r=\mathrm E\,|X|^r$ 为随机变量 $X$ 的第 $r$ 阶绝对“矩”。（特别地，若 $r<0$ 且 $\Pr(X=0)>0$，则 $M_r=\infty$。）
 
 (a) 设 $q\leq r\leq s\leq t$ 且 $q+t=r+s$。在比内恒等式（[习题 1.2.3–30](../volume1/sec-1-2-3.md#ex-1-2-3-30)）中，令 $(a_j,b_j,x_j,y_j)$ 取值 $(p_j,p_jx_j^{s-q},x_j^q,x_j^r)$，其中 $p_1,p_2,\ldots$ 是和为 1 的概率。得到关于 $M_q,M_r,M_s,M_t$ 的什么不等式？
 
-(b) 由[习题 141](#ex-mpr-141) 推出，当 $q<r<s$ 且 $M_r<\infty$ 时有 $M_q^{s-r}M_r^{q-s}M_s^{r-q}\geq1$. **提示:** 把 $p_j$ 和 $x_j$ 分别换成 $p_jx_j^r$ 和 $x_j^{s-r}$ 会怎样？
+(b) 由[习题 141](#ex-mpr-141) 推出，当 $q<r<s$ 且 $M_r<\infty$ 时有 $M_q^{s-r}M_r^{q-s}M_s^{r-q}\geq1$。 **提示：** 把 $p_j$ 和 $x_j$ 分别换成 $p_jx_j^r$ 和 $x_j^{s-r}$ 会怎样？
 
 (c) 设 $p>1$。利用 $M_{1/p}\leq M_1^{1/p}$ 来证明**赫尔德不等式**:
 
@@ -1976,13 +1984,13 @@ $$
 
 ### 习题 144 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 需要高等数学（Higher Math）；难度 26/50：较难（约 1–2 小时）">HM26</span> <span class="taocp-ans-link ignore-header">[答案](./answers/mpr.md#ans-mpr-144)</span>
 
-若 $\mathrm E\,X$ 存在且有限，显然 $\mathrm E(X-\mathrm E\,X)=0$.
+若 $\mathrm E\,X$ 存在且有限，显然 $\mathrm E(X-\mathrm E\,X)=0$。
 
 (a) 若 $p\geq1$, $\mathrm E\,Y=0$，且 $X$ 与 $Y$ 相互独立，则 $\mathrm E\,|X|^p\leq\mathrm E\,|X+Y|^p$。
 
 (b) 随机变量 $X$ 的**对称化**是 $X^{\rm sym}=X^+-X^-$，其中 $X^+$ 和 $X^-$ 是相互独立的随机变量，分布均与 $X$ 相同。证明若 $p\geq1$ 且 $\mathrm E\,X=0$，则 $\mathrm E\,|X|^p\leq\mathrm E\,|X^{\rm sym}|^p$。
 
-(c) 设 $X_1,\ldots,X_n$ 是关于 0 对称的独立随机变量，即对 $1\leq j\leq n$ 和所有 $x$ 有 $\Pr(X_j=x)=\Pr(X_j=-x)$。证明 $p\geq2$ 时有 $\mathrm E\,|X_1|^p+\cdots+\mathrm E\,|X_n|^p\leq\mathrm E\,|X_1+\cdots+X_n|^p$. **提示:** $|x|^p+|y|^p\leq\tfrac12(|x+y|^p+|x-y|^p)$。
+(c) 设 $X_1,\ldots,X_n$ 是关于 0 对称的独立随机变量，即对 $1\leq j\leq n$ 和所有 $x$ 有 $\Pr(X_j=x)=\Pr(X_j=-x)$。证明 $p\geq2$ 时有 $\mathrm E\,|X_1|^p+\cdots+\mathrm E\,|X_n|^p\leq\mathrm E\,|X_1+\cdots+X_n|^p$。 **提示：** $|x|^p+|y|^p\leq(|x+y|^p+|x-y|^p)/2$。
 
 (d) 现在只假定 $X_1,\ldots,X_n$ 独立且 $\mathrm E\,X_1=\cdots=\mathrm E\,X_n=0$。证明当 $p\geq2$ 时，$\mathrm E\,|X_1|^p+\cdots+\mathrm E\,|X_n|^p\leq2^p\mathrm E\,|X_1+\cdots+X_n|^p$。
 

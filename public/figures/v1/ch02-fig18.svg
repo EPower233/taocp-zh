@@ -1,304 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1080" width="680" height="992" role="img" aria-label="图 18 家族树：(a) 家谱；(b) 直系图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 695" width="670" height="695" role="img" aria-label="图 18 (a) 家谱">
   <style>
-    :root {
-      --ink: #1e293b;
-      --muted: #475569;
-      --shade: #e2e8f0;
-      --shade-soft: #f1f5f9;
-      --shade-strong: #94a3b8;
-      --bg: #ffffff;
-      --accent: #2563eb;
-      --accent-soft: #dbeafe;
-    }
+    :root { --ink: #1e293b; --muted: #475569; --shade: #dbe5f1; --bg: #fff; --highlight: #18537d; }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --ink: #e6edf3;
-        --muted: #9da7b3;
-        --shade: #2d3748;
-        --shade-soft: #21262d;
-        --shade-strong: #64748b;
-        --bg: #161b22;
-        --accent: #60a5fa;
-        --accent-soft: #1e3a5f;
-      }
+      :root { --ink: #e6edf3; --muted: #b3c0ce; --shade: #34485e; --bg: #1b1b1f; --highlight: #94cbff; }
     }
-    .ink { stroke: var(--ink); fill: none; }
-    .thin { stroke: var(--ink); fill: none; stroke-width: 1.15; }
-    .med { stroke: var(--ink); fill: none; stroke-width: 1.45; }
-    .bold { stroke: var(--ink); fill: none; stroke-width: 2.0; }
-    .dash { stroke: var(--ink); fill: none; stroke-width: 1.15; stroke-dasharray: 5,3.5; }
-    .muted-line { stroke: var(--muted); fill: none; stroke-width: 1.05; }
-    .box { stroke: var(--ink); fill: var(--bg); stroke-width: 1.25; }
-    .sh { stroke: var(--ink); fill: var(--shade); stroke-width: 1.15; }
-    .sh-soft { stroke: var(--ink); fill: var(--shade-soft); stroke-width: 1.15; }
-    .sh-nb { stroke: none; fill: var(--shade); }
-    .txt { fill: var(--ink); font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif; }
-    .txt-m { fill: var(--muted); font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif; }
-    .serif { fill: var(--ink); font-family: 'CMU Serif', 'KaTeX_Main', 'Times New Roman', Georgia, serif; }
-    .math { fill: var(--ink); font-family: 'CMU Serif', 'KaTeX_Math', 'Times New Roman', Georgia, serif; font-style: italic; }
-    .mono { fill: var(--ink); font-family: 'JetBrains Mono', 'DejaVu Sans Mono', 'Consolas', monospace; }
-    .dot { fill: var(--ink); }
+    text { fill: var(--ink); font-family: "Times New Roman", "Microsoft YaHei", serif; text-anchor: middle; dominant-baseline: central; font-size: 16px; }
+    .word { font-family: "Cascadia Mono", Consolas, monospace; font-size: 14px; }
+    .cn { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; }
+    .root { fill: var(--highlight); font-weight: bold; }
+    .edge { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+    .node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; }
+    .pt { fill: var(--ink); }
   </style>
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="var(--ink)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-rev" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M9,1.5 L1.5,5 L9,8.5" fill="none" stroke="var(--ink)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-solid" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0.5,1.2 L8.8,5 L0.5,8.8 L2.6,5 Z" fill="var(--ink)"/>
-    </marker>
-    <marker id="arr-solid-rev" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M9.5,1.2 L1.2,5 L9.5,8.8 L7.4,5 Z" fill="var(--ink)"/>
-    </marker>
-  </defs>
-<text x="496.0" y="244.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Charles</text>
-<line x1="472.4" y1="244.8" x2="449.6" y2="128.8" class="thin"/>
-<text x="412.0" y="128.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Elizabeth II</text>
-<line x1="374.4" y1="128.8" x2="361.2" y2="70.8" class="thin"/>
-<text x="332.0" y="70.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Elizabeth</text>
-<line x1="302.8" y1="70.8" x2="273.6" y2="41.8" class="thin"/>
-<text x="250.0" y="41.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Cecilia</text>
-<line x1="226.4" y1="41.8" x2="188.4" y2="27.2" class="thin"/>
-<text x="162.0" y="27.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Caroline</text>
-<line x1="135.6" y1="27.2" x2="71.2" y2="20.0" class="thin"/>
-<text x="56.0" y="20.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Anne</text>
-<line x1="135.6" y1="27.2" x2="74.0" y2="34.5" class="thin"/>
-<text x="56.0" y="34.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Edwyn</text>
-<line x1="226.4" y1="41.8" x2="185.6" y2="56.2" class="thin"/>
-<text x="162.0" y="56.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Charles</text>
-<line x1="138.4" y1="56.2" x2="71.2" y2="49.0" class="thin"/>
-<text x="56.0" y="49.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Anne</text>
-<line x1="138.4" y1="56.2" x2="79.6" y2="63.5" class="thin"/>
-<text x="56.0" y="63.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">William</text>
-<line x1="302.8" y1="70.8" x2="270.8" y2="99.8" class="thin"/>
-<text x="250.0" y="99.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Claude</text>
-<line x1="229.2" y1="99.8" x2="185.6" y2="85.2" class="thin"/>
-<text x="162.0" y="85.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Frances</text>
-<line x1="138.4" y1="85.2" x2="85.2" y2="78.0" class="thin"/>
-<text x="56.0" y="78.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Henrietta</text>
-<line x1="138.4" y1="85.2" x2="76.8" y2="92.5" class="thin"/>
-<text x="56.0" y="92.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Oswald</text>
-<line x1="229.2" y1="99.8" x2="182.8" y2="114.2" class="thin"/>
-<text x="162.0" y="114.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Claude</text>
-<line x1="141.2" y1="114.2" x2="85.2" y2="107.0" class="thin"/>
-<text x="56.0" y="107.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Charlotte</text>
-<line x1="141.2" y1="114.2" x2="76.8" y2="121.5" class="thin"/>
-<text x="56.0" y="121.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Thomas</text>
-<line x1="374.4" y1="128.8" x2="361.2" y2="186.8" class="thin"/>
-<text x="332.0" y="186.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">George VI</text>
-<line x1="302.8" y1="186.8" x2="265.2" y2="157.8" class="thin"/>
-<text x="250.0" y="157.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Mary</text>
-<line x1="234.0" y1="157.8" x2="177.2" y2="143.2" class="thin"/>
-<text x="162.0" y="143.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Mary</text>
-<line x1="146.0" y1="143.2" x2="79.6" y2="136.0" class="thin"/>
-<text x="56.0" y="136.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Augusta</text>
-<line x1="146.0" y1="143.2" x2="82.4" y2="150.5" class="thin"/>
-<text x="56.0" y="150.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Adolphus</text>
-<line x1="234.0" y1="157.8" x2="185.6" y2="172.2" class="thin"/>
-<text x="162.0" y="172.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Francis</text>
-<line x1="138.4" y1="172.2" x2="82.4" y2="165.0" class="thin"/>
-<text x="56.0" y="165.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Claudine</text>
-<line x1="138.4" y1="172.2" x2="85.2" y2="179.5" class="thin"/>
-<text x="56.0" y="179.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Alexander</text>
-<line x1="302.8" y1="186.8" x2="276.4" y2="215.8" class="thin"/>
-<text x="250.0" y="215.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">George V</text>
-<line x1="223.6" y1="215.8" x2="191.2" y2="201.2" class="thin"/>
-<text x="162.0" y="201.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Alexandra</text>
-<line x1="132.8" y1="201.2" x2="76.8" y2="194.0" class="thin"/>
-<text x="56.0" y="194.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Louise</text>
-<line x1="132.8" y1="201.2" x2="93.6" y2="208.5" class="thin"/>
-<text x="56.0" y="208.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Christian IX</text>
-<line x1="223.6" y1="215.8" x2="194.0" y2="230.2" class="thin"/>
-<text x="162.0" y="230.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Edward VII</text>
-<line x1="130.0" y1="230.2" x2="82.4" y2="223.0" class="thin"/>
-<text x="56.0" y="223.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Victoria</text>
-<line x1="130.0" y1="230.2" x2="76.8" y2="237.5" class="thin"/>
-<text x="56.0" y="237.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Albert</text>
-<line x1="472.4" y1="244.8" x2="432.8" y2="360.8" class="thin"/>
-<text x="412.0" y="360.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Philip</text>
-<line x1="391.2" y1="360.8" x2="350.0" y2="302.8" class="thin"/>
-<text x="332.0" y="302.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Alice</text>
-<line x1="314.0" y1="302.8" x2="276.4" y2="273.8" class="thin"/>
-<text x="250.0" y="273.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Victoria</text>
-<line x1="223.6" y1="273.8" x2="180.0" y2="259.2" class="thin"/>
-<text x="162.0" y="259.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Alice</text>
-<line x1="144.0" y1="259.2" x2="82.4" y2="252.0" class="thin"/>
-<text x="56.0" y="252.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Victoria</text>
-<line x1="144.0" y1="259.2" x2="76.8" y2="266.5" class="thin"/>
-<text x="56.0" y="266.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Albert</text>
-<line x1="223.6" y1="273.8" x2="188.4" y2="288.2" class="thin"/>
-<text x="162.0" y="288.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Louis IV</text>
-<line x1="135.6" y1="288.2" x2="85.2" y2="281.0" class="thin"/>
-<text x="56.0" y="281.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Elisabeth</text>
-<line x1="135.6" y1="288.2" x2="79.6" y2="295.5" class="thin"/>
-<text x="56.0" y="295.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Charles</text>
-<line x1="314.0" y1="302.8" x2="268.0" y2="331.8" class="thin"/>
-<text x="250.0" y="331.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Louis</text>
-<line x1="232.0" y1="331.8" x2="180.0" y2="317.2" class="thin"/>
-<text x="162.0" y="317.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Julia</text>
-<line x1="144.0" y1="317.2" x2="76.8" y2="310.0" class="thin"/>
-<text x="56.0" y="310.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Sophie</text>
-<line x1="144.0" y1="317.2" x2="79.6" y2="324.5" class="thin"/>
-<text x="56.0" y="324.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Maurice</text>
-<line x1="232.0" y1="331.8" x2="191.2" y2="346.2" class="thin"/>
-<text x="162.0" y="346.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Alexander</text>
-<line x1="132.8" y1="346.2" x2="88.0" y2="339.0" class="thin"/>
-<text x="56.0" y="339.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Wilhelmina</text>
-<line x1="132.8" y1="346.2" x2="82.4" y2="353.5" class="thin"/>
-<text x="56.0" y="353.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Louis II</text>
-<line x1="391.2" y1="360.8" x2="352.8" y2="418.8" class="thin"/>
-<text x="332.0" y="418.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Andrew</text>
-<line x1="311.2" y1="418.8" x2="265.2" y2="389.8" class="thin"/>
-<text x="250.0" y="389.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Olga</text>
-<line x1="234.0" y1="389.8" x2="191.2" y2="375.2" class="thin"/>
-<text x="162.0" y="375.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Alexandra</text>
-<line x1="132.8" y1="375.2" x2="76.8" y2="368.0" class="thin"/>
-<text x="56.0" y="368.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Louise</text>
-<line x1="132.8" y1="375.2" x2="76.8" y2="382.5" class="thin"/>
-<text x="56.0" y="382.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Joseph</text>
-<line x1="234.0" y1="389.8" x2="194.0" y2="404.2" class="thin"/>
-<text x="162.0" y="404.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Konstantin</text>
-<line x1="130.0" y1="404.2" x2="85.2" y2="397.0" class="thin"/>
-<text x="56.0" y="397.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Charlotte</text>
-<line x1="130.0" y1="404.2" x2="88.0" y2="411.5" class="thin"/>
-<text x="56.0" y="411.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Nicholas I</text>
-<line x1="311.2" y1="418.8" x2="276.4" y2="447.8" class="thin"/>
-<text x="250.0" y="447.8" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">George I</text>
-<line x1="223.6" y1="447.8" x2="182.8" y2="433.2" class="thin"/>
-<text x="162.0" y="433.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Louise</text>
-<line x1="141.2" y1="433.2" x2="85.2" y2="426.0" class="thin"/>
-<text x="56.0" y="426.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Charlotte</text>
-<line x1="141.2" y1="433.2" x2="79.6" y2="440.5" class="thin"/>
-<text x="56.0" y="440.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">William</text>
-<line x1="223.6" y1="447.8" x2="199.6" y2="462.2" class="thin"/>
-<text x="162.0" y="462.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Christian IX</text>
-<line x1="124.4" y1="462.2" x2="76.8" y2="455.0" class="thin"/>
-<text x="56.0" y="455.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Louise</text>
-<line x1="124.4" y1="462.2" x2="79.6" y2="469.5" class="thin"/>
-<text x="56.0" y="469.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">William</text>
-<text x="260.0" y="502.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="14.0">(a)</text>
-<text x="312.0" y="839.1" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Noah</text>
-<line x1="327.2" y1="839.1" x2="360.4" y2="610.0" class="thin"/>
-<text x="384.0" y="610.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Japheth</text>
-<line x1="407.6" y1="610.0" x2="438.0" y2="545.0" class="thin"/>
-<text x="456.0" y="545.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Gomer</text>
-<line x1="474.0" y1="545.0" x2="513.6" y2="532.0" class="thin"/>
-<text x="540.0" y="532.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Ashkenaz</text>
-<line x1="474.0" y1="545.0" x2="516.4" y2="545.0" class="thin"/>
-<text x="540.0" y="545.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Riphath</text>
-<line x1="474.0" y1="545.0" x2="513.6" y2="558.0" class="thin"/>
-<text x="540.0" y="558.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Togarmah</text>
-<line x1="407.6" y1="610.0" x2="438.0" y2="571.0" class="thin"/>
-<text x="456.0" y="571.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Magog</text>
-<line x1="407.6" y1="610.0" x2="438.0" y2="584.0" class="thin"/>
-<text x="456.0" y="584.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Madai</text>
-<line x1="407.6" y1="610.0" x2="438.0" y2="616.5" class="thin"/>
-<text x="456.0" y="616.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Javan</text>
-<line x1="474.0" y1="616.5" x2="516.4" y2="597.0" class="thin"/>
-<text x="540.0" y="597.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Elishah</text>
-<line x1="474.0" y1="616.5" x2="513.6" y2="610.0" class="thin"/>
-<text x="540.0" y="610.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Tarshish</text>
-<line x1="474.0" y1="616.5" x2="519.2" y2="623.0" class="thin"/>
-<text x="540.0" y="623.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Kittim</text>
-<line x1="474.0" y1="616.5" x2="516.4" y2="636.0" class="thin"/>
-<text x="540.0" y="636.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Dodanim</text>
-<line x1="407.6" y1="610.0" x2="438.0" y2="649.0" class="thin"/>
-<text x="456.0" y="649.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Tubal</text>
-<line x1="407.6" y1="610.0" x2="432.4" y2="662.0" class="thin"/>
-<text x="456.0" y="662.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Meshech</text>
-<line x1="407.6" y1="610.0" x2="438.0" y2="675.0" class="thin"/>
-<text x="456.0" y="675.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Tiras</text>
-<line x1="327.2" y1="839.1" x2="369.0" y2="837.5" class="thin"/>
-<text x="384.0" y="837.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Ham</text>
-<line x1="399.0" y1="837.5" x2="440.8" y2="727.0" class="thin"/>
-<text x="456.0" y="727.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Cush</text>
-<line x1="471.2" y1="727.0" x2="524.8" y2="688.0" class="thin"/>
-<text x="540.0" y="688.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Seba</text>
-<line x1="471.2" y1="727.0" x2="516.4" y2="701.0" class="thin"/>
-<text x="540.0" y="701.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Havilah</text>
-<line x1="471.2" y1="727.0" x2="519.2" y2="714.0" class="thin"/>
-<text x="540.0" y="714.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Sabtah</text>
-<line x1="471.2" y1="727.0" x2="519.2" y2="733.5" class="thin"/>
-<text x="540.0" y="733.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Raamah</text>
-<line x1="560.8" y1="733.5" x2="604.0" y2="727.0" class="thin"/>
-<text x="622.0" y="727.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Sheba</text>
-<line x1="560.8" y1="733.5" x2="604.0" y2="740.0" class="thin"/>
-<text x="622.0" y="740.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Dedan</text>
-<line x1="471.2" y1="727.0" x2="510.8" y2="753.0" class="thin"/>
-<text x="540.0" y="753.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Sabtechah</text>
-<line x1="471.2" y1="727.0" x2="519.2" y2="766.0" class="thin"/>
-<text x="540.0" y="766.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Nimrod</text>
-<line x1="399.0" y1="837.5" x2="432.4" y2="818.0" class="thin"/>
-<text x="456.0" y="818.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Mizraim</text>
-<line x1="479.6" y1="818.0" x2="522.0" y2="779.0" class="thin"/>
-<text x="540.0" y="779.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Ludim</text>
-<line x1="479.6" y1="818.0" x2="519.2" y2="792.0" class="thin"/>
-<text x="540.0" y="792.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Anamim</text>
-<line x1="479.6" y1="818.0" x2="516.4" y2="805.0" class="thin"/>
-<text x="540.0" y="805.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Lehabim</text>
-<line x1="479.6" y1="818.0" x2="510.8" y2="818.0" class="thin"/>
-<text x="540.0" y="818.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Naphtuhim</text>
-<line x1="479.6" y1="818.0" x2="510.8" y2="831.0" class="thin"/>
-<text x="540.0" y="831.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Pathrusim</text>
-<line x1="479.6" y1="818.0" x2="513.6" y2="844.0" class="thin"/>
-<text x="540.0" y="844.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Casluhim</text>
-<line x1="479.6" y1="818.0" x2="510.8" y2="857.0" class="thin"/>
-<text x="540.0" y="857.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Caphtorim</text>
-<line x1="399.0" y1="837.5" x2="440.8" y2="870.0" class="thin"/>
-<text x="456.0" y="870.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Phut</text>
-<line x1="399.0" y1="837.5" x2="435.2" y2="948.0" class="thin"/>
-<text x="456.0" y="948.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Canaan</text>
-<line x1="476.8" y1="948.0" x2="522.0" y2="883.0" class="thin"/>
-<text x="540.0" y="883.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Sidon</text>
-<line x1="476.8" y1="948.0" x2="524.8" y2="896.0" class="thin"/>
-<text x="540.0" y="896.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Heth</text>
-<line x1="476.8" y1="948.0" x2="513.6" y2="909.0" class="thin"/>
-<text x="540.0" y="909.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Jebusite</text>
-<line x1="476.8" y1="948.0" x2="516.4" y2="922.0" class="thin"/>
-<text x="540.0" y="922.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Amorite</text>
-<line x1="476.8" y1="948.0" x2="510.8" y2="935.0" class="thin"/>
-<text x="540.0" y="935.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Girgasite</text>
-<line x1="476.8" y1="948.0" x2="519.2" y2="948.0" class="thin"/>
-<text x="540.0" y="948.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Hivite</text>
-<line x1="476.8" y1="948.0" x2="519.2" y2="961.0" class="thin"/>
-<text x="540.0" y="961.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Arkite</text>
-<line x1="476.8" y1="948.0" x2="519.2" y2="974.0" class="thin"/>
-<text x="540.0" y="974.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Sinite</text>
-<line x1="476.8" y1="948.0" x2="513.6" y2="987.0" class="thin"/>
-<text x="540.0" y="987.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Arvadite</text>
-<line x1="476.8" y1="948.0" x2="513.6" y2="1000.0" class="thin"/>
-<text x="540.0" y="1000.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Zemarite</text>
-<line x1="476.8" y1="948.0" x2="510.8" y2="1013.0" class="thin"/>
-<text x="540.0" y="1013.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Hamathite</text>
-<line x1="327.2" y1="839.1" x2="368.8" y2="1068.2" class="thin"/>
-<text x="384.0" y="1068.2" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Shem</text>
-<line x1="399.2" y1="1068.2" x2="440.8" y2="1026.0" class="thin"/>
-<text x="456.0" y="1026.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Elam</text>
-<line x1="399.2" y1="1068.2" x2="435.2" y2="1039.0" class="thin"/>
-<text x="456.0" y="1039.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Asshur</text>
-<line x1="399.2" y1="1068.2" x2="429.6" y2="1058.5" class="thin"/>
-<text x="456.0" y="1058.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Arphaxad</text>
-<line x1="482.4" y1="1058.5" x2="522.0" y2="1058.5" class="thin"/>
-<text x="540.0" y="1058.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Salah</text>
-<line x1="558.0" y1="1058.5" x2="606.8" y2="1058.5" class="thin"/>
-<text x="622.0" y="1058.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Eber</text>
-<line x1="637.2" y1="1058.5" x2="676.0" y2="1052.0" class="thin"/>
-<text x="694.0" y="1052.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Peleg</text>
-<line x1="637.2" y1="1058.5" x2="673.2" y2="1065.0" class="thin"/>
-<text x="694.0" y="1065.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Joktan</text>
-<line x1="399.2" y1="1068.2" x2="441.0" y2="1078.0" class="thin"/>
-<text x="456.0" y="1078.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Lud</text>
-<line x1="399.2" y1="1068.2" x2="440.8" y2="1110.5" class="thin"/>
-<text x="456.0" y="1110.5" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Aram</text>
-<line x1="471.2" y1="1110.5" x2="525.0" y2="1091.0" class="thin"/>
-<text x="540.0" y="1091.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Uz</text>
-<line x1="471.2" y1="1110.5" x2="525.0" y2="1104.0" class="thin"/>
-<text x="540.0" y="1104.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Hul</text>
-<line x1="471.2" y1="1110.5" x2="519.2" y2="1117.0" class="thin"/>
-<text x="540.0" y="1117.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Gether</text>
-<line x1="471.2" y1="1110.5" x2="524.8" y2="1130.0" class="thin"/>
-<text x="540.0" y="1130.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.5">Mash</text>
-<text x="640.0" y="1062.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="14.0">(b)</text>
+  <path d="M107 31 L75 21" class="edge"/>
+  <path d="M107 31 L81 41" class="edge"/>
+  <path d="M110 71 L75 61" class="edge"/>
+  <path d="M110 71 L83 81" class="edge"/>
+  <path d="M233 51 L177 31" class="edge"/>
+  <path d="M233 51 L174 71" class="edge"/>
+  <path d="M109 111 L88 101" class="edge"/>
+  <path d="M109 111 L82 121" class="edge"/>
+  <path d="M112 151 L87 141" class="edge"/>
+  <path d="M112 151 L82 161" class="edge"/>
+  <path d="M233 131 L175 111" class="edge"/>
+  <path d="M233 131 L172 151" class="edge"/>
+  <path d="M341 91 L293 51" class="edge"/>
+  <path d="M341 91 L293 131" class="edge"/>
+  <path d="M116 191 L84 181" class="edge"/>
+  <path d="M116 191 L89 201" class="edge"/>
+  <path d="M110 231 L86 221" class="edge"/>
+  <path d="M110 231 L91 241" class="edge"/>
+  <path d="M237 211 L168 191" class="edge"/>
+  <path d="M237 211 L174 231" class="edge"/>
+  <path d="M100 271 L79 261" class="edge"/>
+  <path d="M100 271 L97 281" class="edge"/>
+  <path d="M95 311 L83 301" class="edge"/>
+  <path d="M95 311 L79 321" class="edge"/>
+  <path d="M224 291 L184 271" class="edge"/>
+  <path d="M224 291 L189 311" class="edge"/>
+  <path d="M338 251 L289 211" class="edge"/>
+  <path d="M338 251 L302 291" class="edge"/>
+  <path d="M453 171 L419 91" class="edge"/>
+  <path d="M453 171 L422 251" class="edge"/>
+  <path d="M116 351 L83 341" class="edge"/>
+  <path d="M116 351 L79 361" class="edge"/>
+  <path d="M104 391 L88 381" class="edge"/>
+  <path d="M104 391 L81 401" class="edge"/>
+  <path d="M229 371 L168 351" class="edge"/>
+  <path d="M229 371 L180 391" class="edge"/>
+  <path d="M118 431 L79 421" class="edge"/>
+  <path d="M118 431 L84 441" class="edge"/>
+  <path d="M100 471 L96 461" class="edge"/>
+  <path d="M100 471 L83 481" class="edge"/>
+  <path d="M237 451 L166 431" class="edge"/>
+  <path d="M237 451 L184 471" class="edge"/>
+  <path d="M354 411 L297 371" class="edge"/>
+  <path d="M354 411 L289 451" class="edge"/>
+  <path d="M100 511 L79 501" class="edge"/>
+  <path d="M100 511 L80 521" class="edge"/>
+  <path d="M97 551 L87 541" class="edge"/>
+  <path d="M97 551 L91 561" class="edge"/>
+  <path d="M240 531 L184 511" class="edge"/>
+  <path d="M240 531 L187 551" class="edge"/>
+  <path d="M112 591 L87 581" class="edge"/>
+  <path d="M112 591 L83 601" class="edge"/>
+  <path d="M94 631 L79 621" class="edge"/>
+  <path d="M94 631 L83 641" class="edge"/>
+  <path d="M227 611 L172 591" class="edge"/>
+  <path d="M227 611 L190 631" class="edge"/>
+  <path d="M345 571 L286 531" class="edge"/>
+  <path d="M345 571 L299 611" class="edge"/>
+  <path d="M473 491 L406 411" class="edge"/>
+  <path d="M473 491 L415 571" class="edge"/>
+  <path d="M583 331 L547 171" class="edge"/>
+  <path d="M583 331 L527 491" class="edge"/>
+  <text x="49" y="21" style="font-size:15px">Anne</text>
+  <text x="49" y="41" style="font-size:15px">Edwyn</text>
+  <text x="142" y="31" style="font-size:15px">Caroline</text>
+  <text x="49" y="61" style="font-size:15px">Anne</text>
+  <text x="49" y="81" style="font-size:15px">William</text>
+  <text x="142" y="71" style="font-size:15px">Charles</text>
+  <text x="263" y="51" style="font-size:15px">Cecilia</text>
+  <text x="49" y="101" style="font-size:15px">Henrietta</text>
+  <text x="49" y="121" style="font-size:15px">Oswald</text>
+  <text x="142" y="111" style="font-size:15px">Frances</text>
+  <text x="49" y="141" style="font-size:15px">Charlotte</text>
+  <text x="49" y="161" style="font-size:15px">Thomas</text>
+  <text x="142" y="151" style="font-size:15px">Claude</text>
+  <text x="263" y="131" style="font-size:15px">Claude</text>
+  <text x="380" y="91" style="font-size:15px">Elizabeth</text>
+  <text x="49" y="181" style="font-size:15px">Augusta</text>
+  <text x="49" y="201" style="font-size:15px">Adolphus</text>
+  <text x="142" y="191" style="font-size:15px">Mary</text>
+  <text x="49" y="221" style="font-size:15px">Claudine</text>
+  <text x="49" y="241" style="font-size:15px">Alexander</text>
+  <text x="142" y="231" style="font-size:15px">Francis</text>
+  <text x="263" y="211" style="font-size:15px">Mary</text>
+  <text x="49" y="261" style="font-size:15px">Louise</text>
+  <text x="49" y="281" style="font-size:15px">Christian IX</text>
+  <text x="142" y="271" style="font-size:15px">Alexandra</text>
+  <text x="49" y="301" style="font-size:15px">Victoria</text>
+  <text x="49" y="321" style="font-size:15px">Albert</text>
+  <text x="142" y="311" style="font-size:15px">Edward VII</text>
+  <text x="263" y="291" style="font-size:15px">George V</text>
+  <text x="380" y="251" style="font-size:15px">George VI</text>
+  <text x="500" y="171" style="font-size:15px">Elizabeth II</text>
+  <text x="49" y="341" style="font-size:15px">Victoria</text>
+  <text x="49" y="361" style="font-size:15px">Albert</text>
+  <text x="142" y="351" style="font-size:15px">Alice</text>
+  <text x="49" y="381" style="font-size:15px">Elisabeth</text>
+  <text x="49" y="401" style="font-size:15px">Charles</text>
+  <text x="142" y="391" style="font-size:15px">Louis IV</text>
+  <text x="263" y="371" style="font-size:15px">Victoria</text>
+  <text x="49" y="421" style="font-size:15px">Sophie</text>
+  <text x="49" y="441" style="font-size:15px">Maurice</text>
+  <text x="142" y="431" style="font-size:15px">Julia</text>
+  <text x="49" y="461" style="font-size:15px">Wilhelmina</text>
+  <text x="49" y="481" style="font-size:15px">Louis II</text>
+  <text x="142" y="471" style="font-size:15px">Alexander</text>
+  <text x="263" y="451" style="font-size:15px">Louis</text>
+  <text x="380" y="411" style="font-size:15px">Alice</text>
+  <text x="49" y="501" style="font-size:15px">Louise</text>
+  <text x="49" y="521" style="font-size:15px">Joseph</text>
+  <text x="142" y="511" style="font-size:15px">Alexandra</text>
+  <text x="49" y="541" style="font-size:15px">Charlotte</text>
+  <text x="49" y="561" style="font-size:15px">Nicholas I</text>
+  <text x="142" y="551" style="font-size:15px">Konstantin</text>
+  <text x="263" y="531" style="font-size:15px">Olga</text>
+  <text x="49" y="581" style="font-size:15px">Charlotte</text>
+  <text x="49" y="601" style="font-size:15px">William</text>
+  <text x="142" y="591" style="font-size:15px">Louise</text>
+  <text x="49" y="621" style="font-size:15px">Louise</text>
+  <text x="49" y="641" style="font-size:15px">William</text>
+  <text x="142" y="631" style="font-size:15px">Christian IX</text>
+  <text x="263" y="611" style="font-size:15px">George I</text>
+  <text x="380" y="571" style="font-size:15px">Andrew</text>
+  <text x="500" y="491" style="font-size:15px">Philip</text>
+  <text x="615" y="331" style="font-size:15px" class="root">Charles</text>
+  <text x="335" y="676" class="cn">(a) 家谱</text>
 </svg>

@@ -24,7 +24,7 @@
 <defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="var(--fg)" stroke-width="1.3" /></marker></defs>
 <rect width="680" height="410" fill="none" />
 <g stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
-<path d="M330 15V50" /><path d="M330 94V141" /><path d="M400 163H565" />
+<path d="M330 15V50" /><path d="M330 94V141" /><path d="M400 163H550" />
 <path d="M295 184Q295 235 180 235" /><path d="M365 184Q365 235 480 235" />
 <path d="M125 214Q125 175 175 175H260" /><path d="M535 214Q535 175 485 175H400" />
 <path d="M125 256Q125 319 250 319" /><path d="M535 256Q535 319 410 319" />

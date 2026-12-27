@@ -69,6 +69,6 @@
 <text x="360.0" y="84.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="14.0">c</text>
 <path d="M 228,49 C 224,16 268,16 264,47" class="thin" marker-end="url(#arr)"/>
 <text x="214.0" y="24.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="14.0">a</text>
-<path d="M 228,79 C 224,112 268,112 264,81" class="thin" marker-end="url(#arr)"/>
+<path d="M 264,79 C 268,112 224,112 228,81" class="thin" marker-end="url(#arr)"/>
 <text x="264.0" y="112.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="14.0">d</text>
 </svg>

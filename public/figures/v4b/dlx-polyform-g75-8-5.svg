@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="144" height="122" viewBox="0 0 47.28 40.08">
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="123" viewBox="-0.76152 -0.76152 48.80304 41.60304">
 <style>
   :root {
     --fg: #1f2328;
@@ -14,15 +14,16 @@
     :root {
     --fg: #e6edf3;
     --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
+    --bg-surface: #e4e9f0;
     --surface: #21262d;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
-    --accent-1: #fadb42;
-    --accent-2: #fceb92;
+    --accent-1: #a88822;
+    --accent-2: #f8df7f;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }
+  @media (prefers-color-scheme: dark) { path { --fg:#19212e } }
 </style>
 <defs>
 <clipPath id="clip-0">

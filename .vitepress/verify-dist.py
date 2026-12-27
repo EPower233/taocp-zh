@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import lru_cache
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
@@ -17,6 +21,315 @@ RASTER_DATA = re.compile(r"data:image/(?:png|jpe?g|webp|gif|bmp|tiff?|avif)(?:[;
 VECTOR_CONTENT = {"circle", "ellipse", "line", "path", "polygon", "polyline", "rect", "text", "use"}
 VECTOR_DEFINITIONS = {"defs", "clipPath", "mask", "pattern", "symbol", "marker"}
 HEADING = re.compile(r"h([1-6])$")
+BOOK_PAGE = re.compile(r"volume(?:[123]|4[ab])/.+\.html$")
+PART_FILE = re.compile(r"[0-9a-f]{24}\.txt$")
+SECTION = re.compile(r"<!--.*?-->|</?section\b[^>]*>", re.DOTALL | re.I)
+
+
+def check(ok, reason: str) -> None:
+    if not ok:
+        raise ValueError(reason)
+
+
+class _Tags(HTMLParser):
+    """Read attributes with normal HTML entity decoding, including escaped JSON."""
+    def __init__(self, text: str):
+        super().__init__()
+        self.tags = []
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append(dict(attrs))
+
+
+def part_ids(text: str) -> list[str]:
+    # Use the existing figure-validator dependency when available. A bare Python
+    # invocation without a figure manifest still supports both site layouts.
+    try:
+        from lxml import html
+    except ImportError:
+        return [a["id"] for a in _Tags(text).tags if a.get("id")]
+    root = html.fragment_fromstring(text.encode("utf-8"), create_parent="div",
+                                    parser=html.HTMLParser(encoding="utf-8", huge_tree=True))
+    return [value for value in root.xpath(".//*[@id]/@id") if value]
+
+
+def restore_html(file: Path, dist=None, used: set[str] | None = None, loader_links=None) -> str:
+    """Recover the original contiguous article without re-serializing its HTML."""
+    source = file.read_bytes().decode("utf-8")
+    if not any(marker in source for marker in ("book-part", "data-piece=", "book-pending")):
+        return source
+    # Section nesting is significant: a chapter's footnotes are a section too.
+    stack, parts = [], []
+    for tag in SECTION.finditer(source):
+        token = tag[0]
+        if token.startswith("<!--"):
+            continue
+        if token.startswith("</"):
+            check(stack, "Stray closing section in reading page.")
+            start, attrs = stack.pop()
+            if attrs is not None:
+                parts.append((start, tag, attrs))
+            continue
+        attrs = _Tags(token).tags[0]
+        classes = (attrs.get("class") or "").split()
+        if "book-part" in classes or "book-pending" in classes or "data-book-part" in attrs or "data-piece" in attrs:
+            check("book-part" in classes, "Reading section without book-part.")
+            check(not any(a is not None for _, a in stack), "Nested book-part sections.")
+        else:
+            attrs = None
+        stack.append((tag, attrs))
+    check(not stack, "Unclosed reading section.")
+    check(parts, "Missing book-part sections.")
+    check(len(re.findall(r"\sdata-book-part\s*=", source)) == len(parts) - 1,
+          "Reading part manifest count does not match section count.")
+    if dist is None:
+        volume = next((p for p in file.parents if re.fullmatch(r"volume(?:[123]|4[ab])", p.name)), None)
+        dist = volume.parent if volume else file.parent
+    result = [source[:parts[0][0].start()]]
+    last = parts[0][0].start()
+    seen_ids = set()
+    for i, (start, end, attrs) in enumerate(parts):
+        check(not source[last:start.start()].strip(), f"Unexpected HTML between reading sections before piece {i}.")
+        check(attrs.get("data-piece") == str(i), f"Expected reading piece {i} in sequence.")
+        pending = "book-pending" in attrs["class"].split()
+        if i == 0:
+            check(not pending and "data-book-part" not in attrs, "Piece 0 must be inline.")
+            payload = source[start.end():end.start()]
+            seen_ids.update(part_ids(payload) if len(parts) > 1 else ())
+        else:
+            check(pending and attrs.get("data-book-part"), f"Missing manifest for reading piece {i}.")
+            # The fallback link is part of the shell. Keep checking its target
+            # without counting the loader's caption as searchable book text.
+            if loader_links is not None:
+                for a in _Tags(source[start.end():end.start()]).tags:
+                    if a.get("href"):
+                        loader_links.append(("a", a["href"]))
+            spec = json.loads(attrs["data-book-part"])
+            check(isinstance(spec, list) and len(spec) == 3, f"Invalid manifest for reading piece {i}.")
+            position, name, ids = spec
+            check(type(position) is int and position == i, f"Incorrect manifest position at reading piece {i}.")
+            check(isinstance(name, str) and PART_FILE.fullmatch(name), f"Invalid reading filename at piece {i}.")
+            check(isinstance(ids, list) and all(isinstance(v, str) and v for v in ids) and len(set(ids)) == len(ids),
+                  f"Expected ordered, unique IDs at reading piece {i}.")
+            data = (dist / "reading" / name).read_bytes()
+            check(hashlib.sha256(data).hexdigest()[:24] + ".txt" == name, f"Reading part checksum mismatch: {name}.")
+            payload = data.decode("utf-8")
+            check(part_ids(payload) == ids, f"Reading part ID list mismatch: {name} (piece {i}).")
+            check(seen_ids.isdisjoint(ids), f"Repeated ID across reading pieces at {name}.")
+            seen_ids.update(ids)
+            if used is not None:
+                used.add(name)
+        check(payload.strip(), f"Empty reading piece {i}.")
+        result.append(payload)
+        last = end.end()
+    result.append(source[last:])
+    return "".join(result)
+
+
+class Passage(NamedTuple):
+    anchor: str
+    title: str
+    body: str
+    heading: bool
+    aliases: tuple[str, ...]
+
+
+# Mirror the text contract in search/build.mjs, using the actual static article.
+# No Markdown, search shards or browser-generated text enter this extraction.
+SEARCH_TOKEN = re.compile(r"<!--.*?-->|<(/?)([\w:-]+)\b[^>]*>|[^<]+", re.S | re.ASCII)
+SEARCH_HIDDEN = re.compile(
+    r' class="[^"]*\b(?:katex|header-anchor|ignore-header|footnote-ref|footnote-backref|line-numbers-wrapper)\b',
+    re.ASCII,
+)
+SEARCH_BREAKS = {"p", "div", "li", "dt", "dd", "br", "td", "th", "tr", "pre", "blockquote", "figure", "hr"}
+LANDMARK = re.compile(r"^(?:p|idx|alg|thm|theorem|fig|prog|tab|table|lemma|lem|cor|item|ex|ans)-")
+EXERCISE = re.compile(r"^(?:习题|答案)\s*[0-9]")
+ENTITY = re.compile(r"&(amp|lt|gt|quot|apos|nbsp|#x[\da-f]+|#\d+);", re.I | re.ASCII)
+
+
+def search_passages(source: str) -> list[Passage]:
+    start = re.search(r"<main\b[^>]*>", source)
+    end = source.find("</main>", start.end()) if start else -1
+    check(start and end >= 0 and "vp-doc" in source[start.start():end], "Missing searchable <main> article.")
+    rows = []
+    title = anchor = head_id = skip = ""
+    body, head_text, pending = [], [], []
+    aliases = ()
+    heading = False
+    depth = 0
+
+    def attribute(tag, name):
+        m = re.search(' ' + name + '="([^"]*)"', tag)
+        return m[1] if m else ""
+
+    def plain(parts):
+        text = ENTITY.sub(lambda m: unescape(m[0]), "".join(parts)).replace("\u200b", "").replace("\ufe0e", "")
+        return re.sub(r"[\s\ufeff]+", " ", text).strip()
+
+    def flush():
+        nonlocal heading
+        if not title:
+            return
+        text = plain(body)
+        if heading or text:
+            # JS slice counts UTF-16 code units. Adjacent pieces overlap by 96.
+            data = text.encode("utf-16-le")
+            while len(data) > 6400:
+                rows.append(Passage(anchor, title, data[:6400].decode("utf-16-le", "surrogatepass"), heading, aliases))
+                heading = False
+                data = data[6208:]
+            rows.append(Passage(anchor, title, data.decode("utf-16-le", "surrogatepass"), heading, aliases))
+        body.clear()
+        heading = False
+
+    for token in SEARCH_TOKEN.finditer(source, start.start(), end):
+        slash, name = token.groups()
+        if skip:
+            if name == skip:
+                depth += -1 if slash else 1
+                if depth == 0:
+                    skip = ""
+            continue
+        if not name:
+            if not token[0].startswith("<"):
+                (head_text if head_id else body).append(token[0])
+            continue
+        if not slash and (name in {"svg", "button", "script", "style"} or
+                          (name in {"span", "a", "div", "sup"} and SEARCH_HIDDEN.search(token[0]))):
+            skip, depth = name, 1
+            if not head_id and name == "span":
+                body.append("…" if "katex" in token[0] else " ")
+            continue
+        if HEADING.fullmatch(name):
+            if not slash:
+                flush()
+                head_id = unescape(attribute(token[0], "id"))
+                head_text.clear()
+            elif head_id:
+                title = plain(head_text)
+                aliases = tuple(pending) if EXERCISE.match(title) else ()
+                pending.clear()
+                anchor = aliases[0] if aliases else head_id
+                heading, head_id = True, ""
+            continue
+        if head_id:
+            continue
+        if name == "a" and not slash:
+            identifier = unescape(attribute(token[0], "id"))
+            if identifier.startswith(("ex-", "ans-")):
+                flush()
+                pending.append(identifier)
+            elif LANDMARK.match(identifier) and title and not EXERCISE.match(title) and "".join(body).strip():
+                flush()
+                anchor, aliases = identifier, ()
+        if name == "img":
+            body.extend((" ", attribute(token[0], "alt"), " "))
+        if name in SEARCH_BREAKS:
+            body.append(" ")
+    flush()
+    check(rows and rows[0].heading, "No searchable heading.")
+    return rows
+
+
+def number_posting(key: str, documents: list[int]) -> tuple[int, str]:
+    """Bucket and delta-coded posting for an exact 习题#n / 答案#n lookup."""
+    h = 0x811C9DC5
+    for char in key:
+        h = ((h ^ ord(char)) * 0x01000193) & 0xFFFFFFFF
+    data = bytearray()
+    last = 0
+    for doc in documents:
+        value = (doc - last) * 4 + 3
+        last = doc
+        while value >= 128:
+            data.append((value & 127) | 128)
+            value >>= 7
+        data.append(value)
+    return (h ^ (h >> 16)) & 1023, base64.b64encode(data).decode("ascii")
+
+
+def verify_search_index(dist: Path, pages, expected_count: int | None = None) -> None:
+    directory = dist / "book-search"
+    meta = json.loads((directory / "index.json").read_bytes())
+    check(isinstance(meta, dict), "Expected a search manifest object.")
+    routes = {"/" + re.sub(r"(^|/)index\.html$", r"\1", name): page
+              for name, page in pages.items() if BOOK_PAGE.fullmatch(name)}
+    if expected_count is None:
+        root = Path(__file__).resolve().parent.parent
+        expected_count = sum(1 for f in root.glob("volume*/**/*.md")
+                             if BOOK_PAGE.fullmatch(f.relative_to(root).with_suffix(".html").as_posix()))
+        if not expected_count:
+            expected_count = len(routes)
+    entries, headings, blocks = meta["pages"], meta["headings"], meta["blocks"]
+    check(isinstance(entries, list) and len(entries) == len(routes) == expected_count,
+          f"Expected exactly {expected_count} volume pages in search.")
+    check(isinstance(headings, list) and isinstance(blocks, list) and blocks, "Missing search headings or text blocks.")
+    docs, actual_headings, numbers = [], [], defaultdict(list)
+    grouped = 0
+    for page_info in entries:
+        check(isinstance(page_info, list) and len(page_info) == 3, "Invalid search page entry.")
+        first, url, title = page_info
+        check(type(first) is int and first == len(docs), f"Wrong first document for search page {url}.")
+        check(isinstance(url, str) and url in routes, f"Duplicate or missing search page {url}.")
+        page = routes.pop(url)
+        check(page.passages and page.passages[0].title == title, f"Incorrect page title for {url}.")
+        for row in page.passages:
+            pos = len(docs)
+            for target in row.aliases or (row.anchor,):
+                check(page.ids[target] == 1, f"Missing or ambiguous search target {url}#{target}.")
+            if row.heading:
+                if EXERCISE.match(row.title):
+                    labels = re.findall(r"[0-9]+", row.title)
+                    if len(row.aliases) > 1 or re.fullmatch(r"(习题|答案)\s*\d+(?:\s*[,、，]\s*\d+)+", row.title):
+                        check([a.rsplit("-", 1)[-1] for a in row.aliases] == labels,
+                              f"Grouped exercise numbers disagree with targets at {url}#{row.anchor}.")
+                        grouped += 1
+                    for n in set(labels):
+                        numbers[row.title[:2] + "#" + n].append(pos)
+                else:
+                    actual_headings.append([pos, row.title, row.anchor])
+            docs.append((url, row))
+    check(not routes, "Missing pages from search.")
+    check(headings == actual_headings and all(type(item[0]) is int for item in headings),
+          "Search heading positions, titles or anchors differ from the rendered pages.")
+    digest = hashlib.sha256()
+
+    def shards(subdir, count):
+        folder = directory / subdir
+        expected = {str(i) + ".json" for i in range(count)}
+        check({p.name for p in folder.glob("*.json")} == expected, f"Missing or extra book-search/{subdir} shards.")
+        for i in range(count):
+            raw = (folder / f"{i}.json").read_bytes()
+            digest.update(raw)
+            yield i, json.loads(raw)
+
+    pos = 0
+    for i, items in shards("text", len(blocks)):
+        check(type(blocks[i]) is int and blocks[i] == pos, f"Noncontiguous search text block {i}, expected {pos}.")
+        check(isinstance(items, list) and items, f"Empty search text block {i}.")
+        for record in items:
+            check(pos < len(docs), f"Extra documents in search text block {i}.")
+            url, row = docs[pos]
+            expected = [row.anchor, row.title, row.body]
+            if len(row.aliases) > 1:
+                expected.append(list(row.aliases))
+            if record != expected:
+                raise ValueError(f"Search text, anchor or group differs in block {i}, document {pos}, {url}#{row.anchor}.")
+            pos += 1
+    check(pos == len(docs), f"Search text ends at {pos}, expected {len(docs)} documents.")
+    postings = defaultdict(dict)
+    for key, ids in numbers.items():
+        bucket, value = number_posting(key, ids)
+        postings[bucket][key] = value
+    for i, bucket in shards("keys", 1024):
+        check(isinstance(bucket, dict), f"Invalid search key bucket {i}.")
+        found = {k: v for k, v in bucket.items() if k.startswith(("习题#", "答案#"))}
+        check(found == postings[i], f"Exercise or answer number lookup differs in search bucket {i}.")
+    digest.update(json.dumps(entries, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    check(meta["version"] == digest.hexdigest()[:12], "Stale search version or modified search data.")
+    print(f"Verified search: {len(entries)} pages, {pos} passages, {len(blocks)} blocks, {grouped} grouped headings.")
 
 
 def dist_candidates(route: str) -> tuple[str, ...]:
@@ -27,12 +340,16 @@ def dist_candidates(route: str) -> tuple[str, ...]:
 
 
 class Page(HTMLParser):
-    def __init__(self, file: Path) -> None:
+    def __init__(self, file: Path, dist=None, *, search=False) -> None:
         super().__init__()
         self.ids: Counter[str] = Counter()
         self.urls: list[tuple[str, str]] = []
         self.svg_images: list[str] = []
-        self.feed(file.read_text(encoding="utf-8"))
+        self.reading_files: set[str] = set()
+        source = restore_html(file, dist, self.reading_files, self.urls)
+        self.feed(source)
+        self.close()
+        self.passages = search_passages(source) if search else []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr_map = dict(attrs)
@@ -86,7 +403,7 @@ def has_vector_content(svg) -> bool:
     return False
 
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=2)
 def _article_id_map(article) -> dict[str, list]:
     mapping: dict[str, list] = {}
     for el in article.iter():
@@ -111,6 +428,31 @@ def figure_nodes(article, fragment: str):
             yield from sibling.iter()
 
 
+def verify_native_record(nodes, kind: str, record: dict) -> None:
+    """Require the right semantic element, and match migrated content exactly."""
+    def candidate(node):
+        if kind == "native-table":
+            return node.tag == "table" and node.xpath(".//tr[th or td]")
+        if kind == "native-code":
+            return node.tag == "code" and node.getparent().tag == "pre"
+        if kind == "native-pre":
+            return node.tag == "pre"
+        if kind == "native-math":
+            return "katex-display" in node.get("class", "").split()
+        return False
+
+    digests = set()
+    for node in nodes:
+        if candidate(node):
+            compact = "".join(node.text_content().split())
+            if compact:
+                digests.add(hashlib.sha256(compact.encode("utf-8")).hexdigest())
+    if not digests:
+        raise ValueError(f"Missing nonempty {kind} element at the target.")
+    if required_text(record, "text_sha256") not in digests:
+        raise ValueError(f"Rendered content does not match the reviewed {kind} text.")
+
+
 def verify_figure_manifest(manifest_path, dist, base, pages, rasters, svg_with_bitmap, issues) -> set[str]:
     """Validate declared source coverage and the actual representation near each target."""
     try:
@@ -131,9 +473,10 @@ def verify_figure_manifest(manifest_path, dist, base, pages, rasters, svg_with_b
     raster_paths = set(rasters)
     bitmap_svgs = set(svg_with_bitmap)
 
-    @lru_cache(maxsize=16)
+    @lru_cache(maxsize=2)
     def primary_article(page):
-        doc = html.parse(str(dist / page), html.HTMLParser(encoding="utf-8")).getroot()
+        doc = html.fromstring(restore_html(dist / page, dist).encode("utf-8"),
+                              parser=html.HTMLParser(encoding="utf-8", huge_tree=True))
         articles = doc.xpath('//*[contains(concat(" ", normalize-space(@class), " "), " vp-doc ")]')
         if not articles:
             raise ValueError("Missing .vp-doc article.")
@@ -152,7 +495,7 @@ def verify_figure_manifest(manifest_path, dist, base, pages, rasters, svg_with_b
     for key in sorted(dispositions.keys() - source.keys()):
         issues[("unknown-figure-id", "-", key)] += 1
     valid = 0
-    for key in sorted(source.keys() & dispositions.keys()):
+    for key in sorted(source.keys() & dispositions.keys(), key=lambda k: (str(dispositions[k].get("route")), k)):
         src = source[key]
         row = dispositions[key]
         route = row.get("route", "-")
@@ -171,13 +514,8 @@ def verify_figure_manifest(manifest_path, dist, base, pages, rasters, svg_with_b
             fragment = required_text(row, "fragment")
             nodes = list(figure_nodes(primary_article(page), fragment))
             kind = row.get("kind")
-            if kind == "native-table":
-                if not any(node.tag == "table" and node.xpath(".//tr[th or td]") for node in nodes):
-                    raise ValueError("Missing native table with cells at the target.")
-            elif kind == "native-code":
-                if not any(node.tag == "code" and node.getparent().tag == "pre" and node.text_content().strip()
-                           for node in nodes):
-                    raise ValueError("Missing nonempty fenced code at the target.")
+            if kind in {"native-table", "native-code", "native-math", "native-pre"}:
+                verify_native_record(nodes, kind, row)
             elif kind in {"svg", "raster"}:
                 asset = local_asset(row)
                 target_url = base + asset
@@ -204,7 +542,7 @@ def verify_figure_manifest(manifest_path, dist, base, pages, rasters, svg_with_b
                            and has_vector_content(node) for node in nodes):
                     raise ValueError("Missing bitmap-free inline SVG drawing at the target.")
             else:
-                raise ValueError("Use native-table, native-code, svg, inline-svg or raster.")
+                raise ValueError("Expected native-table, native-code, native-math, native-pre, svg, inline-svg or raster.")
         except (ValueError, OSError, ElementTree.ParseError) as error:
             issues[("invalid-figure-disposition", str(route), f"{key}: {error}")] += 1
         else:
@@ -241,13 +579,33 @@ def main() -> int:
         print(f"ERROR: dist directory not found: {dist}")
         return 1
 
-    pages = {f.relative_to(dist).as_posix(): Page(f) for f in sorted(dist.rglob("*.html"))}
-    if "index.html" not in pages:
+    if not (dist / "index.html").is_file():
         print("ERROR: index.html missing in dist")
         return 1
 
     issues: Counter[tuple[str, str, str]] = Counter()
     totals: Counter[str] = Counter()
+    has_search = (dist / "book-search/index.json").is_file()
+    pages = {}
+    for file in sorted(dist.rglob("*.html")):
+        name = file.relative_to(dist).as_posix()
+        try:
+            pages[name] = Page(file, dist, search=has_search and bool(BOOK_PAGE.fullmatch(name)))
+        except (ValueError, OSError, IndexError, TypeError) as error:
+            issues[("invalid-reading-page", name, str(error)[:400])] += 1
+    used = {filename for page in pages.values() for filename in page.reading_files}
+    for part in sorted((dist / "reading").glob("*.txt")):
+        if part.name not in used:
+            issues[("orphan-reading-part", "-", part.name)] += 1
+    if used:
+        print(f"Verified reading files: {len(used)}.")
+        if not has_search:
+            issues[("missing-book-search", "book-search/index.json", "-")] += 1
+    if has_search:
+        try:
+            verify_search_index(dist, pages)
+        except (ValueError, OSError, KeyError, TypeError, IndexError) as error:
+            issues[("invalid-book-search", "book-search/index.json", str(error)[:400])] += 1
 
     for name, page in pages.items():
         if args.figure_manifest:

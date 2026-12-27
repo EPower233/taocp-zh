@@ -154,7 +154,7 @@ title: "附录 A 数值表"
 
 <a id="pdf-514"></a><a id="p-497"></a>
 
-对任何 $x$，令 $H_x=\displaystyle\sum_{n\ge1}\left(1/n-1/(n+x)\right)$。于是
+对任何 $x$，令 $H_x=\sum_{n\ge1}\left(1/n-1/(n+x)\right)$。于是
 
 $$
 \begin{aligned}

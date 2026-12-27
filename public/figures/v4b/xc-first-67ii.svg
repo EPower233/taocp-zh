@@ -4,7 +4,7 @@
     --fg: #1f2328;
     --fg-muted: #57606a;
     --bg-surface: #ffffff;
-    --surface: #f6f8fa;
+    --surface: #c7d0db;
     --surface-mid: #d0d7de;
     --stroke-mid: #8c959f;
   }
@@ -13,7 +13,7 @@
     --fg: #e6edf3;
     --fg-muted: #9da7b3;
     --bg-surface: #1b1f24;
-    --surface: #21262d;
+    --surface: #465772;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
     }

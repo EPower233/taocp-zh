@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 610" width="680" height="576" role="img" aria-label="势为 2 的生成器的排列区域">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 -10 701 592" width="680" height="574" role="img" aria-label="势为 2 的生成器的排列区域">
   <style>
     :root {
       --ink: #1e293b;
@@ -80,10 +80,10 @@
   <text x="445.2" y="409.8" class="serif" font-size="15" text-anchor="middle">321</text>
   <text x="378.0" y="506.4" class="serif" font-size="15" text-anchor="middle">213</text>
   <text x="487.2" y="493.8" class="serif" font-size="15" text-anchor="middle">231</text>
-  <text x="145" y="58" class="serif" font-size="14">y = x + 1 − α/2</text>
-  <text x="268" y="40" class="serif" font-size="14">y = x + 1 − α</text>
-  <text x="392" y="26" class="serif" font-size="14">y = ½x + 1 − α/2</text>
-  <text x="518" y="26" class="serif" font-size="14">y = x + ½ − α/2</text>
+  <text x="149" y="48" class="serif" font-size="14">y = x + 1 − α/2</text>
+  <text x="259" y="37" class="serif" font-size="14">y = x + 1 − α</text>
+  <text x="352" y="30" class="serif" font-size="14">y = ½x + 1 − α/2</text>
+  <text x="462" y="21" class="serif" font-size="14">y = x + ½ − α/2</text>
   <text x="606" y="56" class="serif" font-size="14">y = x</text>
   <text x="606" y="128" class="serif" font-size="14">y = x − α/2</text>
   <text x="606" y="168" class="serif" font-size="14">y = ½x + ½ − α/2</text>

@@ -1,26 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="98 62 179 164" width="472" height="432" role="img">
 <style>
-  :root {
-    --fg: #1f2328;
-    --fg-muted: #57606a;
-    --bg-surface: #ffffff;
-    --surface: #f6f8fa;
-    --surface-mid: #d0d7de;
-    --stroke-mid: #8c959f;
-  }
+  :root { --fg: #000; --paper: #fff; --ink: 1; }
   @media (prefers-color-scheme: dark) {
-    :root {
-    --fg: #e6edf3;
-    --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
-    --surface: #21262d;
-    --surface-mid: #2f363f;
-    --stroke-mid: #7d8590;
-    }
+    :root { --paper: #18202a; --ink: .85; }
   }
   svg { color: var(--fg); fill: var(--fg); }
+  text { font-family: 'Times New Roman', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
 </style>
 <title>图55，25个元素的随机集合分划的形状</title>
+<rect x="98" y="62" width="179" height="164" fill="var(--paper)"/>
+<g style="opacity:var(--ink)">
+<rect x="98" y="62" width="179" height="164" fill="#fff"/>
 <rect x="130.504211" y="78.875977" width="5.759979" height="5.760010" fill="rgb(0.0000% 0.0000% 0.0000%)" stroke="rgb(0.0000% 0.0000% 0.0000%)" stroke-width="0.0900" />
 <rect x="136.264191" y="78.875977" width="5.760010" height="5.760010" fill="rgb(0.0000% 0.0000% 0.0000%)" stroke="rgb(0.0000% 0.0000% 0.0000%)" stroke-width="0.0900" />
 <rect x="142.024200" y="78.875977" width="5.760010" height="5.760010" fill="rgb(0.0000% 0.0000% 0.0000%)" stroke="rgb(0.0000% 0.0000% 0.0000%)" stroke-width="0.0900" />
@@ -119,5 +109,6 @@
 <text x="167.5" y="72" font-style="italic">e<tspan baseline-shift="super" font-size="5.5">ξ</tspan></text>
 <text x="122.5" y="94.8" font-style="italic">ξ</text>
 <text x="113.5" y="142.8"><tspan font-style="italic">e<tspan baseline-shift="super" font-size="5.5">ξ</tspan></tspan> − 1</text>
+</g>
 </g>
 </svg>

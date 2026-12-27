@@ -1,20 +1,49 @@
-# 计算机程序设计艺术 · TAOCP（卷 1–4B）
+# 计算机程序设计艺术 · TAOCP 中文阅读版
 
-《计算机程序设计艺术》（*The Art of Computer Programming*，Donald E. Knuth 著）第 1 卷至第 4B 卷中文在线阅读版（VitePress + Teek），支持深浅色主题、阅读版式自定义、中文分词全文检索与明暗自适应矢量插图。
+Donald E. Knuth（高德纳）著，卷 1 至卷 4B。使用 VitePress、Teek 和 KaTeX 排版。
 
-- **在线阅读**：<https://epower233.github.io/taocp-zh/>
+[打开全书目录](https://epower233.github.io/taocp-zh/) · [卷 1 · §1.3.3](https://epower233.github.io/taocp-zh/volume1/sec-1-3-3.html) · [卷 4B · 习题 400](https://epower233.github.io/taocp-zh/volume4b/sec-7-2-2-2.html#ex-7-2-2-2-400)
 
-## 收录分册
+| 分册 | 内容 |
+| --- | --- |
+| [卷 1　基本算法](https://epower233.github.io/taocp-zh/volume1/) | 基本概念、信息结构 |
+| [卷 2　半数值算法](https://epower233.github.io/taocp-zh/volume2/) | 随机数、算术 |
+| [卷 3　排序与查找](https://epower233.github.io/taocp-zh/volume3/) | 排序、查找 |
+| [卷 4A　组合算法（一）](https://epower233.github.io/taocp-zh/volume4a/) | 布尔基础、按位技巧、二元决策图与组合生成 |
+| [卷 4B　组合算法（二）](https://epower233.github.io/taocp-zh/volume4b/) | 再论数学准备、回溯程序设计、舞蹈链与可满足性 |
 
-- **卷 1 · 基本算法**（*Fundamental Algorithms, 3e*）：第 1 章 基本概念 · 第 2 章 信息结构
-- **卷 2 · 半数值算法**（*Seminumerical Algorithms, 3e*）：第 3 章 随机数 · 第 4 章 算术
-- **卷 3 · 排序与查找**（*Sorting and Searching, 2e*）：第 5 章 排序 · 第 6 章 查找
-- **卷 4A · 组合算法（一）**（*Combinatorial Algorithms, Part 1*）：第 7 章 组合查找（布尔基础、按位技巧、BDD 与基本组合生成）
-- **卷 4B · 组合算法（二）**（*Combinatorial Algorithms, Part 2*）：再论数学准备（MPR）· §7.2.2 回溯程序设计 · §7.2.2.1 舞蹈链 · §7.2.2.2 可满足性（SAT）
+## 阅读与查找
 
-## 阅读特性
+- 点 **Aa** 调整字号、黑体或宋体、行距。浏览器会记住偏好。手机上可在顶部工具栏打开 **本节目录**。
+- 按 **Ctrl + K** 或 **⌘ + K** 搜索。可以输入词语、节号或 §1.2.3 答案 10。习题和答案可以互相跳转，长节还可以在目录里输入题号。
+- 点独立公式放大、查看或复制 LaTeX。点插图可缩放和平移，按 **Esc** 回到原处。
+- 窄屏上的宽表会按列组或步骤重新排列。用 **查看原表** 查看所有列。较大的矩阵、图示或程序仍可在局部左右滚动。
+- 长章按阅读进度加载。需要在整节内查找时，可从 **Aa** 选择 **载入本节全文**。**单页与打印版** 包含整节内容，无需 JavaScript。
 
-- **清晰分卷与分级大纲导航**：顶部栏一键切换五卷，左侧按原书目录树分级导航，右侧实时呈现章节小标题、习题与答案大纲，支持中文分词本地全文检索。
-- **自定义主题与阅读体验**：右上角阅读增强面板支持切换阅读布局、页面最大宽度、主题色板与聚光灯模式；表格、提示框、引用块与代码块均保持 `1rem` 正文字号，适配深浅色模式。
-- **高保真数学、算法与 MIX 汇编排版**：全站采用 KaTeX 极速渲染数学公式，算法与定理使用语义提示框，MIX 汇编程序与字结构采用专用对照表，并保留全书习题评级徽章（悬停查看中文难度释义）与题答双向跳转。
-- **明暗自适应插图**：全书矢量图均采用原生深浅色自适应 SVG，卷 4B 彩色谜题与组合棋盘图同步支持深色模式无缝融入。
+## 本地预览
+
+使用 Node.js 22 或更新版本，在仓库根目录运行以下命令。
+
+```sh
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+开发时可用 `npm run dev` 实时预览。开发服务器直接呈现整章，搜索使用最近一次构建的索引。改过正文后请重新构建，再检查搜索、长章加载和打印版。
+
+构建默认从网站根目录提供内容。部署到子目录时，将 `PAGES_BASE_PATH` 设为包含首尾斜线的路径，如 `/taocp-zh/`。可用 `BOOK_BUILD_WORKERS` 调整同时生成的页面数。
+
+## 排版与校验
+
+正文保存在 `volume1` 至 `volume4b`。能用文字、表格、代码和数学记号表达的内容优先保留原生结构。矩阵、二行排列、行列式需要按含义分别排版。插图放在 `public/figures` 下，图文对应关系见 `.vitepress/figure-manifest.json`。
+
+以下命令适用于默认根路径构建。用子目录构建时，校验命令中的 `--base` 应与 `PAGES_BASE_PATH` 一致。
+
+```sh
+python -m pip install lxml
+python .vitepress/verify-dist.py .vitepress/dist --base / --figure-manifest .vitepress/figure-manifest.json
+```
+
+校验程序会重组延迟加载的正文，检查锚点、站内引用、搜索结果目标、插图资源及转换为原生表格的内容。修改排版后还应在手机与桌面宽度下复查有代表性的公式、插图、表格和分问，特别留意上下标、换行、图注和原书数据。

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "policy": "explicit-raster",
-  "source_inventory_evidence": "Verified across all 5 TAOCP Chinese volumes (Vol 1, 2, 3, 4A, 4B): 2214 rendered book figure dispositions inventoried directly from built HTML (2190 bitmap-free dark-adaptive SVGs, 24 explicitly approved raster figures, plus 0 site/archival rasters).",
+  "source_inventory_evidence": "2217 source items and subfigures across all five Chinese TAOCP volumes. Page numbers follow the source pagination before chapter splitting. At the specified headings there are 2180 SVG placements, 24 approved raster placements, 5 native tables, 2 code blocks, 2 preformatted sequences and 4 displayed equations. Repeated instances of the same asset under one heading count once.",
   "source_figures": [
     {
       "id": "v1-p395-drawing-01",
@@ -43,7 +43,7 @@
       "id": "v1-p454-drawing-02",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p454-drawing-02",
-      "page": 1
+      "page": 454
     },
     {
       "id": "v1-p455-drawing-01",
@@ -97,25 +97,25 @@
       "id": "v1-p475-drawing-01",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p475-drawing-01",
-      "page": 1
+      "page": 475
     },
     {
       "id": "v1-p477-drawing-01",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p477-drawing-01",
-      "page": 1
+      "page": 477
     },
     {
       "id": "v1-p477-drawing-02",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p477-drawing-02",
-      "page": 1
+      "page": 477
     },
     {
       "id": "v1-p477-drawing-03",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p477-drawing-03",
-      "page": 1
+      "page": 477
     },
     {
       "id": "v1-p478-drawing-01",
@@ -144,7 +144,13 @@
     {
       "id": "v1-p482-directed-tree-and-arc-table",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
-      "label": "有向树与弧的链接、标签表",
+      "label": "定向树，弧 r 从根 R 指向表头 H",
+      "page": 482
+    },
+    {
+      "id": "v1-p482-arc-table",
+      "document": "TAOCP Volume 1 (3rd ed. ZH)",
+      "label": "定向树的七条弧及其链接与标签",
       "page": 482
     },
     {
@@ -157,13 +163,13 @@
       "id": "v1-p483-drawing-01",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p483-drawing-01",
-      "page": 1
+      "page": 483
     },
     {
       "id": "v1-p485-drawing-01",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p485-drawing-01",
-      "page": 1
+      "page": 485
     },
     {
       "id": "v1-p486-drawing-01",
@@ -211,7 +217,7 @@
       "id": "v1-p492-drawing-01",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p492-drawing-01",
-      "page": 1
+      "page": 492
     },
     {
       "id": "v1-p493-drawing-01",
@@ -222,14 +228,20 @@
     {
       "id": "v1-p495-staggered-frieze",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
-      "label": "由七行约简为六行的交错饰带",
+      "label": "归约前的七行交错饰带",
+      "page": 495
+    },
+    {
+      "id": "v1-p495-staggered-frieze-b",
+      "document": "TAOCP Volume 1 (3rd ed. ZH)",
+      "label": "归约后的六行交错饰带",
       "page": 495
     },
     {
       "id": "v1-p463-drawing-01",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "p463-drawing-01",
-      "page": 1
+      "page": 463
     },
     {
       "id": "v1-p465-drawing-01",
@@ -319,7 +331,7 @@
       "id": "v1-ch01-fig12",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "图 12　比较有限和与积分",
-      "page": 1
+      "page": 105
     },
     {
       "id": "v1-ch01-fig06",
@@ -414,7 +426,7 @@
     {
       "id": "v1-p193-drawing-01",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
-      "label": "p193-drawing-01",
+      "label": "多重缓冲区程序交替执行 ASSIGN 与 RELEASE",
       "page": 193
     },
     {
@@ -607,7 +619,7 @@
       "id": "v1-p234-eq-2-2-4-1",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（1）　五个结点成循环链表。PTR 指向最右结点，最右的链接返回最左结点。",
-      "page": 1
+      "page": 234
     },
     {
       "id": "v1-p235-eq-2-2-4-4",
@@ -637,13 +649,13 @@
       "id": "v1-p239-eq-2-2-5-1",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（1）　四结点双链表。LEFT、RIGHT 各指一端，邻接结点由相反方向的两条链连接，最外两链为空。",
-      "page": 1
+      "page": 239
     },
     {
       "id": "v1-p239-eq-2-2-5-2",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（2）　一个表头加四个结点组成双向环；LLINK 与 RLINK 在两端都回接表头。",
-      "page": 1
+      "page": 239
     },
     {
       "id": "v1-ch02-fig11",
@@ -690,7 +702,7 @@
     {
       "id": "v1-p258-eq-2-2-6-13",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
-      "label": "式（13）　主元步前后矩阵并排。主元行、其他行和两列分别对应 a→1/a、b→b/a、c→−c/a、d→d−bc/a；确认列标题、行标题和各省略号位置。",
+      "label": "式（13）　稀疏矩阵在主元步之前与之后的对应元素",
       "page": 258
     },
     {
@@ -775,19 +787,19 @@
       "id": "v1-p282-eq-2-3-2-1",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（1）　森林有两个根 A、D。A 的孩子为 B、C，C 的孩子为 K；D 的孩子为 E、F、G，E 和 F 分别有 H 和 J。",
-      "page": 1
+      "page": 282
     },
     {
       "id": "v1-p282-eq-2-3-2-2",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（2）　图示森林转换。父到第一个孩子的链接为 A→B、C→K、D→E、E→H、F→J，兄弟之间为 A→D、B→C、E→F、F→G。",
-      "page": 1
+      "page": 282
     },
     {
       "id": "v1-p282-eq-2-3-2-3",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（3）　逆时针转 45° 后的二叉树，对照编号 (2) 核实每条左子、右子链接和九个结点。",
-      "page": 1
+      "page": 282
     },
     {
       "id": "v1-p283-eq-2-3-2-4",
@@ -907,13 +919,13 @@
       "id": "v1-ch02-fig29",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "图 29　一个图",
-      "page": 1
+      "page": 304
     },
     {
       "id": "v1-ch02-fig30",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "图 30　一棵自由树",
-      "page": 1
+      "page": 304
     },
     {
       "id": "v1-ch02-fig31",
@@ -1009,7 +1021,7 @@
       "id": "v1-p321-eq-2-3-4-4-1",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（1）　四棵四顶点定向树。两种根位置的四点路径和两种根位置的三叶星形，各边箭头朝根。",
-      "page": 1
+      "page": 321
     },
     {
       "id": "v1-p322-eq-2-3-4-4-5",
@@ -1099,19 +1111,19 @@
       "id": "v1-p339-eq-2-3-5-1",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（1）　森林的两棵树分别为 a(b,c,d) 和 e(f,g(h))。",
-      "page": 1
+      "page": 339
     },
     {
       "id": "v1-p339-eq-2-3-5-3",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（3）　新根 * 对应两个孩子 a*、e*。a* 的三个孩子为 b、c、d，e* 的两个孩子为 f、g*，而 g* 只有孩子 h。",
-      "page": 1
+      "page": 339
     },
     {
       "id": "v1-p339-eq-2-3-5-5",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
       "label": "式（5）　根 ［L］ 的四项 a［N］、b、c*、e［L］；a*［N］ 展开 f* 和 g*，g* 展开 h［L］、j［N］，c* 展开 d［N］。",
-      "page": 1
+      "page": 339
     },
     {
       "id": "v1-p340-eq-2-3-5-6",
@@ -1170,7 +1182,13 @@
     {
       "id": "v1-ch02-fig18",
       "document": "TAOCP Volume 1 (3rd ed. ZH)",
-      "label": "图 18　家族树：(a) 家谱；(b) 直系图［参见约翰·伯克，Peerage (1959)；Almanach de Gotha (1871)；Genealogisches Handbuch des Adels: Fürstliche Häuser, 1；Genesis 10:1–25］",
+      "label": "图 18(a)　家谱",
+      "page": 264
+    },
+    {
+      "id": "v1-ch02-fig18-b",
+      "document": "TAOCP Volume 1 (3rd ed. ZH)",
+      "label": "图 18(b)　直系图",
       "page": 264
     },
     {
@@ -1369,7 +1387,7 @@
       "id": "v2-sec-3-1-aesthetic-patterns",
       "document": "TAOCP Volume 2 (3rd ed. ZH)",
       "label": "随机与规则的两组方框图案",
-      "page": 1
+      "page": 12
     },
     {
       "id": "v2-p035-fig-3-1",
@@ -1663,25 +1681,25 @@
       "id": "v3-ans-5-3-1-1a-root-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "比较1与2，分支为A₁₂和A₂₁",
-      "page": 1
+      "page": 518
     },
     {
       "id": "v3-ans-5-3-1-1a-options-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "Aᵢⱼ的两个备选比较树",
-      "page": 1
+      "page": 518
     },
     {
       "id": "v3-ans-5-3-1-1a-b-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "Bᵢⱼₖ的比较树",
-      "page": 1
+      "page": 518
     },
     {
       "id": "v3-ans-5-3-1-1b-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "Aᵢⱼ与Cᵢⱼₖₗ的比较树",
-      "page": 1
+      "page": 518
     },
     {
       "id": "v3-ans-5-3-1-5-tree",
@@ -1753,25 +1771,25 @@
       "id": "v3-ans-5-3-2-8-9-patterns",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "记作A的两种预排序布局",
-      "page": 1
+      "page": 523
     },
     {
       "id": "v3-ans-5-3-2-8-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "习题8的比较树",
-      "page": 1
+      "page": 523
     },
     {
       "id": "v3-ans-5-3-2-9-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "习题9的比较树",
-      "page": 1
+      "page": 523
     },
     {
       "id": "v3-ans-5-3-2-10-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "习题10的比较树，含对称分支",
-      "page": 1
+      "page": 523
     },
     {
       "id": "v3-ans-5-3-3-9-tree",
@@ -1795,13 +1813,13 @@
       "id": "v3-ans-5-3-4-1-odd-even-3-5",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "原八线奇偶合并图，包含输入、中间和输出标记",
-      "page": 1
+      "page": 529
     },
     {
       "id": "v3-ans-5-3-4-2-pratt-8",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "原普拉特八路排序的比较器布置",
-      "page": 1
+      "page": 529
     },
     {
       "id": "v3-ans-5-3-4-6-two-posets",
@@ -1831,19 +1849,19 @@
       "id": "v3-ans-5-4-1-2-replacement-path",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "替代选择路径由061—512—087—154—061变为612—612—512—154—087",
-      "page": 1
+      "page": 538
     },
     {
       "id": "v3-ans-5-4-2-1-five-tape-runs",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "五条磁带上游程1至33的分布",
-      "page": 1
+      "page": 540
     },
     {
       "id": "v3-ans-5-4-4-5-reversed-run-order",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "五条磁带反向读取的合并数序列",
-      "page": 1
+      "page": 545
     },
     {
       "id": "v3-ans-5-4-4-7-34-leaf-merge",
@@ -1879,7 +1897,7 @@
       "id": "v3-ans-5-4-7-5-radix-tape-tree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "四磁带基数排序树，13个编号内部结点和键0至9的方框叶",
-      "page": 1
+      "page": 552
     },
     {
       "id": "v3-ans-5-4-8-5-elevator-stops",
@@ -1891,13 +1909,13 @@
       "id": "v3-ans-5-4-9-6-tree-even",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "第一棵23叶合并树，所有叶在第2级",
-      "page": 1
+      "page": 554
     },
     {
       "id": "v3-ans-5-4-9-6-tree-odd",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "第二棵23叶合并树，所有叶在第3级",
-      "page": 1
+      "page": 554
     },
     {
       "id": "v3-ans-6-2-1-12-redundant-search-nodes",
@@ -1975,13 +1993,13 @@
       "id": "v3-ans-6-2-4-1-btree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "插入 613 后，根键 233、449、677，图示五个结点及其键和分支",
-      "page": 1
+      "page": 573
     },
     {
       "id": "v3-ans-6-2-4-2-btree",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "采用溢出与三路分裂后的结点，根键 233、599",
-      "page": 1
+      "page": 573
     },
     {
       "id": "v3-ans-6-3-5-frequency-forest",
@@ -2587,7 +2605,7 @@
       "id": "v3-fig-5-39",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "图39 32位选手的淘汰赛",
-      "page": 1
+      "page": 167
     },
     {
       "id": "v3-fig-5-40",
@@ -3061,7 +3079,7 @@
       "id": "v3-tape-figure79",
       "document": "TAOCP Volume 3 (2nd ed. ZH)",
       "label": "图79块大小可变磁带，四块、载入点、块间间隔及磁带卷",
-      "page": 1
+      "page": 256
     },
     {
       "id": "v3-tape-figure80",
@@ -3829,7 +3847,7 @@
       "id": "v4a-answer-7-1-4-1-all-two-variable-bdds",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "按真值表0000至1111排列的十六个BDD及各自大小",
-      "page": 1
+      "page": 534
     },
     {
       "id": "v4a-answer-7-1-4-2-combined-bdds",
@@ -4249,103 +4267,103 @@
       "id": "v4a-7-2-1-7-ans-hexagram-21",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "第21号六爻符号",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans2-base-position-1",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "密码子第1个位置的 T、C、A、G 分别用图示的两爻表示",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans2-base-position-2",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "密码子第2个位置的 T、C、A、G 分别用图示的两爻表示",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans2-base-position-3",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "密码子第3个位置的 T、C、A、G 分别用图示的两爻表示",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans2-hexagram34-overlay",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "第34号六爻符号等于 T、T、C 的三组爻叠加",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans-hexagram-1",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "第1号六爻符号",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans-hexagram-9",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "第9号六爻符号",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans-hexagram-41",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "第41号六爻符号",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans3-millionth-prosody",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "第100万个长短符序列",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-1",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答4第1处原印希伯来文字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-2",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答4第2处原印希伯来文字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-3",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答4第3处原印希伯来文字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-4",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答4第4处原印希伯来文字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-5",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答4第5处原印希伯来文字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-6",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答4第6处原印希伯来文字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans5-musical-notes-1",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答5第1个原谱字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans5-musical-notes-2",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "答5第2个原谱字形",
-      "page": 1
+      "page": 695
     },
     {
       "id": "v4a-7-2-1-7-ans9-historical-arabic-digits",
@@ -5863,13 +5881,13 @@
       "id": "v4a-7-2-1-4-urns-labelled-nine",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "球和桶都有标号，按原书顺序列出九种放置方式",
-      "page": 1
+      "page": 338
     },
     {
       "id": "v4a-7-2-1-4-urns-labelled-six",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "式(1)，球无标号而桶有标号时的六种不同方式",
-      "page": 1
+      "page": 338
     },
     {
       "id": "v4a-7-2-1-4-urns-equivalent-right",
@@ -5989,19 +6007,19 @@
       "id": "v4a-7-2-1-6-eq1-parenthesis-pairs",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "式(1)，15对嵌套括号，左右括号分别从1标到f，灰线连接每对括号",
-      "page": 1
+      "page": 381
     },
     {
       "id": "v4a-7-2-1-6-eq2-labeled-forest",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "式(2)，两个树根分别为12和3f的森林，15个圆形结点标出匹配括号号对",
-      "page": 1
+      "page": 381
     },
     {
       "id": "v4a-7-2-1-6-eq3-worm-walk",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "式(3)，虚点沿森林轮廓依次经过各结点的左侧和右侧",
-      "page": 1
+      "page": 381
     },
     {
       "id": "v4a-7-2-1-6-eq4-binary-tree",
@@ -7027,7 +7045,7 @@
       "id": "v4a-7-2-1-7-eq1-king-wen-hexagrams",
       "document": "TAOCP Volume 4A (ZH)",
       "label": "按周文王顺序分四行排列的六十四卦，从纯阳的第1卦到自上而下阳阴相间的第64卦",
-      "page": 1
+      "page": 419
     },
     {
       "id": "v4a-7-2-1-7-kircher-four-meters",
@@ -10483,7 +10501,7 @@
       "id": "v4b-mpr-ans-1",
       "document": "TAOCP Volume 4B (ZH)",
       "label": "A 的点数为 3, 3, 3, 3, 3, 6. B 为 2, 2, 2, 5, 5, 5. C 为 1, 4, 4, 4, 4, 4.",
-      "page": 1
+      "page": 390
     },
     {
       "id": "v4b-mpr-ans-3",
@@ -12354,13 +12372,13 @@
     {
       "id": "v4b-dlx-logic-q426i",
       "document": "TAOCP Volume 4B (ZH)",
-      "label": "(i)",
+      "label": "习题 426 的珍珠题图 (i)",
       "page": 200
     },
     {
       "id": "v4b-dlx-logic-q426ii",
       "document": "TAOCP Volume 4B (ZH)",
-      "label": "(ii)",
+      "label": "习题 427 的珍珠题图 (ii)",
       "page": 200
     },
     {
@@ -13255,19 +13273,19 @@
       "id": "v4b-index-spelling-1433",
       "document": "TAOCP Volume 4B (ZH)",
       "label": "原书所列姓名的另一种拼写",
-      "page": 734
+      "page": 709
     },
     {
       "id": "v4b-index-spelling-1671",
       "document": "TAOCP Volume 4B (ZH)",
       "label": "原书所列姓名的另一种拼写",
-      "page": 734
+      "page": 711
     },
     {
       "id": "v4b-index-spelling-2983",
       "document": "TAOCP Volume 4B (ZH)",
       "label": "原书所列姓名的另一种拼写",
-      "page": 734
+      "page": 725
     },
     {
       "id": "v4b-fig-p",
@@ -13343,7 +13361,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p454-drawing-02.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-2-4.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 454. The SVG is displayed in /volume1/answers/2-2-4.html#答案-2-返回习题."
     },
     {
       "id": "v1-p455-drawing-01",
@@ -13415,7 +13433,7 @@
       "fragment": "答案-9-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p475-drawing-01.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-3.html#答案-9-返回习题 (PDF p.1)."
+      "evidence": "Source p. 475. The SVG is displayed in /volume1/answers/2-3-3.html#答案-9-返回习题."
     },
     {
       "id": "v1-p477-drawing-01",
@@ -13423,7 +13441,7 @@
       "fragment": "答案-8-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p477-drawing-01.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-1.html#答案-8-返回习题 (PDF p.1)."
+      "evidence": "Source p. 477. The SVG is displayed in /volume1/answers/2-3-4-1.html#答案-8-返回习题."
     },
     {
       "id": "v1-p477-drawing-02",
@@ -13431,7 +13449,7 @@
       "fragment": "答案-8-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p477-drawing-02.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-1.html#答案-8-返回习题 (PDF p.1)."
+      "evidence": "Source p. 477. The SVG is displayed in /volume1/answers/2-3-4-1.html#答案-8-返回习题."
     },
     {
       "id": "v1-p477-drawing-03",
@@ -13439,7 +13457,7 @@
       "fragment": "答案-8-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p477-drawing-03.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-1.html#答案-8-返回习题 (PDF p.1)."
+      "evidence": "Source p. 477. The SVG is displayed in /volume1/answers/2-3-4-1.html#答案-8-返回习题."
     },
     {
       "id": "v1-p478-drawing-01",
@@ -13479,7 +13497,15 @@
       "fragment": "答案-25-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p482-directed-tree-and-arc-table.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-2.html#答案-25-返回习题 (PDF p.482)."
+      "evidence": "Source p. 482. The diagram retains seven arc labels, R and H. Its link and tag table is checked separately in v1-p482-arc-table."
+    },
+    {
+      "id": "v1-p482-arc-table",
+      "route": "/volume1/answers/2-3-4-2.html",
+      "fragment": "答案-25-返回习题",
+      "kind": "native-table",
+      "evidence": "Source figures/v1/p482-directed-tree-and-arc-table.svg, p. 482. The tree remains a diagram. Its table retains all five headings and the four link and tag values for each of its seven arcs.",
+      "text_sha256": "0935b66bea284e5609b4add39797acd4fb33a7ad3accb6ac35f96a92e42ab2f6"
     },
     {
       "id": "v1-p482-drawing-01",
@@ -13495,7 +13521,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p483-drawing-01.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-3.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 483. The SVG is displayed in /volume1/answers/2-3-4-3.html#答案-2-返回习题."
     },
     {
       "id": "v1-p485-drawing-01",
@@ -13503,7 +13529,7 @@
       "fragment": "答案-8-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p485-drawing-01.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-4.html#答案-8-返回习题 (PDF p.1)."
+      "evidence": "Source p. 485. The SVG is displayed in /volume1/answers/2-3-4-4.html#答案-8-返回习题."
     },
     {
       "id": "v1-p486-drawing-01",
@@ -13567,7 +13593,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p492-drawing-01.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-6.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 492. The SVG is displayed in /volume1/answers/2-3-4-6.html#答案-1-返回习题."
     },
     {
       "id": "v1-p493-drawing-01",
@@ -13581,9 +13607,17 @@
       "id": "v1-p495-staggered-frieze",
       "route": "/volume1/answers/2-3-4-6.html",
       "fragment": "答案-4-返回习题",
-      "kind": "svg",
-      "asset": "figures/v1/p495-staggered-frieze.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3-4-6.html#答案-4-返回习题 (PDF p.495)."
+      "kind": "native-math",
+      "evidence": "Source figures/v1/p495-staggered-frieze.svg, p. 495. The seven staggered rows preceding the reduction retain all 63 symbols and their offsets.",
+      "text_sha256": "648ca36f7936cef24072185694202a0508ca0ecadda5d6a48c2739ef4d0db0ba"
+    },
+    {
+      "id": "v1-p495-staggered-frieze-b",
+      "route": "/volume1/answers/2-3-4-6.html",
+      "fragment": "答案-4-返回习题",
+      "kind": "native-math",
+      "evidence": "Source figures/v1/p495-staggered-frieze.svg, p. 495. The six staggered rows after the reduction retain all 48 symbols and their offsets.",
+      "text_sha256": "8440ef9b2f88c7a6ddf530ea63f8beba38e332a6a3a873825ac1254b2a32226f"
     },
     {
       "id": "v1-p463-drawing-01",
@@ -13591,7 +13625,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v1/p463-drawing-01.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-3.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 463. The SVG is displayed in /volume1/answers/2-3.html#答案-1-返回习题."
     },
     {
       "id": "v1-p465-drawing-01",
@@ -13629,9 +13663,9 @@
       "id": "v1-p501-rover-iterations",
       "route": "/volume1/answers/2-5.html",
       "fragment": "答案-11-返回习题",
-      "kind": "svg",
-      "asset": "figures/v1/p501-rover-iterations.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/answers/2-5.html#答案-11-返回习题 (PDF p.501)."
+      "kind": "native-table",
+      "evidence": "Source figures/v1/p501-rover-iterations.svg, p. 501. The three ROVER positions and all nine iteration counts preserve the two steps of the boundary.",
+      "text_sha256": "dd77e15c62d8d62c54e0408dcec121754f567fb6dce5ef38d761f86c216eeb0f"
     },
     {
       "id": "v1-p012-reading-flow",
@@ -13711,7 +13745,7 @@
       "fragment": "有限和与积分的联系",
       "kind": "svg",
       "asset": "figures/v1/ch01-fig12.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-1-2-11-2.html#有限和与积分的联系 (PDF p.1)."
+      "evidence": "Source p. 105. The SVG is displayed in /volume1/sec-1-2-11-2.html#有限和与积分的联系."
     },
     {
       "id": "v1-ch01-fig06",
@@ -13764,10 +13798,10 @@
     {
       "id": "v1-ch01-fig16",
       "route": "/volume1/sec-1-3-2.html",
-      "fragment": "习题-22-31-答案",
-      "kind": "svg",
-      "asset": "figures/v1/ch01-fig16.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-1-3-2.html#习题-22-31-答案 (PDF p.147)."
+      "fragment": "习题-21-28",
+      "kind": "native-table",
+      "evidence": "Source figures/v1/ch01-fig16.svg, p. 147. A 7 by 7 magic square with all 49 original two-digit entries, each row and column totaling 175.",
+      "text_sha256": "3c08e5f772c3ea60924455ab7885cb0ccb09156378117ded1ef8ca054de65ed8"
     },
     {
       "id": "v1-ch01-fig17",
@@ -13789,9 +13823,9 @@
       "id": "v1-ch01-fig19",
       "route": "/volume1/sec-1-3-2.html",
       "fragment": "习题-23-37",
-      "kind": "svg",
-      "asset": "figures/v1/ch01-fig19.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-1-3-2.html#习题-23-37 (PDF p.148)."
+      "kind": "native-code",
+      "evidence": "Source figures/v1/ch01-fig19.svg, p. 148. The 19 printer lines keep the source plus signs, leading spaces and numbers 01 through 14.",
+      "text_sha256": "b3a753bf39554795c11fdcd31a340e349870e1207d39cf8c714cbeb3985c21bc"
     },
     {
       "id": "v1-ch01-fig20",
@@ -13821,9 +13855,9 @@
       "id": "v1-p170-eq-1-4-1-10",
       "route": "/volume1/sec-1-4-1.html",
       "fragment": "多重入口、多重出口与嵌套调用",
-      "kind": "svg",
-      "asset": "figures/v1/p170-eq-1-4-1-10.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-1-4-1.html#多重入口、多重出口与嵌套调用 (PDF p.170)."
+      "kind": "native-table",
+      "evidence": "Source figures/v1/p170-eq-1-4-1-10.svg, p. 170. Equation (10) keeps four program columns, the STJ saves, the calls and all three exit labels.",
+      "text_sha256": "2b61f7a66fbc6de09c12092555975cec42d44c13ae9a8c02428fe1687bca57fc"
     },
     {
       "id": "v1-ch01-fig22",
@@ -13837,9 +13871,9 @@
       "id": "v1-p193-drawing-01",
       "route": "/volume1/sec-1-4-4.html",
       "fragment": "多重缓冲区",
-      "kind": "svg",
-      "asset": "figures/v1/p193-drawing-01.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-1-4-4.html#多重缓冲区 (PDF p.193)."
+      "kind": "native-code",
+      "evidence": "Source figures/v1/p193-drawing-01.svg, p. 193. Two ASSIGN and RELEASE pairs alternate with five vertical ellipses.",
+      "text_sha256": "1e1bc7829f849351b1ddf464342de31286c1f6dffcd674bb5919374a453250ee"
     },
     {
       "id": "v1-ch01-fig23",
@@ -14095,7 +14129,7 @@
       "fragment": "_2-2-4-循环链表",
       "kind": "svg",
       "asset": "figures/v1/p234-eq-2-2-4-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-2-4.html#_2-2-4-循环链表 (PDF p.1)."
+      "evidence": "Source p. 234. The SVG is displayed in /volume1/sec-2-2-4.html#_2-2-4-循环链表."
     },
     {
       "id": "v1-p235-eq-2-2-4-4",
@@ -14135,7 +14169,7 @@
       "fragment": "_2-2-5-双链表",
       "kind": "svg",
       "asset": "figures/v1/p239-eq-2-2-5-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-2-5.html#_2-2-5-双链表 (PDF p.1)."
+      "evidence": "Source p. 239. The SVG is displayed in /volume1/sec-2-2-5.html#_2-2-5-双链表."
     },
     {
       "id": "v1-p239-eq-2-2-5-2",
@@ -14143,7 +14177,7 @@
       "fragment": "_2-2-5-双链表",
       "kind": "svg",
       "asset": "figures/v1/p239-eq-2-2-5-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-2-5.html#_2-2-5-双链表 (PDF p.1)."
+      "evidence": "Source p. 239. The SVG is displayed in /volume1/sec-2-2-5.html#_2-2-5-双链表."
     },
     {
       "id": "v1-ch02-fig11",
@@ -14205,9 +14239,9 @@
       "id": "v1-p258-eq-2-2-6-13",
       "route": "/volume1/sec-2-2-6.html",
       "fragment": "稀疏矩阵的主元步-算法-s",
-      "kind": "svg",
-      "asset": "figures/v1/p258-eq-2-2-6-13.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-2-6.html#稀疏矩阵的主元步-算法-s (PDF p.258)."
+      "kind": "native-math",
+      "evidence": "Source figures/v1/p258-eq-2-2-6-13.svg, p. 258. Equation (13) gives the before and after matrices, including 1/a, b/a, −c/a and d−bc/a. The introductory text identifies the pivot row and column.",
+      "text_sha256": "9f72408ac2d713a9c6f0f964bdb079a77281372f773950c6c1662276fcaa5daa"
     },
     {
       "id": "v1-p270-eq-2-3-1-1",
@@ -14319,7 +14353,7 @@
       "fragment": "森林与二叉树的自然对应",
       "kind": "svg",
       "asset": "figures/v1/p282-eq-2-3-2-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-2.html#森林与二叉树的自然对应 (PDF p.1)."
+      "evidence": "Source p. 282. The SVG is displayed in /volume1/sec-2-3-2.html#森林与二叉树的自然对应."
     },
     {
       "id": "v1-p282-eq-2-3-2-2",
@@ -14327,7 +14361,7 @@
       "fragment": "森林与二叉树的自然对应",
       "kind": "svg",
       "asset": "figures/v1/p282-eq-2-3-2-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-2.html#森林与二叉树的自然对应 (PDF p.1)."
+      "evidence": "Source p. 282. The SVG is displayed in /volume1/sec-2-3-2.html#森林与二叉树的自然对应."
     },
     {
       "id": "v1-p282-eq-2-3-2-3",
@@ -14335,7 +14369,7 @@
       "fragment": "森林与二叉树的自然对应",
       "kind": "svg",
       "asset": "figures/v1/p282-eq-2-3-2-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-2.html#森林与二叉树的自然对应 (PDF p.1)."
+      "evidence": "Source p. 282. The SVG is displayed in /volume1/sec-2-3-2.html#森林与二叉树的自然对应."
     },
     {
       "id": "v1-p283-eq-2-3-2-4",
@@ -14495,7 +14529,7 @@
       "fragment": "图与自由树的等价刻画",
       "kind": "svg",
       "asset": "figures/v1/ch02-fig29.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-4-1.html#图与自由树的等价刻画 (PDF p.1)."
+      "evidence": "Source p. 304. The SVG is displayed in /volume1/sec-2-3-4-1.html#图与自由树的等价刻画."
     },
     {
       "id": "v1-ch02-fig30",
@@ -14503,7 +14537,7 @@
       "fragment": "图与自由树的等价刻画",
       "kind": "svg",
       "asset": "figures/v1/ch02-fig30.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-4-1.html#图与自由树的等价刻画 (PDF p.1)."
+      "evidence": "Source p. 304. The SVG is displayed in /volume1/sec-2-3-4-1.html#图与自由树的等价刻画."
     },
     {
       "id": "v1-ch02-fig31",
@@ -14548,10 +14582,10 @@
     {
       "id": "v1-ch02-fig33",
       "route": "/volume1/sec-2-3-4-1.html",
-      "fragment": "习题-13-m24-答案",
+      "fragment": "习题-11-m27-答案",
       "kind": "svg",
       "asset": "figures/v1/ch02-fig33.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-4-1.html#习题-13-m24-答案 (PDF p.311)."
+      "evidence": "Source p. 311. The SVG is displayed in /volume1/sec-2-3-4-1.html#习题-11-m27-答案."
     },
     {
       "id": "v1-ch02-fig34",
@@ -14580,10 +14614,10 @@
     {
       "id": "v1-ch02-fig37",
       "route": "/volume1/sec-2-3-4-2.html",
-      "fragment": "习题-24-▶-xfe0e-m20-答案",
+      "fragment": "习题-21-hm38-答案",
       "kind": "svg",
       "asset": "figures/v1/ch02-fig37.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-4-2.html#习题-24-▶-xfe0e-m20-答案 (PDF p.317)."
+      "evidence": "Source p. 317. The SVG is displayed in /volume1/sec-2-3-4-2.html#习题-21-hm38-答案."
     },
     {
       "id": "v1-p319-eq-2-3-4-3-1",
@@ -14631,7 +14665,7 @@
       "fragment": "自由树与定向树的枚举",
       "kind": "svg",
       "asset": "figures/v1/p321-eq-2-3-4-4-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-4-4.html#自由树与定向树的枚举 (PDF p.1)."
+      "evidence": "Source p. 321. The SVG is displayed in /volume1/sec-2-3-4-4.html#自由树与定向树的枚举."
     },
     {
       "id": "v1-p322-eq-2-3-4-4-5",
@@ -14751,7 +14785,7 @@
       "fragment": "表结构及其计算机表示",
       "kind": "svg",
       "asset": "figures/v1/p339-eq-2-3-5-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-5.html#表结构及其计算机表示 (PDF p.1)."
+      "evidence": "Source p. 339. The SVG is displayed in /volume1/sec-2-3-5.html#表结构及其计算机表示."
     },
     {
       "id": "v1-p339-eq-2-3-5-3",
@@ -14759,7 +14793,7 @@
       "fragment": "表结构及其计算机表示",
       "kind": "svg",
       "asset": "figures/v1/p339-eq-2-3-5-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-5.html#表结构及其计算机表示 (PDF p.1)."
+      "evidence": "Source p. 339. The SVG is displayed in /volume1/sec-2-3-5.html#表结构及其计算机表示."
     },
     {
       "id": "v1-p339-eq-2-3-5-5",
@@ -14767,7 +14801,7 @@
       "fragment": "表结构及其计算机表示",
       "kind": "svg",
       "asset": "figures/v1/p339-eq-2-3-5-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3-5.html#表结构及其计算机表示 (PDF p.1)."
+      "evidence": "Source p. 339. The SVG is displayed in /volume1/sec-2-3-5.html#表结构及其计算机表示."
     },
     {
       "id": "v1-p340-eq-2-3-5-6",
@@ -14847,7 +14881,15 @@
       "fragment": "树的绘制约定与谱系术语",
       "kind": "svg",
       "asset": "figures/v1/ch02-fig18.svg",
-      "evidence": "Verified rendered SVG asset in /volume1/sec-2-3.html#树的绘制约定与谱系术语 (PDF p.264)."
+      "evidence": "Figure 18 on p. 264. Pedigree (a), 63 name labels. Both panels preserve the 124 source names and the original figure anchor."
+    },
+    {
+      "id": "v1-ch02-fig18-b",
+      "route": "/volume1/sec-2-3.html",
+      "fragment": "树的绘制约定与谱系术语",
+      "kind": "svg",
+      "asset": "figures/v1/ch02-fig18-b.svg",
+      "evidence": "Figure 18 on p. 264. Lineal chart (b), 61 name labels. Both panels preserve the 124 source names and the original figure anchor."
     },
     {
       "id": "v1-ch02-fig19",
@@ -15044,10 +15086,10 @@
     {
       "id": "v2-answer-fig-A-1",
       "route": "/volume2/answers/3-3-3.html",
-      "fragment": "答案-27-返回习题",
+      "fragment": "答案-26-返回习题",
       "kind": "svg",
       "asset": "figures/v2/answer-fig-A-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume2/answers/3-3-3.html#答案-27-返回习题 (PDF p.461)."
+      "evidence": "Source p. 461. The SVG is displayed in /volume2/answers/3-3-3.html#答案-26-返回习题."
     },
     {
       "id": "v2-answer-fig-A-2",
@@ -15060,10 +15102,10 @@
     {
       "id": "v2-answer-fig-A-3",
       "route": "/volume2/answers/3-3-3.html",
-      "fragment": "答案-27-返回习题",
+      "fragment": "答案-28-返回习题",
       "kind": "svg",
       "asset": "figures/v2/answer-fig-A-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume2/answers/3-3-3.html#答案-27-返回习题 (PDF p.461)."
+      "evidence": "Source p. 461. The SVG is displayed in /volume2/answers/3-3-3.html#答案-28-返回习题."
     },
     {
       "id": "v2-answer-fig-A-4",
@@ -15111,15 +15153,15 @@
       "fragment": "随机数的应用",
       "kind": "svg",
       "asset": "figures/v2/sec-3-1-aesthetic-patterns.svg",
-      "evidence": "Verified rendered SVG asset in /volume2/sec-3-1.html#随机数的应用 (PDF p.1)."
+      "evidence": "Source p. 12. The SVG is displayed in /volume2/sec-3-1.html#随机数的应用."
     },
     {
       "id": "v2-p035-fig-3-1",
       "route": "/volume2/sec-3-2-2.html",
       "fragment": "随机二进制位序列与一般多步递推",
-      "kind": "svg",
-      "asset": "figures/v2/p035-fig-3-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume2/sec-3-2-2.html#随机二进制位序列与一般多步递推 (PDF p.35)."
+      "kind": "native-pre",
+      "evidence": "Source figures/v2/p035-fig-3-1.svg, p. 35. All 16 four-bit words are set on separate lines, beginning and ending with 1011.",
+      "text_sha256": "64064355a4965215604caca42f9b3d07014546080aabd2e1e76b8a27255fcf95"
     },
     {
       "id": "v2-p047-fig-3-2",
@@ -15504,7 +15546,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-1-1a-root-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-1.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 518. The SVG is displayed in /volume3/answers/5-3-1.html#答案-1-返回习题."
     },
     {
       "id": "v3-ans-5-3-1-1a-options-tree",
@@ -15512,7 +15554,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-1-1a-options-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-1.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 518. The SVG is displayed in /volume3/answers/5-3-1.html#答案-1-返回习题."
     },
     {
       "id": "v3-ans-5-3-1-1a-b-tree",
@@ -15520,7 +15562,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-1-1a-b-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-1.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 518. The SVG is displayed in /volume3/answers/5-3-1.html#答案-1-返回习题."
     },
     {
       "id": "v3-ans-5-3-1-1b-tree",
@@ -15528,7 +15570,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-1-1b-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-1.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 518. The SVG is displayed in /volume3/answers/5-3-1.html#答案-1-返回习题."
     },
     {
       "id": "v3-ans-5-3-1-5-tree",
@@ -15541,10 +15583,10 @@
     {
       "id": "v3-v3-fig-a-1",
       "route": "/volume3/answers/5-3-1.html",
-      "fragment": "答案-8-返回习题",
+      "fragment": "答案-7-返回习题",
       "kind": "svg",
       "asset": "figures/v3/v3-fig-a-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-1.html#答案-8-返回习题 (PDF p.520)."
+      "evidence": "Source p. 520. The SVG is displayed in /volume3/answers/5-3-1.html#答案-7-返回习题."
     },
     {
       "id": "v3-v3-fig-a-2-main",
@@ -15624,7 +15666,7 @@
       "fragment": "答案-8-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-2-8-9-patterns.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-2.html#答案-8-返回习题 (PDF p.1)."
+      "evidence": "Source p. 523. The SVG is displayed in /volume3/answers/5-3-2.html#答案-8-返回习题."
     },
     {
       "id": "v3-ans-5-3-2-8-tree",
@@ -15632,7 +15674,7 @@
       "fragment": "答案-8-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-2-8-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-2.html#答案-8-返回习题 (PDF p.1)."
+      "evidence": "Source p. 523. The SVG is displayed in /volume3/answers/5-3-2.html#答案-8-返回习题."
     },
     {
       "id": "v3-ans-5-3-2-9-tree",
@@ -15640,7 +15682,7 @@
       "fragment": "答案-9-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-2-9-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-2.html#答案-9-返回习题 (PDF p.1)."
+      "evidence": "Source p. 523. The SVG is displayed in /volume3/answers/5-3-2.html#答案-9-返回习题."
     },
     {
       "id": "v3-ans-5-3-2-10-tree",
@@ -15648,7 +15690,7 @@
       "fragment": "答案-10-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-2-10-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-2.html#答案-10-返回习题 (PDF p.1)."
+      "evidence": "Source p. 523. The SVG is displayed in /volume3/answers/5-3-2.html#答案-10-返回习题."
     },
     {
       "id": "v3-ans-5-3-3-9-tree",
@@ -15680,7 +15722,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-4-1-odd-even-3-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-4.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 529. The SVG is displayed in /volume3/answers/5-3-4.html#答案-1-返回习题."
     },
     {
       "id": "v3-ans-5-3-4-2-pratt-8",
@@ -15688,7 +15730,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-3-4-2-pratt-8.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-3-4.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 529. The SVG is displayed in /volume3/answers/5-3-4.html#答案-2-返回习题."
     },
     {
       "id": "v3-ans-5-3-4-6-two-posets",
@@ -15728,7 +15770,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-4-1-2-replacement-path.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-4-1.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 538. The SVG is displayed in /volume3/answers/5-4-1.html#答案-2-返回习题."
     },
     {
       "id": "v3-ans-5-4-2-1-five-tape-runs",
@@ -15736,7 +15778,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-4-2-1-five-tape-runs.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-4-2.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 540. The SVG is displayed in /volume3/answers/5-4-2.html#答案-1-返回习题."
     },
     {
       "id": "v3-ans-5-4-4-5-reversed-run-order",
@@ -15744,7 +15786,7 @@
       "fragment": "答案-5-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-4-4-5-reversed-run-order.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-4-4.html#答案-5-返回习题 (PDF p.1)."
+      "evidence": "Source p. 545. The SVG is displayed in /volume3/answers/5-4-4.html#答案-5-返回习题."
     },
     {
       "id": "v3-ans-5-4-4-7-34-leaf-merge",
@@ -15792,7 +15834,7 @@
       "fragment": "答案-5-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-4-7-5-radix-tape-tree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-4-7.html#答案-5-返回习题 (PDF p.1)."
+      "evidence": "Source p. 552. The SVG is displayed in /volume3/answers/5-4-7.html#答案-5-返回习题."
     },
     {
       "id": "v3-ans-5-4-8-5-elevator-stops",
@@ -15808,7 +15850,7 @@
       "fragment": "答案-6-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-4-9-6-tree-even.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-4-9.html#答案-6-返回习题 (PDF p.1)."
+      "evidence": "Source p. 554. The SVG is displayed in /volume3/answers/5-4-9.html#答案-6-返回习题."
     },
     {
       "id": "v3-ans-5-4-9-6-tree-odd",
@@ -15816,7 +15858,7 @@
       "fragment": "答案-6-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-5-4-9-6-tree-odd.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/5-4-9.html#答案-6-返回习题 (PDF p.1)."
+      "evidence": "Source p. 554. The SVG is displayed in /volume3/answers/5-4-9.html#答案-6-返回习题."
     },
     {
       "id": "v3-ans-6-2-1-12-redundant-search-nodes",
@@ -15920,7 +15962,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-6-2-4-1-btree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/6-2-4.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 573. The SVG is displayed in /volume3/answers/6-2-4.html#答案-1-返回习题."
     },
     {
       "id": "v3-ans-6-2-4-2-btree",
@@ -15928,7 +15970,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v3/ans-6-2-4-2-btree.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/answers/6-2-4.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 573. The SVG is displayed in /volume3/answers/6-2-4.html#答案-2-返回习题."
     },
     {
       "id": "v3-ans-6-3-5-frequency-forest",
@@ -16737,7 +16779,7 @@
       "fragment": "_5-3-3-比较次数最少的选择",
       "kind": "svg",
       "asset": "figures/v3/fig-5-39.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-3-3.html#_5-3-3-比较次数最少的选择 (PDF p.1)."
+      "evidence": "Source p. 167. The SVG is displayed in /volume3/sec-5-3-3.html#_5-3-3-比较次数最少的选择."
     },
     {
       "id": "v3-fig-5-40",
@@ -16953,7 +16995,7 @@
       "fragment": "最短时间的网络",
       "kind": "svg",
       "asset": "figures/v3/network-figure51-n9-source.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-3-4.html#最短时间的网络 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is followed by a typeset caption stating n = 9, 25 modules and delay 7."
     },
     {
       "id": "v3-network-figure51-n10-source",
@@ -16961,7 +17003,7 @@
       "fragment": "最短时间的网络",
       "kind": "svg",
       "asset": "figures/v3/network-figure51-n10-source.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-3-4.html#最短时间的网络 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is followed by a typeset caption stating n = 10, 31 modules and delay 7."
     },
     {
       "id": "v3-network-figure51-n11-source",
@@ -16969,7 +17011,7 @@
       "fragment": "最短时间的网络",
       "kind": "svg",
       "asset": "figures/v3/network-figure51-n11-source.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-3-4.html#最短时间的网络 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is followed by a typeset caption stating n = 11, 35 modules and delay 8."
     },
     {
       "id": "v3-network-figure51-n12-source",
@@ -16977,7 +17019,7 @@
       "fragment": "最短时间的网络",
       "kind": "svg",
       "asset": "figures/v3/network-figure51-n12-source.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-3-4.html#最短时间的网络 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is followed by a typeset caption stating n = 12, 40 modules and delay 8."
     },
     {
       "id": "v3-network-figure51-n16-source",
@@ -16985,7 +17027,7 @@
       "fragment": "最短时间的网络",
       "kind": "svg",
       "asset": "figures/v3/network-figure51-n16-source.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-3-4.html#最短时间的网络 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is followed by a typeset caption stating n = 16, 61 modules and delay 9."
     },
     {
       "id": "v3-network-figure52",
@@ -17094,10 +17136,10 @@
     {
       "id": "v3-network-figure60-source",
       "route": "/volume3/sec-5-3-4.html",
-      "fragment": "习题-51-▶-xfe0e-m25-答案",
+      "fragment": "习题-52-▶-xfe0e-32-答案",
       "kind": "svg",
       "asset": "figures/v3/network-figure60-source.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-3-4.html#习题-51-▶-xfe0e-m25-答案 (PDF p.195)."
+      "evidence": "Source p. 195. The SVG is displayed in /volume3/sec-5-3-4.html#习题-52-▶-xfe0e-32-答案."
     },
     {
       "id": "v3-network-exercise53",
@@ -17369,7 +17411,7 @@
       "fragment": "磁带如何工作",
       "kind": "svg",
       "asset": "figures/v3/tape-figure79.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-5-4-6.html#磁带如何工作 (PDF p.1)."
+      "evidence": "Source p. 256. The SVG is displayed in /volume3/sec-5-4-6.html#磁带如何工作."
     },
     {
       "id": "v3-tape-figure80",
@@ -18065,9 +18107,9 @@
       "id": "v3-fig-6-41",
       "route": "/volume3/sec-6-4.html",
       "fragment": "程序-c-拉链散列表的查找与插入",
-      "kind": "svg",
-      "asset": "figures/v3/fig-6-41.svg",
-      "evidence": "Verified rendered SVG asset in /volume3/sec-6-4.html#程序-c-拉链散列表的查找与插入 (PDF p.418)."
+      "kind": "native-table",
+      "evidence": "Source figures/v3/fig-6-41.svg, p. 418. Figure 41 retains slots 0 through 8 in order, including the empty cells at 3 and 4 and all seven keys.",
+      "text_sha256": "50d49f4ad9e4724b593c1353d70291083b33c612bbe37afdee729fd351123161"
     },
     {
       "id": "v3-eq-6-4-21",
@@ -18395,7 +18437,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/answer-7-1-4-1-all-two-variable-bdds.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-1-4.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 534. The SVG is displayed in /volume4a/answers/7-1-4.html#答案-1-返回习题."
     },
     {
       "id": "v4a-answer-7-1-4-2-combined-bdds",
@@ -18955,7 +18997,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans-hexagram-21.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-1-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans2-base-position-1",
@@ -18963,7 +19005,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans2-base-position-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-2-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans2-base-position-2",
@@ -18971,7 +19013,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans2-base-position-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-2-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans2-base-position-3",
@@ -18979,7 +19021,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans2-base-position-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-2-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans2-hexagram34-overlay",
@@ -18987,7 +19029,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans2-hexagram34-overlay.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-2-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans-hexagram-1",
@@ -18995,7 +19037,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans-hexagram-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-2-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans-hexagram-9",
@@ -19003,7 +19045,7 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans-hexagram-9.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-2-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans-hexagram-41",
@@ -19011,15 +19053,15 @@
       "fragment": "答案-2-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans-hexagram-41.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-2-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-2-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans3-millionth-prosody",
       "route": "/volume4a/answers/7-2-1-7.html",
       "fragment": "答案-3-返回习题",
-      "kind": "svg",
-      "asset": "figures/v4a/7-2-1-7-ans3-millionth-prosody.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-3-返回习题 (PDF p.1)."
+      "kind": "native-math",
+      "evidence": "Source figures/v4a/7-2-1-7-ans3-millionth-prosody.svg, p. 695. The 23 short and long marks reproduce the sequence in the original figure, followed by a period.",
+      "text_sha256": "cd8f20c83691d5aac48cd268a36db1e044dc07771adf5f6d28d50791158a6971"
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-1",
@@ -19027,7 +19069,7 @@
       "fragment": "答案-4-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans4-hebrew-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-4-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-4-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-2",
@@ -19035,7 +19077,7 @@
       "fragment": "答案-4-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans4-hebrew-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-4-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-4-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-3",
@@ -19043,7 +19085,7 @@
       "fragment": "答案-4-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans4-hebrew-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-4-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-4-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-4",
@@ -19051,7 +19093,7 @@
       "fragment": "答案-4-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans4-hebrew-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-4-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-4-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-5",
@@ -19059,7 +19101,7 @@
       "fragment": "答案-4-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans4-hebrew-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-4-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-4-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans4-hebrew-6",
@@ -19067,7 +19109,7 @@
       "fragment": "答案-4-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans4-hebrew-6.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-4-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-4-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans5-musical-notes-1",
@@ -19075,7 +19117,7 @@
       "fragment": "答案-5-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans5-musical-notes-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-5-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-5-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans5-musical-notes-2",
@@ -19083,7 +19125,7 @@
       "fragment": "答案-5-返回习题",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-ans5-musical-notes-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/answers/7-2-1-7.html#答案-5-返回习题 (PDF p.1)."
+      "evidence": "Source p. 695. The SVG is displayed in /volume4a/answers/7-2-1-7.html#答案-5-返回习题."
     },
     {
       "id": "v4a-7-2-1-7-ans9-historical-arabic-digits",
@@ -20849,10 +20891,10 @@
     {
       "id": "v4a-7-2-1-2-figure-43",
       "route": "/volume4a/sec-7-2-1-2.html",
-      "fragment": "习题-62-▶-xfe0e-m23-答案",
+      "fragment": "习题-60-▶-xfe0e-21-答案",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-2-figure-43.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/sec-7-2-1-2.html#习题-62-▶-xfe0e-m23-答案 (PDF p.305)."
+      "evidence": "Source p. 305. The SVG is displayed in /volume4a/sec-7-2-1-2.html#习题-60-▶-xfe0e-21-答案."
     },
     {
       "id": "v4a-7-2-1-2-figure-44",
@@ -21108,7 +21150,7 @@
       "fragment": "_7-2-1-4-生成所有分划",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-4-urns-labelled-nine.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/sec-7-2-1-4.html#_7-2-1-4-生成所有分划 (PDF p.1)."
+      "evidence": "Source p. 338. The SVG is displayed in /volume4a/sec-7-2-1-4.html#_7-2-1-4-生成所有分划."
     },
     {
       "id": "v4a-7-2-1-4-urns-labelled-six",
@@ -21116,7 +21158,7 @@
       "fragment": "_7-2-1-4-生成所有分划",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-4-urns-labelled-six.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/sec-7-2-1-4.html#_7-2-1-4-生成所有分划 (PDF p.1)."
+      "evidence": "Source p. 338. The SVG is displayed in /volume4a/sec-7-2-1-4.html#_7-2-1-4-生成所有分划."
     },
     {
       "id": "v4a-7-2-1-4-urns-equivalent-right",
@@ -21276,7 +21318,7 @@
       "fragment": "_7-2-1-6-生成所有树",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-6-eq1-parenthesis-pairs.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/sec-7-2-1-6.html#_7-2-1-6-生成所有树 (PDF p.1)."
+      "evidence": "Source p. 381. The SVG is displayed in /volume4a/sec-7-2-1-6.html#_7-2-1-6-生成所有树."
     },
     {
       "id": "v4a-7-2-1-6-eq2-labeled-forest",
@@ -21284,7 +21326,7 @@
       "fragment": "_7-2-1-6-生成所有树",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-6-eq2-labeled-forest.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/sec-7-2-1-6.html#_7-2-1-6-生成所有树 (PDF p.1)."
+      "evidence": "Source p. 381. The SVG is displayed in /volume4a/sec-7-2-1-6.html#_7-2-1-6-生成所有树."
     },
     {
       "id": "v4a-7-2-1-6-eq3-worm-walk",
@@ -21292,7 +21334,7 @@
       "fragment": "_7-2-1-6-生成所有树",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-6-eq3-worm-walk.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/sec-7-2-1-6.html#_7-2-1-6-生成所有树 (PDF p.1)."
+      "evidence": "Source p. 381. The SVG is displayed in /volume4a/sec-7-2-1-6.html#_7-2-1-6-生成所有树."
     },
     {
       "id": "v4a-7-2-1-6-eq4-binary-tree",
@@ -22660,7 +22702,7 @@
       "fragment": "_7-2-1-7-历史与扩展文献",
       "kind": "svg",
       "asset": "figures/v4a/7-2-1-7-eq1-king-wen-hexagrams.svg",
-      "evidence": "Verified rendered SVG asset in /volume4a/sec-7-2-1-7.html#_7-2-1-7-历史与扩展文献 (PDF p.1)."
+      "evidence": "Source p. 419. The SVG is displayed in /volume4a/sec-7-2-1-7.html#_7-2-1-7-历史与扩展文献."
     },
     {
       "id": "v4a-7-2-1-7-kircher-four-meters",
@@ -23046,18 +23088,18 @@
     {
       "id": "v4b-xc-first-a55a",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-54-返回习题",
+      "fragment": "答案-55-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/xc-first-a55a.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-54-返回习题 (PDF p.447)."
+      "evidence": "Source p. 447. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-55-返回习题."
     },
     {
       "id": "v4b-xc-first-a55b",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-54-返回习题",
+      "fragment": "答案-55-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/xc-first-a55b.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-54-返回习题 (PDF p.447)."
+      "evidence": "Source p. 447. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-55-返回习题."
     },
     {
       "id": "v4b-xc-first-a56",
@@ -24168,10 +24210,10 @@
     {
       "id": "v4b-dlx-polyform-a289large",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-292-返回习题",
+      "fragment": "答案-289-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-a289large.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-292-返回习题 (PDF p.512)."
+      "evidence": "Source p. 512. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-289-返回习题."
     },
     {
       "id": "v4b-dlx-polyform-a293",
@@ -26064,194 +26106,194 @@
     {
       "id": "v4b-dlx-logic-figA51",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA51.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA52",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA52.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA53",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA53.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA54",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA54.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA55",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA55.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA56",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA56.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA57",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA57.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA58",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA58.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA59",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA59.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA510",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA510.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA511",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA511.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA512",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA512.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA513",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA513.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA514",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA514.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA515",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA515.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA516",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA516.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA517",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA517.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA518",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA518.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA519",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA519.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA520",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA520.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA521",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA521.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA522",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA522.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA523",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA523.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-figA524",
       "route": "/volume4b/answers/7-2-2-1.html",
-      "fragment": "答案-426-返回习题",
+      "fragment": "答案-424-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-figA524.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-1.html#答案-426-返回习题 (PDF p.561)."
+      "evidence": "Source p. 561. The SVG is displayed in /volume4b/answers/7-2-2-1.html#答案-424-返回习题."
     },
     {
       "id": "v4b-dlx-logic-a426",
@@ -26872,10 +26914,10 @@
     {
       "id": "v4b-satqa-a78fig",
       "route": "/volume4b/answers/7-2-2-2.html",
-      "fragment": "答案-82-返回习题",
+      "fragment": "答案-78-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/satqa-a78fig.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-2.html#答案-82-返回习题 (PDF p.585)."
+      "evidence": "Source p. 585. The SVG is displayed in /volume4b/answers/7-2-2-2.html#答案-78-返回习题."
     },
     {
       "id": "v4b-satqa-a82trans",
@@ -27224,10 +27266,10 @@
     {
       "id": "v4b-satqa-figA12",
       "route": "/volume4b/answers/7-2-2-2.html",
-      "fragment": "答案-513-返回习题",
+      "fragment": "答案-512-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/satqa-figA12.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/7-2-2-2.html#答案-513-返回习题 (PDF p.671)."
+      "evidence": "Source p. 671. The SVG is displayed in /volume4b/answers/7-2-2-2.html#答案-512-返回习题."
     },
     {
       "id": "v4b-backtrack-ans-60",
@@ -27275,7 +27317,7 @@
       "fragment": "答案-1-返回习题",
       "kind": "svg",
       "asset": "figures/v4b/mpr-ans-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/answers/mpr.html#答案-1-返回习题 (PDF p.1)."
+      "evidence": "Source p. 390. The SVG is displayed in /volume4b/answers/mpr.html#答案-1-返回习题."
     },
     {
       "id": "v4b-mpr-ans-3",
@@ -27482,9 +27524,9 @@
       "id": "v4b-dlx-word-71",
       "route": "/volume4b/sec-7-2-2-1.html",
       "fragment": "由颜色控制的覆盖",
-      "kind": "svg",
-      "asset": "figures/v4b/dlx-word-71.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#由颜色控制的覆盖 (PDF p.107)."
+      "kind": "native-pre",
+      "evidence": "Source figures/v4b/dlx-word-71.svg, p. 107. Figure 71 retains all 225 letters in their 15 rows and 15 columns, with the same 27 names listed above.",
+      "text_sha256": "86b8203f714c59cabf227bcfa8f1766fe8826f0804b37426e2791c70d5d8c370"
     },
     {
       "id": "v4b-dlx-word-72",
@@ -27569,82 +27611,82 @@
     {
       "id": "v4b-dlx-tree72",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "算法-x-的分析",
       "kind": "svg",
       "asset": "figures/v4b/dlx-tree72.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.118)."
+      "evidence": "Source p. 118. The SVG is displayed in /volume4b/sec-7-2-2-1.html#算法-x-的分析."
     },
     {
       "id": "v4b-dlx-73",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "算法-x-的分析",
       "kind": "svg",
       "asset": "figures/v4b/dlx-73.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.119)."
+      "evidence": "Source p. 119. The SVG is displayed in /volume4b/sec-7-2-2-1.html#算法-x-的分析."
     },
     {
       "id": "v4b-dlx-79",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "算法-x-的分析",
       "kind": "svg",
       "asset": "figures/v4b/dlx-79.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.120)."
+      "evidence": "Source p. 120. The SVG is displayed in /volume4b/sec-7-2-2-1.html#算法-x-的分析."
     },
     {
       "id": "v4b-dlx-81",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "算法-x-的分析",
       "kind": "svg",
       "asset": "figures/v4b/dlx-81.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.120)."
+      "evidence": "Source p. 120. The SVG is displayed in /volume4b/sec-7-2-2-1.html#算法-x-的分析."
     },
     {
       "id": "v4b-dlx-89",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "匹配问题的分析",
       "kind": "svg",
       "asset": "figures/v4b/dlx-89.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.123)."
+      "evidence": "Source p. 123. The SVG is displayed in /volume4b/sec-7-2-2-1.html#匹配问题的分析."
     },
     {
       "id": "v4b-dlx-91",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "使查找保持适当的焦点",
       "kind": "svg",
       "asset": "figures/v4b/dlx-91.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.124)."
+      "evidence": "Source p. 124. The SVG is displayed in /volume4b/sec-7-2-2-1.html#使查找保持适当的焦点."
     },
     {
       "id": "v4b-dlx-93",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "使查找保持适当的焦点",
       "kind": "svg",
       "asset": "figures/v4b/dlx-93.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.124)."
+      "evidence": "Source p. 124. The SVG is displayed in /volume4b/sec-7-2-2-1.html#使查找保持适当的焦点."
     },
     {
       "id": "v4b-dlx-94",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "使查找保持适当的焦点",
       "kind": "svg",
       "asset": "figures/v4b/dlx-94.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.124)."
+      "evidence": "Source p. 124. The SVG is displayed in /volume4b/sec-7-2-2-1.html#使查找保持适当的焦点."
     },
     {
       "id": "v4b-dlx-96",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "使查找保持适当的焦点",
       "kind": "svg",
       "asset": "figures/v4b/dlx-96.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.125)."
+      "evidence": "Source p. 125. The SVG is displayed in /volume4b/sec-7-2-2-1.html#使查找保持适当的焦点."
     },
     {
       "id": "v4b-dlx-fig73",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "引入重数",
+      "fragment": "使查找保持适当的焦点",
       "kind": "svg",
       "asset": "figures/v4b/dlx-fig73.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#引入重数 (PDF p.126)."
+      "evidence": "Source p. 126. The SVG is displayed in /volume4b/sec-7-2-2-1.html#使查找保持适当的焦点."
     },
     {
       "id": "v4b-dlx-100",
@@ -27721,26 +27763,26 @@
     {
       "id": "v4b-dlx-120",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "最小代价解",
+      "fragment": "同-zdd-共舞",
       "kind": "svg",
       "asset": "figures/v4b/dlx-120.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#最小代价解 (PDF p.139)."
+      "evidence": "Source p. 139. The SVG is displayed in /volume4b/sec-7-2-2-1.html#同-zdd-共舞."
     },
     {
       "id": "v4b-dlx-123",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "最小代价解",
+      "fragment": "同-zdd-共舞",
       "kind": "svg",
       "asset": "figures/v4b/dlx-123.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#最小代价解 (PDF p.141)."
+      "evidence": "Source p. 141. The SVG is displayed in /volume4b/sec-7-2-2-1.html#同-zdd-共舞."
     },
     {
       "id": "v4b-dlx-zdd-legend",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "最小代价解",
+      "fragment": "同-zdd-共舞",
       "kind": "svg",
       "asset": "figures/v4b/dlx-zdd-legend.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#最小代价解 (PDF p.141)."
+      "evidence": "Source p. 141. The SVG is displayed in /volume4b/sec-7-2-2-1.html#同-zdd-共舞."
     },
     {
       "id": "v4b-dlx-ex22",
@@ -28514,354 +28556,354 @@
     {
       "id": "v4b-dlx-polyform-g75-1-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-1-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-1-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-1-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-1-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-1-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-1-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-1-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-1-5",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-1-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-2-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-2-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-2-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-2-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-2-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-2-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-2-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-2-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-3-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-3-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-3-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-3-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-3-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-3-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-4-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-4-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-4-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-4-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-4-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-4-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-4-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-4-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-5-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-5-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-5-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-5-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-5-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-5-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-5-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-5-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-5-5",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-5-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-6-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-6-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-6-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-6-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-6-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-6-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-6-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-6-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-6-5",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-6-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-7-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-7-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-7-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-7-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-7-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-7-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-7-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-7-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-7-5",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-7-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-7-6",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-7-6.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-8-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-8-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-8-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-8-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-8-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-8-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-8-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-8-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-8-5",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-8-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-8-6",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-8-6.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-9-1",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-9-1.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-9-2",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-9-2.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-9-3",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-9-3.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-9-4",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-9-4.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-9-5",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-9-5.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-polyform-g75-9-6",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-333-22-答案",
+      "fragment": "图-75-多立方块骨牌",
       "kind": "svg",
       "asset": "figures/v4b/dlx-polyform-g75-9-6.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-333-22-答案 (PDF p.185)."
+      "evidence": "Source p. 185. The SVG is displayed in /volume4b/sec-7-2-2-1.html#图-75-多立方块骨牌."
     },
     {
       "id": "v4b-dlx-solid-q334w",
@@ -29773,15 +29815,15 @@
       "fragment": "习题-426-▶-xfe0e-31-答案",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-q426i.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-426-▶-xfe0e-31-答案 (PDF p.200)."
+      "evidence": "Source p. 200 (printed p. 180). Diagram (i) belongs to exercise 426."
     },
     {
       "id": "v4b-dlx-logic-q426ii",
       "route": "/volume4b/sec-7-2-2-1.html",
-      "fragment": "习题-426-▶-xfe0e-31-答案",
+      "fragment": "习题-427-▶-xfe0e-25-答案",
       "kind": "svg",
       "asset": "figures/v4b/dlx-logic-q426ii.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-1.html#习题-426-▶-xfe0e-31-答案 (PDF p.200)."
+      "evidence": "Source p. 200 (printed p. 180). Diagram (ii) belongs to exercise 427."
     },
     {
       "id": "v4b-dlx-logic-q429a1",
@@ -30106,18 +30148,18 @@
     {
       "id": "v4b-sat-dependency68",
       "route": "/volume4b/sec-7-2-2-2.html",
-      "fragment": "由单位子句强制的走法",
+      "fragment": "用前瞻加速",
       "kind": "svg",
       "asset": "figures/v4b/sat-dependency68.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-2.html#由单位子句强制的走法 (PDF p.245)."
+      "evidence": "Source p. 245. The SVG is displayed in /volume4b/sec-7-2-2-2.html#用前瞻加速."
     },
     {
       "id": "v4b-sat-forest69",
       "route": "/volume4b/sec-7-2-2-2.html",
-      "fragment": "由单位子句强制的走法",
+      "fragment": "用前瞻加速",
       "kind": "svg",
       "asset": "figures/v4b/sat-forest69.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-2.html#由单位子句强制的走法 (PDF p.246)."
+      "evidence": "Source p. 246. The SVG is displayed in /volume4b/sec-7-2-2-2.html#用前瞻加速."
     },
     {
       "id": "v4b-sat-fig83",
@@ -30210,18 +30252,18 @@
     {
       "id": "v4b-sat-fig93",
       "route": "/volume4b/sec-7-2-2-2.html",
-      "fragment": "不可满足性证书",
+      "fragment": "清除无益的子句",
       "kind": "svg",
       "asset": "figures/v4b/sat-fig93.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-2.html#不可满足性证书 (PDF p.277)."
+      "evidence": "Source p. 277. The SVG is displayed in /volume4b/sec-7-2-2-2.html#清除无益的子句."
     },
     {
       "id": "v4b-sat-activity59",
       "route": "/volume4b/sec-7-2-2-2.html",
-      "fragment": "不可满足性证书",
+      "fragment": "清除无益的子句",
       "kind": "svg",
       "asset": "figures/v4b/sat-activity59.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-2.html#不可满足性证书 (PDF p.278)."
+      "evidence": "Source p. 278. The SVG is displayed in /volume4b/sec-7-2-2-2.html#清除无益的子句."
     },
     {
       "id": "v4b-sat-heap136",
@@ -30242,26 +30284,26 @@
     {
       "id": "v4b-sat-resample150",
       "route": "/volume4b/sec-7-2-2-2.html",
-      "fragment": "迹的运算",
+      "fragment": "迹与局部引理",
       "kind": "svg",
       "asset": "figures/v4b/sat-resample150.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-2.html#迹的运算 (PDF p.292)."
+      "evidence": "Source p. 292. The SVG is displayed in /volume4b/sec-7-2-2-2.html#迹与局部引理."
     },
     {
       "id": "v4b-sat-resample-symbol",
       "route": "/volume4b/sec-7-2-2-2.html",
-      "fragment": "迹的运算",
+      "fragment": "迹与局部引理",
       "kind": "svg",
       "asset": "figures/v4b/sat-resample-symbol.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-2.html#迹的运算 (PDF p.292)."
+      "evidence": "Source p. 292. The SVG is displayed in /volume4b/sec-7-2-2-2.html#迹与局部引理."
     },
     {
       "id": "v4b-sat-fig94",
       "route": "/volume4b/sec-7-2-2-2.html",
-      "fragment": "迹的运算",
+      "fragment": "消息传递",
       "kind": "svg",
       "asset": "figures/v4b/sat-fig94.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2-2.html#迹的运算 (PDF p.295)."
+      "evidence": "Source p. 295. The SVG is displayed in /volume4b/sec-7-2-2-2.html#消息传递."
     },
     {
       "id": "v4b-sat-map187",
@@ -30716,18 +30758,18 @@
     {
       "id": "v4b-king-path",
       "route": "/volume4b/sec-7-2-2.html",
-      "fragment": "运行时间的估计",
+      "fragment": "估计解的个数",
       "kind": "svg",
       "asset": "figures/v4b/king-path.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2.html#运行时间的估计 (PDF p.70)."
+      "evidence": "Source p. 70. The SVG is displayed in /volume4b/sec-7-2-2.html#估计解的个数."
     },
     {
       "id": "v4b-fig-070",
       "route": "/volume4b/sec-7-2-2.html",
-      "fragment": "运行时间的估计",
+      "fragment": "估计解的个数",
       "kind": "svg",
       "asset": "figures/v4b/fig-070.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2.html#运行时间的估计 (PDF p.71)."
+      "evidence": "Source p. 71. The SVG is displayed in /volume4b/sec-7-2-2.html#估计解的个数."
     },
     {
       "id": "v4b-insanity-cubes",
@@ -30772,10 +30814,10 @@
     {
       "id": "v4b-backtrack-ex-67",
       "route": "/volume4b/sec-7-2-2.html",
-      "fragment": "习题-66-▶-xfe0e-23-答案",
+      "fragment": "习题-67-▶-xfe0e-26-答案",
       "kind": "svg",
       "asset": "figures/v4b/backtrack-ex-67.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-7-2-2.html#习题-66-▶-xfe0e-23-答案 (PDF p.80)."
+      "evidence": "Source p. 80. The SVG is displayed in /volume4b/sec-7-2-2.html#习题-67-▶-xfe0e-26-答案."
     },
     {
       "id": "v4b-backtrack-ex-68",
@@ -30983,7 +31025,7 @@
       "fragment": "h",
       "kind": "svg",
       "asset": "figures/v4b/index-spelling-1433.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-index.html#h (PDF p.734)."
+      "evidence": "Source p. 709. The SVG is displayed in /volume4b/sec-index.html#h."
     },
     {
       "id": "v4b-index-spelling-1671",
@@ -30991,7 +31033,7 @@
       "fragment": "j",
       "kind": "svg",
       "asset": "figures/v4b/index-spelling-1671.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-index.html#j (PDF p.734)."
+      "evidence": "Source p. 711. The SVG is displayed in /volume4b/sec-index.html#j."
     },
     {
       "id": "v4b-index-spelling-2983",
@@ -30999,15 +31041,15 @@
       "fragment": "s",
       "kind": "svg",
       "asset": "figures/v4b/index-spelling-2983.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-index.html#s (PDF p.734)."
+      "evidence": "Source p. 725. The SVG is displayed in /volume4b/sec-index.html#s."
     },
     {
       "id": "v4b-fig-p",
       "route": "/volume4b/sec-mpr.html",
-      "fragment": "不等式",
+      "fragment": "鞅",
       "kind": "svg",
       "asset": "figures/v4b/fig-p.svg",
-      "evidence": "Verified rendered SVG asset in /volume4b/sec-mpr.html#不等式 (PDF p.27)."
+      "evidence": "Source p. 27. The SVG is displayed in /volume4b/sec-mpr.html#鞅."
     },
     {
       "id": "v4b-mpr-ex-1",

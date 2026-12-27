@@ -7,8 +7,8 @@
     --surface: #f6f8fa;
     --surface-mid: #d0d7de;
     --stroke-mid: #8c959f;
-    --tint-1: #ffffe5;
-    --tint-2: #f2f2ff;
+    --tint-1: #fff0be;
+    --tint-2: #dce4fc;
     --accent-1: #ff0000;
   }
   @media (prefers-color-scheme: dark) {
@@ -19,9 +19,9 @@
     --surface: #21262d;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
-    --tint-1: hsla(60, 80%, 56%, 0.26);
-    --tint-2: hsla(240, 80%, 56%, 0.26);
-    --accent-1: #fa4c4c;
+    --tint-1: #645925;
+    --tint-2: #324876;
+    --accent-1: #ff9898;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }

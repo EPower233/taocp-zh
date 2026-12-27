@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 200" width="680" height="184" role="img" aria-label="图 38 不使用辅助栈空间的标记算法 E">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 200" width="740" height="200" role="img" aria-label="图 38 不使用辅助栈空间的标记算法 E">
   <style>
     :root {
       --ink: #1e293b;
@@ -67,13 +67,13 @@
 <text x="236.0" y="123.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.5">原子?</text>
 <line x1="268.0" y1="114.0" x2="304.0" y2="114.0" class="med" marker-end="url(#arr)"/>
 <text x="286.0" y="102.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">否</text>
-<rect x="304.0" y="90.0" width="84.0" height="48.0" class="box"/>
+<rect x="304.0" y="84.0" width="84.0" height="60.0" class="box"/>
 <text x="346.0" y="97.2" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">E4.</text>
 <text x="346.0" y="114.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">沿 ALINK</text>
 <text x="346.0" y="130.8" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">向下</text>
 <line x1="388.0" y1="114.0" x2="464.0" y2="114.0" class="med" marker-end="url(#arr)"/>
 <text x="426.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">已标记</text>
-<rect x="464.0" y="90.0" width="84.0" height="48.0" class="box"/>
+<rect x="464.0" y="84.0" width="84.0" height="60.0" class="box"/>
 <text x="506.0" y="97.2" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">E5.</text>
 <text x="506.0" y="114.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">沿 BLINK</text>
 <text x="506.0" y="130.8" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">向下</text>
@@ -84,9 +84,9 @@
 <line x1="690.0" y1="138.0" x2="690.0" y2="184.0" class="med" marker-end="url(#arr)"/>
 <path d="M 236,146 L 236,164 L 648,164 L 648,138" class="med" marker-end="url(#arr)"/>
 <text x="250.0" y="154.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">是</text>
-<path d="M 346,90 L 346,66 L 154,66 L 154,90" class="med" marker-end="url(#arr)"/>
-<path d="M 492,90 L 492,50 L 132,50 L 132,90" class="med" marker-end="url(#arr)"/>
-<path d="M 646,90 L 646,50 L 518,50 L 518,90" class="med" marker-end="url(#arr)"/>
+<path d="M 346,84 L 346,66 L 154,66 L 154,90" class="med" marker-end="url(#arr)"/>
+<path d="M 492,84 L 492,50 L 132,50 L 132,90" class="med" marker-end="url(#arr)"/>
+<path d="M 646,90 L 646,50 L 518,50 L 518,82" class="med" marker-end="url(#arr)"/>
 <text x="582.0" y="20.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">在 ALINK</text>
 <text x="582.0" y="37.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.0">之后</text>
 <path d="M 702,90 L 702,50 L 664,50 L 664,90" class="med" marker-end="url(#arr)"/>

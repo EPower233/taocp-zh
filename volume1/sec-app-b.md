@@ -41,7 +41,7 @@ title: "附录 B 记号索引"
 | $[B]$ | 条件 $B$ 的特征函数：$(B\Rightarrow 1;\ 0)$ | [1.2.3](./sec-1-2-3.md) |
 | $\delta_{kj}$ | 克罗内克 $\delta$: $[j=k]$ | [1.2.3](./sec-1-2-3.md) |
 | $[z^n]g(z)$ | 幂级数 $g(z)$ 中 $z^n$ 的系数 | [1.2.9](./sec-1-2-9.md) |
-| $\displaystyle\sum_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之和 | [1.2.3](./sec-1-2-3.md) |
+| $\sum_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之和 | [1.2.3](./sec-1-2-3.md) |
 | $\displaystyle\prod_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之积 | [1.2.3](./sec-1-2-3.md) |
 | <a id="pdf-516"></a><a id="p-499"></a>$\displaystyle\min_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之极小值 | [1.2.3](./sec-1-2-3.md) |
 | $\displaystyle\max_{R(k)}f(k)$ | 使得变量 $k$ 为整数且关系 $R(k)$ 为真的所有 $f(k)$ 之极大值 | [1.2.3](./sec-1-2-3.md) |
@@ -58,8 +58,8 @@ title: "附录 B 记号索引"
 | $n!$ | $n$ 的阶乘：$\Gamma(n+1)=n^{\underline{n}}$ | [1.2.5](./sec-1-2-5.md) |
 | $\displaystyle C_{x}^{k}$ | 二项式系数：$\left(k<0\Rightarrow0;\ x^{\underline{k}}/k!\right)$ | [1.2.6](./sec-1-2-6.md) |
 | $\displaystyle C_{n}^{n_1,n_2,\ldots,n_m}$ | 多项式系数（仅当 $n=n_1+n_2+\cdots+n_m$ 时）| [1.2.6](./sec-1-2-6.md) |
-| $\displaystyle\left[\begin{matrix}n\\m\end{matrix}\right]$ | 第一类斯特林数：$\displaystyle\sum_{0<k_1<k_2<\cdots<k_{n-m}<n}k_1k_2\cdots k_{n-m}$ | [1.2.6](./sec-1-2-6.md) |
-| $\displaystyle\left\{\begin{matrix}n\\m\end{matrix}\right\}$ | 第二类斯特林数：$\displaystyle\sum_{1\le k_1\le k_2\le\cdots\le k_{n-m}\le m}k_1k_2\cdots k_{n-m}$ | [1.2.6](./sec-1-2-6.md) |
+| $\displaystyle\left[\begin{matrix}n\\m\end{matrix}\right]$ | 第一类斯特林数：$\sum_{0<k_1<k_2<\cdots<k_{n-m}<n}k_1k_2\cdots k_{n-m}$ | [1.2.6](./sec-1-2-6.md) |
+| $\displaystyle\left\{\begin{matrix}n\\m\end{matrix}\right\}$ | 第二类斯特林数：$\sum_{1\le k_1\le k_2\le\cdots\le k_{n-m}\le m}k_1k_2\cdots k_{n-m}$ | [1.2.6](./sec-1-2-6.md) |
 | $\{a\mid R(a)\}$ | 使得关系 $R(a)$ 为真的所有 $a$ 的集合 | — |
 | $\{a_1,\ldots,a_n\}$ | 集合或多重集合 $\{a_k\mid 1\le k\le n\}$ | — |
 | $\{x\}$ | 小数部分（用于蕴涵实数值而非集合的范畴）：$x-\lfloor x\rfloor$ | [1.2.11.2](./sec-1-2-11-2.md) |
@@ -87,7 +87,7 @@ title: "附录 B 记号索引"
 | $f'(x)$ | $f$ 在 $x$ 处的导数 | [1.2.9](./sec-1-2-9.md) |
 | $f''(x)$ | $f$ 在 $x$ 处的二次导数 | [1.2.10](./sec-1-2-10.md) |
 | $f^{(n)}(x)$ | 第 $n$ 次求导：$(n=0\Rightarrow f(x);\ g'(x))$，其中 $g(x)=f^{(n-1)}(x)$ | [1.2.11.2](./sec-1-2-11-2.md) |
-| $H_n^{(x)}$ | $x$ 阶调和数：$\displaystyle\sum_{1\le k\le n}1/k^x$ | [1.2.7](./sec-1-2-7.md) |
+| $H_n^{(x)}$ | $x$ 阶调和数：$\sum_{1\le k\le n}1/k^x$ | [1.2.7](./sec-1-2-7.md) |
 | $H_n$ | 调和数：$H_n^{(1)}$ | [1.2.7](./sec-1-2-7.md) |
 | $F_n$ | 斐波那契数：$(n\le1\Rightarrow n;\ F_{n-1}+F_{n-2})$ | [1.2.8](./sec-1-2-8.md) |
 | $B_n$ | 伯努利数：$n!\,[z^n]\,z/(e^z-1)$ | [1.2.11.2](./sec-1-2-11-2.md) |
@@ -103,8 +103,8 @@ title: "附录 B 记号索引"
 | $\Lambda$ | 空链（不指向地址的指针）| [2.1](./sec-2-1.md) |
 | $\epsilon$ | 空串（长度为 0 的字符串）| — |
 | $\emptyset$ | 空集（无元素的集合）| — |
-| $\phi$ | 黄金分割比：$\dfrac12(1+\sqrt5)$ | [1.2.8](./sec-1-2-8.md) |
-| $\varphi(n)$ | 欧拉 $\varphi$ 函数：$\displaystyle\sum_{0\le k<n}[k\perp n]$ | [1.2.4](./sec-1-2-4.md) |
+| $\phi$ | 黄金分割比：$(1+\sqrt5)/2$ | [1.2.8](./sec-1-2-8.md) |
+| $\varphi(n)$ | 欧拉 $\varphi$ 函数：$\sum_{0\le k<n}[k\perp n]$ | [1.2.4](./sec-1-2-4.md) |
 | $x\approx y$ | $x$ 近似等于 $y$ | [1.2.5](./sec-1-2-5.md), 4.2.2 |
 | $\Pr(S(X))$ | 对于 $X$ 的随机值，命题 $S(X)$ 为真的概率 | [1.2.10](./sec-1-2-10.md) |
 | $\mathrm{E}\,X$ | $X$ 的期望值：$\sum_x x\Pr(X=x)$ | [1.2.10](./sec-1-2-10.md) |

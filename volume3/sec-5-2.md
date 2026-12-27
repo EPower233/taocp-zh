@@ -66,7 +66,9 @@ $$
 
 在某些情况下，我们希望重新调整记录在存储器中的物理位置，使它们的键变为有序状态，而在其他一些情况下，只需要提供一份辅助排序表，用于指定排列方式就足够了。如果每条记录和／或键占据了计算机存储器的很多空间，较好的做法通常是制作一份新的指向这些记录的链接地址表，然后处理这些链接地址，而不是移动庞大的记录。
 
-这种方法称为地址表排序（见图 6）。如果键很短，但记录的附属信息很长，可以把这些键与链接地址放在一起，以提高速度，这种方法称为键排序。另一种排序机制利用了每条记录中所包含的辅助链接字段，可以采用某种方式来处理这些链接，使得在最终结果中这些记录链接在一起，构成一个整齐的线性列表，每个链接都指向下一条记录。这种方法称为列表排序（见图 7）。
+这种方法称为地址表排序（见[图 6](#fig-5-6)）。如果键很短，但记录的附属信息很长，可以把这些键与链接地址放在一起，以提高速度，这种方法称为键排序。另一种排序机制利用了每条记录中所包含的辅助链接字段，可以采用某种方式来处理这些链接，使得在最终结果中这些记录链接在一起，构成一个整齐的线性列表，每个链接都指向下一条记录。这种方法称为列表排序（见[图 7](#fig-5-7)）。
+
+<a id="fig-5-6"></a>
 
 ![图6：地址表排序](/figures/v3/fig-5-6.svg)
 
@@ -75,6 +77,8 @@ $$
 **图 6**　地址表排序
 
 </div>
+
+<a id="fig-5-7"></a>
 
 ![图7：列表排序](/figures/v3/fig-5-7.svg)
 
@@ -125,10 +129,12 @@ $$
 >
 > 算法根据键 $K_1,\ldots,K_N$ 对 $R_1,\ldots,R_N$ 进行排序：维护一个辅助表 `COUNT[1]`, …, `COUNT[N]`，计算有多少键小于一个给定键。算法结束时，$\mathrm{COUNT}[j]+1$ 指明记录 $R_j$ 的最终位置。
 >
-> - **C1. [COUNT 清零。]** 把 `COUNT[1]` 至 `COUNT[N]` 置为 0。
+> - **C1. [$\mathtt{COUNT}$ 清零。]** 把 `COUNT[1]` 至 `COUNT[N]` 置为 0。
 > - **C2. [对 $i$ 循环。]** 对 $i=N,N-1,\ldots,2$ 执行 C3，然后结束算法。
 > - **C3. [对 $j$ 循环。]** 对 $j=i-1,i-2,\ldots,1$ 执行 C4。
-> - **C4. [比较 $K_i:K_j$.]** 如果 $K_i<K_j$，`COUNT[j]` 加 1，否则 `COUNT[i]` 加 1.　∎
+> - **C4. [比较 $K_i:K_j$。]** 如果 $K_i<K_j$，`COUNT[j]` 加 1，否则 `COUNT[i]` 加 1。　∎
+
+<a id="fig-5-8"></a>
 
 ![图8：算法C，比较计数](/figures/v3/fig-5-8.svg)
 
@@ -166,31 +172,31 @@ $$
 
 ### 程序 C（比较计数）
 
-**程序 C （比较计数）。** [算法 C](#alg-5-2-C) 的 MIX 实现。假定对于 $1\le j\le N$，$R_j$ 存储在单元 `INPUT+j`，`COUNT[j]` 存储在单元 `COUNT+j`。$\mathrm{rI1}\equiv i$；$\mathrm{rI2}\equiv j$；$\mathrm{rA}\equiv K_i\equiv R_i$；$\mathrm{rX}\equiv\mathrm{COUNT}[i]$。
+[算法 C](#alg-5-2-C) 的 MIX 实现。假定对于 $1\le j\le N$，$R_j$ 存储在单元 `INPUT+j`，`COUNT[j]` 存储在单元 `COUNT+j`。$\mathrm{rI1}\equiv i$；$\mathrm{rI2}\equiv j$；$\mathrm{rA}\equiv K_i\equiv R_i$；$\mathrm{rX}\equiv\mathrm{COUNT}[i]$。
 
 | 行号 | LOC | OP | ADDRESS | 次数 | 注释 |
 | ---: | :--- | :--- | :--- | :---: | :--- |
-| 01 | START | ENT1 | N | $1$ | **C1. COUNT 清零。** |
-| 02 |  | STZ | COUNT,1 | $N$ | $\mathtt{COUNT}[i] \leftarrow 0$. |
+| 01 | START | ENT1 | N | $1$ | **C1. $\mathtt{COUNT}$ 清零。** |
+| 02 |  | STZ | COUNT,1 | $N$ | $\mathtt{COUNT}[i] \leftarrow 0$。 |
 | 03 |  | DEC1 | 1 | $N$ |  |
-| 04 |  | J1P | *-2 | $N$ | $N \ge i > 0$. |
-| 05 |  | ENT1 | N | $1$ | **C2. 对 i 循环。** |
+| 04 |  | J1P | *-2 | $N$ | $N \ge i > 0$。 |
+| 05 |  | ENT1 | N | $1$ | **C2. 对 $i$ 循环。** |
 | 06 |  | JMP | 1F | $1$ |  |
 | 07 | 2H | LDA | INPUT,1 | $N-1$ |  |
 | 08 |  | LDX | COUNT,1 | $N-1$ |  |
-| 09 | 3H | CMPA | INPUT,2 | $A$ | **C4. 比较 Ki : Kj.** |
-| 10 |  | JGE | 4F | $A$ | 如果 $Ki \ge Kj$ 则转移。 |
-| 11 |  | LD3 | COUNT,2 | $B$ | COUNT[j] |
-| 12 |  | INC3 | 1 | $B$ | +1 |
-| 13 |  | ST3 | COUNT,2 | $B$ | → COUNT[j]. |
+| 09 | 3H | CMPA | INPUT,2 | $A$ | **C4. 比较 $K_i:K_j$。** |
+| 10 |  | JGE | 4F | $A$ | 如果 $K_i \ge K_j$，则转移。 |
+| 11 |  | LD3 | COUNT,2 | $B$ | $\mathtt{COUNT}[j]$ |
+| 12 |  | INC3 | 1 | $B$ | $+1$ |
+| 13 |  | ST3 | COUNT,2 | $B$ | $\to\mathtt{COUNT}[j]$。 |
 | 14 |  | JMP | 5F | $B$ |  |
-| 15 | 4H | INCX | 1 | $A-B$ | $\mathtt{COUNT}[i] \leftarrow \mathtt{COUNT}[i] + 1$. |
-| 16 | 5H | DEC2 | 1 | $A$ | **C3. 对 j 循环。** |
+| 15 | 4H | INCX | 1 | $A-B$ | $\mathtt{COUNT}[i] \leftarrow \mathtt{COUNT}[i] + 1$。 |
+| 16 | 5H | DEC2 | 1 | $A$ | **C3. 对 $j$ 循环。** |
 | 17 |  | J2P | 3B | $A$ |  |
 | 18 |  | STX | COUNT,1 | $N-1$ |  |
 | 19 |  | DEC1 | 1 | $N-1$ |  |
-| 20 | 1H | ENT2 | -1,1 | $N$ | $N \ge i > j > 0$. |
-| 21 |  | J2P | 2B | $N$ | 　∎ |
+| 20 | 1H | ENT2 | -1,1 | $N$ | $N \ge i > j > 0$。 |
+| 21 |  | J2P | 2B | $N$ | 　　∎ |
 
 这个程序的运行时间是 $13N+6A+5B-4$ 单位，其中 $N$ 是记录个数，$A$ 是从 $N$ 个对象的集合中选出两个对象的选择方式数 $C_{N}^{2}=(N^2-N)/2$，$B$ 是满足 $j<i$ 和 $K_j>K_i$ 的下标对数。因此 $B$ 是排列 $K_1\ldots K_N$ 的反序数，[5.1.1 节](./sec-5-1-1.md)对这个量有详尽分析，对随机顺序的不相等键，根据式 [5.1.1–(12)](./sec-5-1-1.md#eq-5-1-1-12) 和 [5.1.1–(13)](./sec-5-1-1.md#eq-5-1-1-13)，我们有
 
@@ -215,12 +221,14 @@ $$
 >
 > 假定所有的键都是 $u\le K_j\le v$ 范围内的整数 ($1\le j\le N$)，算法利用辅助表 `COUNT[u]`, …, `COUNT[v]` 对记录 $R_1,\ldots,R_N$ 排序。算法结束时这些记录以期望顺序移到输出区域 $S_1,\ldots,S_N$。
 >
-> - **D1. [COUNT 清零。]** 把 `COUNT[u]` 至 `COUNT[v]` 置为 0。
+> - **D1. [$\mathtt{COUNT}$ 清零。]** 把 `COUNT[u]` 至 `COUNT[v]` 置为 0。
 > - **D2. [对 $j$ 循环。]** 对 $1\le j\le N$ 执行 D3，然后转到 D4。
-> - **D3.** [$\mathrm{COUNT}[K_j]$ 递增.]$\mathrm{COUNT}[K_j]$ 的值增 1。
-> - **D4. [累加。]** （此时 $\mathrm{COUNT}[i]$ 是等于 $i$ 的键的个数。）对 $i=u+1,u+2,\ldots,v$，置 $\mathrm{COUNT}[i]\leftarrow\mathrm{COUNT}[i]+\mathrm{COUNT}[i-1]$。
-> - **D5. [对 $j$ 循环。]** （此时 $\mathrm{COUNT}[i]$ 是小于或等于 $i$ 的键的个数，特别是 $\mathrm{COUNT}[v]=N$.）对 $j=N,N-1,\ldots,1$ 执行 D6，然后结束算法。
-> - **D6. [输出 $R_j$.]** 置 $i\leftarrow\mathrm{COUNT}[K_j]$，$S_i\leftarrow R_j$，$\mathrm{COUNT}[K_j]\leftarrow i-1$.　∎
+> - **D3. [$\mathtt{COUNT}[K_j]$ 递增。]** $\mathtt{COUNT}[K_j]$ 的值增 1。
+> - **D4. [累加。]** （此时 $\mathtt{COUNT}[i]$ 是等于 $i$ 的键的个数。）对 $i=u+1,u+2,\ldots,v$，置 $\mathtt{COUNT}[i]\leftarrow\mathtt{COUNT}[i]+\mathtt{COUNT}[i-1]$。
+> - **D5. [对 $j$ 循环。]** （此时 $\mathtt{COUNT}[i]$ 是小于或等于 $i$ 的键的个数，特别是 $\mathtt{COUNT}[v]=N$。）对 $j=N,N-1,\ldots,1$ 执行 D6，然后结束算法。
+> - **D6. [输出 $R_j$。]** 置 $i\leftarrow\mathtt{COUNT}[K_j]$，$S_i\leftarrow R_j$，$\mathtt{COUNT}[K_j]\leftarrow i-1$。　∎
+
+<a id="fig-5-9"></a>
 
 ![图9：算法D，分布计数](/figures/v3/fig-5-9.svg)
 
@@ -316,7 +324,7 @@ $$
 
 ### 习题 12 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 25/50：中等（约 15–30 分钟）">25</span> <span class="taocp-ans-link ignore-header">[答案](./answers/5-2.md#ans-5-2-12)</span>
 
-设计一种高效算法，用于在完成列表排序（图 7）之后，把记录 $R_1,\ldots,R_N$ 按照排好的顺序重新排列。尝试避免使用过多的存储空间。
+设计一种高效算法，用于在完成列表排序（[图 7](#fig-5-7)）之后，把记录 $R_1,\ldots,R_N$ 按照排好的顺序重新排列。尝试避免使用过多的存储空间。
 
 <a id="ex-5-2-13"></a>
 

@@ -1,4 +1,6 @@
 import { fileURLToPath } from 'node:url'
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import type { DefaultTheme, UserConfig } from 'vitepress'
 import footnote from 'markdown-it-footnote'
 import { katex } from '@mdit/plugin-katex'
@@ -7,7 +9,10 @@ import readableTables from './readable-tables.mts'
 import alertTitleInline from './alert-title-inline.mts'
 import headingLinks from './heading-links.mts'
 import figureLayout from './figure-layout.mts'
-import { tokenizeZh } from './search-tokenizer'
+import mathReader from './math-reader.mts'
+import { alignedMath } from './aligned-math.mts'
+import bookProse from './book-prose.mts'
+import { bookRendering } from './reading-build.mjs'
 import settings from './book-settings.json'
 
 const base = process.env.PAGES_BASE_PATH || '/'
@@ -41,8 +46,10 @@ const mixalGrammar = {
 
 export const common: UserConfig = {
   base,
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'figures/v4a/7-2-1-1-seven-node-forest.svg' }]],
   lang: 'zh-CN',
   srcExclude: ['README.md'],
+  router: { prefetchLinks: false },
   outDir: process.env.BOOK_OUT_DIR,
   title: settings.title,
   description: '《计算机程序设计艺术》（卷 1 基本算法、卷 2 半数值算法、卷 3 排序与查找、卷 4A 组合算法（一）、卷 4B 组合算法（二））在线阅读版',
@@ -54,23 +61,36 @@ export const common: UserConfig = {
       fortran: 'fortran-fixed-form',
     },
     config(md) {
+      const macros = {
+        '\\lcm': '\\operatorname{lcm}',
+        '\\textasciicircum': '\\text{\\^{}}',
+      }
       md.use(katex, {
         output: 'html',
-        throwOnError: false,
+        throwOnError: true,
         logger: () => 'ignore',
-        transformer: (content) => content.replace(/^<([a-z]+)/i, '<$1 v-pre'),
-        macros: {
-          '\\lcm': '\\operatorname{lcm}',
-          '\\textasciicircum': '\\text{\\^{}}',
-        },
+        transformer: mathReader,
+        macros,
       })
+      for (const name of ['math_inline', 'math_block']) {
+        const renderMath = md.renderer.rules[name]
+        if (!renderMath) continue
+        md.renderer.rules[name] = (tokens, idx, opts, env, renderer) => {
+          const raw = md.utils.escapeHtml(tokens[idx].content.trim())
+          const original = renderMath(tokens, idx, opts, env, renderer)
+          const html = name === 'math_block' ? alignedMath(tokens[idx].content.trim(), original, macros) : original
+          return html.replace(/^<([a-z]+) v-pre/i, (_, tag) => '<' + tag + ' v-pre data-tex="' + raw + '"')
+        }
+      }
       md.use(footnote)
       md.use(htmlTableInline)
       md.use(readableTables)
       md.use(alertTitleInline)
       md.use(figureLayout)
+      md.use(bookProse)
       if (settings.readerTitleLinks) md.use(headingLinks, root)
 
+      bookRendering(md, root, base)
       const origCodeInline = md.renderer.rules.code_inline
       md.renderer.rules.code_inline = (tokens, idx, options, env, self) => {
         const content = tokens[idx].content
@@ -94,77 +114,55 @@ export const common: UserConfig = {
     }
   },
   vite: {
+    // Development serves full Markdown pages directly. Reuse the last build's
+    // search index without rebuilding all five volumes on every local edit.
+    plugins: [{
+      name: 'book-search-preview',
+      apply: 'serve',
+      configureServer(server) {
+        const prefix = base + 'book-search/'
+        const directory = resolve(root, process.env.BOOK_OUT_DIR || '.vitepress/dist', 'book-search')
+        server.middlewares.use(async (req, res, next) => {
+          const url = req.url?.split('?', 1)[0]
+          if (!url?.startsWith(prefix)) return next()
+          const file = url.slice(prefix.length)
+          if (!/^(?:index|(?:text|keys)\/\d+)\.json$/.test(file)) return next()
+          try {
+            const data = await readFile(resolve(directory, file))
+            res.setHeader('Content-Type', 'application/json; charset=utf-8')
+            res.setHeader('Cache-Control', 'no-store')
+            res.end(data)
+          } catch {
+            res.statusCode = 404
+            res.end('Build the search index with npm run build first.')
+          }
+        })
+      },
+    }],
     ssr: { noExternal: ['vitepress-theme-teek'] },
     build: { assetsInlineLimit: 0, rollupOptions: { treeshake: false } },
+    resolve: { alias: [{ find: /^vitepress\/theme$/, replacement: 'vitepress/theme-without-fonts' }] },
   },
   themeConfig: {
     teekHome: false,
-    themeEnhance: { enabled: true },
+    articleAnalyze: { enabled: false, showInfo: false, showCreateDate: false, imageViewer: { enabled: false } },
+    articleUpdate: { enabled: false },
+    breadcrumb: { enabled: false },
+    backTop: { enabled: false },
+    image: { enabled: false },
+    themeEnhance: { enabled: true, themeColor: { disabledInMobile: true } },
     codeBlock: { enabled: true, collapseHeight: 700 },
     anchorScroll: false,
     i18nRouting: false,
     socialLinks: settings.github ? [{ icon: 'github', link: settings.github }] : [],
-    search: {
-      provider: 'local',
-      options: {
-        _render(source, env, md) {
-          if (env.frontmatter?.search === false) return ''
-          // Preserve fenced code blocks (so MMIX $0/$1 registers are not mangled),
-          // while stripping TeX math blocks/inline math from prose before indexing.
-          const fenced: string[] = []
-          const protectedSrc = source.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, (m) => {
-            fenced.push(m)
-            return `@@FENCE_${fenced.length - 1}@@`
-          })
-          const stripped = protectedSrc
-            .replace(/\$\$[\s\S]*?\$\$/g, ' ')
-            .replace(/(?<!\\)\$[^$\n]+?\$/g, ' ')
-            .replace(/@@FENCE_(\d+)@@/g, (_m, i) => fenced[Number(i)])
-          const html = md.render(stripped, env)
-          return html
-            .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
-            .replace(/<a\b[^>]*class="[^"]*taocp-ans-link[^"]*"[^>]*>[\s\S]*?<\/a>/gi, ' ')
-            .replace(/<span\b[^>]*class="[^"]*taocp-rating[^"]*"[^>]*>[\s\S]*?<\/span>/gi, ' ')
-            .replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/g, heading =>
-              heading.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (link, attrs, label) =>
-                /\bclass="header-anchor"/.test(attrs) ? link : label,
-              ),
-            )
-        },
-        translations: {
-          button: { buttonText: '搜索全书', buttonAriaLabel: '搜索全书' },
-          modal: {
-            displayDetails: '显示详细结果',
-            resetButtonTitle: '清除搜索',
-            backButtonTitle: '关闭搜索',
-            noResultsText: '未找到相关内容',
-            footer: {
-              selectText: '打开',
-              navigateText: '切换',
-              closeText: '关闭',
-            },
-          },
-        },
-        miniSearch: {
-          options: {
-            tokenize: tokenizeZh,
-          },
-          searchOptions: {
-            combineWith: 'AND',
-            prefix: true,
-            fuzzy: 0.2,
-            boost: { title: 4, text: 2, titles: 1 },
-          },
-        },
-      },
-    },
+
   },
 }
 
 export function readingTheme(sidebar: DefaultTheme.Sidebar, zh: boolean) {
   return {
     sidebar,
-    outline: { level: [2, 3] as [number, number], label: zh ? '页面导航' : 'On this page' },
+    outline: false as const,
     docFooter: zh ? { prev: '上一页', next: '下一页' } : { prev: 'Previous page', next: 'Next page' },
     ...(zh
       ? {

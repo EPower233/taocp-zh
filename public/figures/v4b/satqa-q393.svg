@@ -10,16 +10,16 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-    --fg: #e6edf3;
+    --fg: #15212d;
     --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
+    --bg-surface: #e7edf3;
     --surface: #21262d;
     --surface-mid: #2f363f;
-    --stroke-mid: #7d8590;
+    --stroke-mid: #667786;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }
-</style>
+</style><rect x="0" y="0" width="52" height="52" fill="var(--bg-surface)"/>
 <defs>
 <g>
 <g id="glyph-0-0">

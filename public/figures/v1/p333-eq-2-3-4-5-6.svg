@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 214" width="680" height="197" role="img" aria-label="式 (6) 12 个内部结点的完全三叉树">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 214" width="754" height="218" role="img" aria-label="式 (6) 12 个内部结点的完全三叉树">
   <style>
     :root {
       --ink: #1e293b;
@@ -90,78 +90,78 @@
 <line x1="584.0" y1="128.0" x2="584.0" y2="184.0" class="thin"/>
 <line x1="584.0" y1="128.0" x2="607.0" y2="184.0" class="thin"/>
 <circle cx="353.0" cy="24.0" r="11.0" class="box"/>
-<text x="353.0" y="24.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">1</text>
+<text x="353.0" y="24.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">1</text>
 <circle cx="122.0" cy="74.0" r="11.0" class="box"/>
-<text x="122.0" y="74.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">2</text>
+<text x="122.0" y="74.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">2</text>
 <circle cx="353.0" cy="74.0" r="11.0" class="box"/>
-<text x="353.0" y="74.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">3</text>
+<text x="353.0" y="74.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">3</text>
 <circle cx="584.0" cy="74.0" r="11.0" class="box"/>
-<text x="584.0" y="74.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">4</text>
+<text x="584.0" y="74.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">4</text>
 <circle cx="45.0" cy="128.0" r="11.0" class="box"/>
-<text x="45.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">5</text>
+<text x="45.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">5</text>
 <circle cx="122.0" cy="128.0" r="11.0" class="box"/>
-<text x="122.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">6</text>
+<text x="122.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">6</text>
 <circle cx="199.0" cy="128.0" r="11.0" class="box"/>
-<text x="199.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">7</text>
+<text x="199.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">7</text>
 <circle cx="276.0" cy="128.0" r="11.0" class="box"/>
-<text x="276.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">8</text>
+<text x="276.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">8</text>
 <circle cx="353.0" cy="128.0" r="11.0" class="box"/>
-<text x="353.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">9</text>
+<text x="353.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">9</text>
 <circle cx="430.0" cy="128.0" r="11.0" class="box"/>
-<text x="430.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">10</text>
+<text x="430.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">10</text>
 <circle cx="507.0" cy="128.0" r="11.0" class="box"/>
-<text x="507.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">11</text>
+<text x="507.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">11</text>
 <circle cx="584.0" cy="128.0" r="11.0" class="box"/>
-<text x="584.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="11.0">12</text>
+<text x="584.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="13.0">12</text>
 <rect x="638.2" y="118.2" width="19.5" height="19.5" class="box"/>
-<text x="648.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">13</text>
+<text x="648.0" y="128.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">13</text>
 <rect x="12.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="22.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">14</text>
+<text x="22.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">14</text>
 <rect x="35.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="45.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">15</text>
+<text x="45.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">15</text>
 <rect x="58.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="68.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">16</text>
+<text x="68.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">16</text>
 <rect x="89.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="99.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">17</text>
+<text x="99.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">17</text>
 <rect x="112.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="122.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">18</text>
+<text x="122.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">18</text>
 <rect x="135.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="145.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">19</text>
+<text x="145.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">19</text>
 <rect x="166.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="176.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">20</text>
+<text x="176.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">20</text>
 <rect x="189.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="199.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">21</text>
+<text x="199.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">21</text>
 <rect x="212.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="222.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">22</text>
+<text x="222.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">22</text>
 <rect x="243.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="253.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">23</text>
+<text x="253.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">23</text>
 <rect x="266.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="276.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">24</text>
+<text x="276.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">24</text>
 <rect x="289.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="299.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">25</text>
+<text x="299.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">25</text>
 <rect x="320.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="330.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">26</text>
+<text x="330.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">26</text>
 <rect x="343.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="353.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">27</text>
+<text x="353.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">27</text>
 <rect x="366.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="376.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">28</text>
+<text x="376.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">28</text>
 <rect x="397.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="407.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">29</text>
+<text x="407.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">29</text>
 <rect x="420.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="430.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">30</text>
+<text x="430.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">30</text>
 <rect x="443.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="453.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">31</text>
+<text x="453.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">31</text>
 <rect x="474.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="484.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">32</text>
+<text x="484.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">32</text>
 <rect x="497.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="507.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">33</text>
+<text x="507.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">33</text>
 <rect x="520.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="530.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">34</text>
+<text x="530.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">34</text>
 <rect x="551.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="561.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">35</text>
+<text x="561.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">35</text>
 <rect x="574.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="584.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">36</text>
+<text x="584.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">36</text>
 <rect x="597.2" y="174.2" width="19.5" height="19.5" class="box"/>
-<text x="607.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="10.0">37</text>
+<text x="607.0" y="184.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">37</text>
 <text x="722.0" y="184.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="14.5">(6)</text>
 </svg>

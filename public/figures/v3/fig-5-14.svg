@@ -390,13 +390,13 @@
 <text data-state="9" data-row="14" x="1045" y="546" text-anchor="middle" font-family="serif" font-size="22">087</text>
 <text data-state="9" data-row="15" x="1045" y="575" text-anchor="middle" font-family="serif" font-size="22">061</text>
 <path data-completed-boundary="0" d="M33,120h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="1" d="M143,154h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="2" d="M253,183h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="3" d="M363,212h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="4" d="M473,357h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="5" d="M583,415h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="6" d="M693,444h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="7" d="M803,473h44" stroke="var(--fg)" stroke-width="1.4" />
-<path data-completed-boundary="8" d="M913,502h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="1" d="M143,148h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="2" d="M253,177h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="3" d="M363,206h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="4" d="M473,351h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="5" d="M583,409h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="6" d="M693,438h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="7" d="M803,467h44" stroke="var(--fg)" stroke-width="1.4" />
+<path data-completed-boundary="8" d="M913,496h44" stroke="var(--fg)" stroke-width="1.4" />
 <path data-completed-boundary="9" d="M1023,589h44" stroke="var(--fg)" stroke-width="1.4" />
 </svg>

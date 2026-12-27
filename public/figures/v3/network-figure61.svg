@@ -44,8 +44,8 @@
 <g fill="var(--fg)" font-family="serif" font-size="32" text-anchor="middle"><text x="450" y="524">开关</text><text x="450" y="635">寄存器 <tspan font-style="italic">R</tspan></text><text x="260" y="462">写</text><text x="640" y="462">读</text>
 <text x="285" y="265" transform="rotate(0 285 265)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">1</tspan></text>
 <text x="300" y="325" transform="rotate(-20 300 325)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">2</tspan></text>
-<text x="405" y="405" transform="rotate(-78 405 405)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">i−1</tspan></text>
+<text x="414" y="395" transform="rotate(-78 414 395)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">i−1</tspan></text>
 <text x="485" y="405" transform="rotate(-90 485 405)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">i</tspan></text>
-<text x="340" y="140" transform="rotate(45 340 140)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">N−1</tspan></text>
-<text x="375" y="105" transform="rotate(45 375 105)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">N</tspan></text>
+<text x="344" y="148" transform="rotate(45 344 148)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">N−1</tspan></text>
+<text x="383" y="116" transform="rotate(45 383 116)" font-style="italic">R<tspan baseline-shift="sub" font-size="22">N</tspan></text>
 </g></svg>

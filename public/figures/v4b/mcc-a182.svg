@@ -17,7 +17,7 @@
     --surface: #21262d;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
-    --tint-1: hsla(120, 80%, 56%, 0.26);
+    --tint-1: #2d6553;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }

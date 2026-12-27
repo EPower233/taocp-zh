@@ -12,7 +12,7 @@ title: "6.4 散列"
 
 例如，再次考虑 31 个英文单词组成的集合，我们已经在 [6.2.2 节](./sec-6-2-2.md)和 [6.3 节](./sec-6-3.md)对其应用了各种查找策略。表 1 给出了一段简短的 MIX 程序，它把 31 个键中的每一个键转换为介于 $-10$ 和 30 之间的唯一的数 $f(K)$。
 
-如果把这个方法与前面所讨论的其他方法（比如，二分查找、最优树查找、检索结构存储、数字树查找）的 MIX 程序进行对比，会发现它在空间和速度方面都非常出众，只有二分查找使用的空间略小一些。事实上，在以图 12 中的频率数据使用表 1 中的程序时，一次成功查找的平均时间仅为大约 $17.8u$，只需要 41 个表位置来存储 31 个键。
+如果把这个方法与前面所讨论的其他方法（比如，二分查找、最优树查找、检索结构存储、数字树查找）的 MIX 程序进行对比，会发现它在空间和速度方面都非常出众，只有二分查找使用的空间略小一些。事实上，在以[图 12](./sec-6-2-2.md#fig-6-12) 中的频率数据使用表 1 中的程序时，一次成功查找的平均时间仅为大约 $17.8u$，只需要 41 个表位置来存储 31 个键。
 
 遗憾的是，这样的函数 $f(K)$ 并不容易发现。从一个有 31 个元素的集合到一个有 41 个元素的集合共有 $41^{31}\approx10^{50}$ 种可能的函数，其中只有 $41\cdot40\cdot\ldots\cdot11=41!/10!\approx10^{43}$ 个会对每个自变量给出不同值。因此，大约每 1 千万个函数中仅有 1 个是适合的。
 
@@ -24,33 +24,55 @@ title: "6.4 散列"
 
 **表 1　把一组键转换为互不相同的地址**
 
-给定一个特定的键 $K$，执行每条指令后 $\mathrm{rI1}$ 的内容（左右滑动查看全部 31 个键）：
+每列对应一个键 $K$，从上到下列出执行各条指令后 $\mathrm{rI1}$ 的内容。31 个键按字母顺序分为两组，第一组从 A 到 I，第二组从 IN 到 YOU。
 
-<div class="taocp-sticky-table">
-<table class="taocp-hash-table" style="font-size:0.88rem;white-space:nowrap">
-<thead><tr><th style="text-align:left;position:sticky;left:0;z-index:2;background:var(--vp-c-bg-soft)">指令</th><th style="text-align:center;padding:4px 5px">A</th><th style="text-align:center;padding:4px 5px">AND</th><th style="text-align:center;padding:4px 5px">ARE</th><th style="text-align:center;padding:4px 5px">AS</th><th style="text-align:center;padding:4px 5px">AT</th><th style="text-align:center;padding:4px 5px">BE</th><th style="text-align:center;padding:4px 5px">BUT</th><th style="text-align:center;padding:4px 5px">BY</th><th style="text-align:center;padding:4px 5px">FOR</th><th style="text-align:center;padding:4px 5px">FROM</th><th style="text-align:center;padding:4px 5px">HAD</th><th style="text-align:center;padding:4px 5px">HAVE</th><th style="text-align:center;padding:4px 5px">HE</th><th style="text-align:center;padding:4px 5px">HER</th><th style="text-align:center;padding:4px 5px">HIS</th><th style="text-align:center;padding:4px 5px">I</th><th style="text-align:center;padding:4px 5px">IN</th><th style="text-align:center;padding:4px 5px">IS</th><th style="text-align:center;padding:4px 5px">IT</th><th style="text-align:center;padding:4px 5px">NOT</th><th style="text-align:center;padding:4px 5px">OF</th><th style="text-align:center;padding:4px 5px">ON</th><th style="text-align:center;padding:4px 5px">OR</th><th style="text-align:center;padding:4px 5px">THAT</th><th style="text-align:center;padding:4px 5px">THE</th><th style="text-align:center;padding:4px 5px">THIS</th><th style="text-align:center;padding:4px 5px">TO</th><th style="text-align:center;padding:4px 5px">WAS</th><th style="text-align:center;padding:4px 5px">WHICH</th><th style="text-align:center;padding:4px 5px">WITH</th><th style="text-align:center;padding:4px 5px">YOU</th></tr></thead>
+<table class="taocp-hash-table" style="white-space:nowrap">
+<thead><tr><th>指令</th><th>A</th><th>AND</th><th>ARE</th><th>AS</th><th>AT</th><th>BE</th><th>BUT</th><th>BY</th><th>FOR</th><th>FROM</th><th>HAD</th><th>HAVE</th><th>HE</th><th>HER</th><th>HIS</th><th>I</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">LD1N K(1:1)</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−28</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">LD2 K(2:2)</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−8</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−28</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">INC1 -8,2</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">13</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−11</td><td style="text-align:right;padding:3px 5px">−11</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−17</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−18</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−33</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−25</td><td style="text-align:right;padding:3px 5px">−20</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">J1P *+2</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">13</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−11</td><td style="text-align:right;padding:3px 5px">−11</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−17</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−18</td><td style="text-align:right;padding:3px 5px">−9</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−23</td><td style="text-align:right;padding:3px 5px">−15</td><td style="text-align:right;padding:3px 5px">−33</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−25</td><td style="text-align:right;padding:3px 5px">−20</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">INC1 16,2</td><td style="text-align:right;padding:3px 5px">7</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">16</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">25</td><td style="text-align:right;padding:3px 5px">4</td><td style="text-align:right;padding:3px 5px">22</td><td style="text-align:right;padding:3px 5px">30</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">17</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">0</td><td style="text-align:right;padding:3px 5px">12</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">LD2 K(3:3)</td><td style="text-align:right;padding:3px 5px">7</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">13</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">16</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">25</td><td style="text-align:right;padding:3px 5px">4</td><td style="text-align:right;padding:3px 5px">22</td><td style="text-align:right;padding:3px 5px">30</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">17</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">0</td><td style="text-align:right;padding:3px 5px">12</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">J2Z 9F</td><td style="text-align:right;padding:3px 5px">7</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">13</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">16</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">25</td><td style="text-align:right;padding:3px 5px">4</td><td style="text-align:right;padding:3px 5px">22</td><td style="text-align:right;padding:3px 5px">30</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">17</td><td style="text-align:right;padding:3px 5px">−16</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">0</td><td style="text-align:right;padding:3px 5px">12</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">INC1 -28,2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−18</td><td style="text-align:right;padding:3px 5px">−13</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">9</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−22</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">12</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−22</td><td style="text-align:right;padding:3px 5px">−18</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−22</td><td style="text-align:right;padding:3px 5px">−21</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">8</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">J1P 9F</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−18</td><td style="text-align:right;padding:3px 5px">−13</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">9</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">−22</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">12</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−26</td><td style="text-align:right;padding:3px 5px">−22</td><td style="text-align:right;padding:3px 5px">−18</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−22</td><td style="text-align:right;padding:3px 5px">−21</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">8</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">INC1 11,2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−3</td><td style="text-align:right;padding:3px 5px">3</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">23</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">35</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−14</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">·</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">LDA K(4:4)</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−3</td><td style="text-align:right;padding:3px 5px">3</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">23</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">35</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−14</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">·</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">JAZ 9F</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−3</td><td style="text-align:right;padding:3px 5px">3</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">23</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">35</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−14</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">·</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">DEC1 -5,2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">9</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">15</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−10</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">·</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">J1N 9F</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">9</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">15</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−10</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">·</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">INC1 10</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">19</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">25</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">·</td><td style="text-align:right;padding:3px 5px">21</td><td style="text-align:right;padding:3px 5px">·</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">9H LDA K</td><td style="text-align:right;padding:3px 5px">7</td><td style="text-align:right;padding:3px 5px">−3</td><td style="text-align:right;padding:3px 5px">3</td><td style="text-align:right;padding:3px 5px">13</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">16</td><td style="text-align:right;padding:3px 5px">9</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">23</td><td style="text-align:right;padding:3px 5px">19</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">25</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">12</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">4</td><td style="text-align:right;padding:3px 5px">22</td><td style="text-align:right;padding:3px 5px">30</td><td style="text-align:right;padding:3px 5px">−10</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">17</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">21</td><td style="text-align:right;padding:3px 5px">8</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">CMPA TABLE,1</td><td style="text-align:right;padding:3px 5px">7</td><td style="text-align:right;padding:3px 5px">−3</td><td style="text-align:right;padding:3px 5px">3</td><td style="text-align:right;padding:3px 5px">13</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">16</td><td style="text-align:right;padding:3px 5px">9</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">23</td><td style="text-align:right;padding:3px 5px">19</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">25</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">12</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">4</td><td style="text-align:right;padding:3px 5px">22</td><td style="text-align:right;padding:3px 5px">30</td><td style="text-align:right;padding:3px 5px">−10</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">17</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">21</td><td style="text-align:right;padding:3px 5px">8</td></tr>
-<tr><td style="text-align:left;font-family:var(--vp-font-family-mono);position:sticky;left:0;z-index:1;background:var(--vp-c-bg)">JNE FAILURE</td><td style="text-align:right;padding:3px 5px">7</td><td style="text-align:right;padding:3px 5px">−3</td><td style="text-align:right;padding:3px 5px">3</td><td style="text-align:right;padding:3px 5px">13</td><td style="text-align:right;padding:3px 5px">14</td><td style="text-align:right;padding:3px 5px">16</td><td style="text-align:right;padding:3px 5px">9</td><td style="text-align:right;padding:3px 5px">18</td><td style="text-align:right;padding:3px 5px">23</td><td style="text-align:right;padding:3px 5px">19</td><td style="text-align:right;padding:3px 5px">−7</td><td style="text-align:right;padding:3px 5px">25</td><td style="text-align:right;padding:3px 5px">10</td><td style="text-align:right;padding:3px 5px">1</td><td style="text-align:right;padding:3px 5px">12</td><td style="text-align:right;padding:3px 5px">−1</td><td style="text-align:right;padding:3px 5px">29</td><td style="text-align:right;padding:3px 5px">5</td><td style="text-align:right;padding:3px 5px">6</td><td style="text-align:right;padding:3px 5px">20</td><td style="text-align:right;padding:3px 5px">4</td><td style="text-align:right;padding:3px 5px">22</td><td style="text-align:right;padding:3px 5px">30</td><td style="text-align:right;padding:3px 5px">−10</td><td style="text-align:right;padding:3px 5px">−6</td><td style="text-align:right;padding:3px 5px">−2</td><td style="text-align:right;padding:3px 5px">17</td><td style="text-align:right;padding:3px 5px">11</td><td style="text-align:right;padding:3px 5px">−5</td><td style="text-align:right;padding:3px 5px">21</td><td style="text-align:right;padding:3px 5px">8</td></tr>
+<tr><td><code>LD1N K(1:1)</code></td><td>−1</td><td>−1</td><td>−1</td><td>−1</td><td>−1</td><td>−2</td><td>−2</td><td>−2</td><td>−6</td><td>−6</td><td>−8</td><td>−8</td><td>−8</td><td>−8</td><td>−8</td><td>−9</td></tr>
+<tr><td><code>LD2 K(2:2)</code></td><td>−1</td><td>−1</td><td>−1</td><td>−1</td><td>−1</td><td>−2</td><td>−2</td><td>−2</td><td>−6</td><td>−6</td><td>−8</td><td>−8</td><td>−8</td><td>−8</td><td>−8</td><td>−9</td></tr>
+<tr><td><code>INC1 -8,2</code></td><td>−9</td><td>6</td><td>10</td><td>13</td><td>14</td><td>−5</td><td>14</td><td>18</td><td>2</td><td>5</td><td>−15</td><td>−15</td><td>−11</td><td>−11</td><td>−7</td><td>−17</td></tr>
+<tr><td><code>J1P *+2</code></td><td>−9</td><td>6</td><td>10</td><td>13</td><td>14</td><td>−5</td><td>14</td><td>18</td><td>2</td><td>5</td><td>−15</td><td>−15</td><td>−11</td><td>−11</td><td>−7</td><td>−17</td></tr>
+<tr><td><code>INC1 16,2</code></td><td>7</td><td>·</td><td>·</td><td>·</td><td>·</td><td>16</td><td>·</td><td>·</td><td>·</td><td>·</td><td>2</td><td>2</td><td>10</td><td>10</td><td>18</td><td>−1</td></tr>
+<tr><td><code>LD2 K(3:3)</code></td><td>7</td><td>6</td><td>10</td><td>13</td><td>14</td><td>16</td><td>14</td><td>18</td><td>2</td><td>5</td><td>2</td><td>2</td><td>10</td><td>10</td><td>18</td><td>−1</td></tr>
+<tr><td><code>J2Z 9F</code></td><td>7</td><td>6</td><td>10</td><td>13</td><td>14</td><td>16</td><td>14</td><td>18</td><td>2</td><td>5</td><td>2</td><td>2</td><td>10</td><td>10</td><td>18</td><td>−1</td></tr>
+<tr><td><code>INC1 -28,2</code></td><td>·</td><td>−18</td><td>−13</td><td>·</td><td>·</td><td>·</td><td>9</td><td>·</td><td>−7</td><td>−7</td><td>−22</td><td>−1</td><td>·</td><td>1</td><td>12</td><td>·</td></tr>
+<tr><td><code>J1P 9F</code></td><td>·</td><td>−18</td><td>−13</td><td>·</td><td>·</td><td>·</td><td>9</td><td>·</td><td>−7</td><td>−7</td><td>−22</td><td>−1</td><td>·</td><td>1</td><td>12</td><td>·</td></tr>
+<tr><td><code>INC1 11,2</code></td><td>·</td><td>−3</td><td>3</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>23</td><td>20</td><td>−7</td><td>35</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td><code>LDA K(4:4)</code></td><td>·</td><td>−3</td><td>3</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>23</td><td>20</td><td>−7</td><td>35</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td><code>JAZ 9F</code></td><td>·</td><td>−3</td><td>3</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>23</td><td>20</td><td>−7</td><td>35</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td><code>DEC1 -5,2</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>9</td><td>·</td><td>15</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td><code>J1N 9F</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>9</td><td>·</td><td>15</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td><code>INC1 10</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>19</td><td>·</td><td>25</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td><code>9H LDA K</code></td><td>7</td><td>−3</td><td>3</td><td>13</td><td>14</td><td>16</td><td>9</td><td>18</td><td>23</td><td>19</td><td>−7</td><td>25</td><td>10</td><td>1</td><td>12</td><td>−1</td></tr>
+<tr><td><code>CMPA TABLE,1</code></td><td>7</td><td>−3</td><td>3</td><td>13</td><td>14</td><td>16</td><td>9</td><td>18</td><td>23</td><td>19</td><td>−7</td><td>25</td><td>10</td><td>1</td><td>12</td><td>−1</td></tr>
+<tr><td><code>JNE FAILURE</code></td><td>7</td><td>−3</td><td>3</td><td>13</td><td>14</td><td>16</td><td>9</td><td>18</td><td>23</td><td>19</td><td>−7</td><td>25</td><td>10</td><td>1</td><td>12</td><td>−1</td></tr>
 </tbody>
 </table>
-</div>
+
+<table class="taocp-hash-table" style="white-space:nowrap">
+<thead><tr><th>指令</th><th>IN</th><th>IS</th><th>IT</th><th>NOT</th><th>OF</th><th>ON</th><th>OR</th><th>THAT</th><th>THE</th><th>THIS</th><th>TO</th><th>WAS</th><th>WHICH</th><th>WITH</th><th>YOU</th></tr></thead>
+<tbody>
+<tr><td><code>LD1N K(1:1)</code></td><td>−9</td><td>−9</td><td>−9</td><td>−15</td><td>−16</td><td>−16</td><td>−16</td><td>−23</td><td>−23</td><td>−23</td><td>−23</td><td>−26</td><td>−26</td><td>−26</td><td>−28</td></tr>
+<tr><td><code>LD2 K(2:2)</code></td><td>−9</td><td>−9</td><td>−9</td><td>−15</td><td>−16</td><td>−16</td><td>−16</td><td>−23</td><td>−23</td><td>−23</td><td>−23</td><td>−26</td><td>−26</td><td>−26</td><td>−28</td></tr>
+<tr><td><code>INC1 -8,2</code></td><td>−2</td><td>5</td><td>6</td><td>−7</td><td>−18</td><td>−9</td><td>−5</td><td>−23</td><td>−23</td><td>−23</td><td>−15</td><td>−33</td><td>−26</td><td>−25</td><td>−20</td></tr>
+<tr><td><code>J1P *+2</code></td><td>−2</td><td>5</td><td>6</td><td>−7</td><td>−18</td><td>−9</td><td>−5</td><td>−23</td><td>−23</td><td>−23</td><td>−15</td><td>−33</td><td>−26</td><td>−25</td><td>−20</td></tr>
+<tr><td><code>INC1 16,2</code></td><td>29</td><td>·</td><td>·</td><td>25</td><td>4</td><td>22</td><td>30</td><td>1</td><td>1</td><td>1</td><td>17</td><td>−16</td><td>−2</td><td>0</td><td>12</td></tr>
+<tr><td><code>LD2 K(3:3)</code></td><td>29</td><td>5</td><td>6</td><td>25</td><td>4</td><td>22</td><td>30</td><td>1</td><td>1</td><td>1</td><td>17</td><td>−16</td><td>−2</td><td>0</td><td>12</td></tr>
+<tr><td><code>J2Z 9F</code></td><td>29</td><td>5</td><td>6</td><td>25</td><td>4</td><td>22</td><td>30</td><td>1</td><td>1</td><td>1</td><td>17</td><td>−16</td><td>−2</td><td>0</td><td>12</td></tr>
+<tr><td><code>INC1 -28,2</code></td><td>·</td><td>·</td><td>·</td><td>20</td><td>·</td><td>·</td><td>·</td><td>−26</td><td>−22</td><td>−18</td><td>·</td><td>−22</td><td>−21</td><td>−5</td><td>8</td></tr>
+<tr><td><code>J1P 9F</code></td><td>·</td><td>·</td><td>·</td><td>20</td><td>·</td><td>·</td><td>·</td><td>−26</td><td>−22</td><td>−18</td><td>·</td><td>−22</td><td>−21</td><td>−5</td><td>8</td></tr>
+<tr><td><code>INC1 11,2</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>−14</td><td>−6</td><td>2</td><td>·</td><td>11</td><td>−1</td><td>29</td><td>·</td></tr>
+<tr><td><code>LDA K(4:4)</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>−14</td><td>−6</td><td>2</td><td>·</td><td>11</td><td>−1</td><td>29</td><td>·</td></tr>
+<tr><td><code>JAZ 9F</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>−14</td><td>−6</td><td>2</td><td>·</td><td>11</td><td>−1</td><td>29</td><td>·</td></tr>
+<tr><td><code>DEC1 -5,2</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>−10</td><td>·</td><td>−2</td><td>·</td><td>·</td><td>−5</td><td>11</td><td>·</td></tr>
+<tr><td><code>J1N 9F</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>−10</td><td>·</td><td>−2</td><td>·</td><td>·</td><td>−5</td><td>11</td><td>·</td></tr>
+<tr><td><code>INC1 10</code></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>21</td><td>·</td></tr>
+<tr><td><code>9H LDA K</code></td><td>29</td><td>5</td><td>6</td><td>20</td><td>4</td><td>22</td><td>30</td><td>−10</td><td>−6</td><td>−2</td><td>17</td><td>11</td><td>−5</td><td>21</td><td>8</td></tr>
+<tr><td><code>CMPA TABLE,1</code></td><td>29</td><td>5</td><td>6</td><td>20</td><td>4</td><td>22</td><td>30</td><td>−10</td><td>−6</td><td>−2</td><td>17</td><td>11</td><td>−5</td><td>21</td><td>8</td></tr>
+<tr><td><code>JNE FAILURE</code></td><td>29</td><td>5</td><td>6</td><td>20</td><td>4</td><td>22</td><td>30</td><td>−10</td><td>−6</td><td>−2</td><td>17</td><td>11</td><td>−5</td><td>21</td><td>8</td></tr>
+</tbody>
+</table>
 
 <a id="pdf-409"></a>
 <a id="p-403"></a>
@@ -100,11 +122,13 @@ $$
 
 例如，在 MIX 计算机上，我们可以选择 $M=1009$，由以下序列计算 $h(K)$:
 
+<a id="eq-6-4-3"></a>
+
 | LOC | OP | ADDRESS | 注释 |
 | :--- | :--- | :--- | :--- |
-|  | LDX | K | $rX \leftarrow K$. |
-|  | ENTA | 0 | $rA \leftarrow 0$. |
-|  | DIV | =1009= | $rX \leftarrow K$ mod 1009. |
+|  | LDX | K | $\mathrm{rX} \leftarrow K$。 |
+|  | ENTA | 0 | $\mathrm{rA} \leftarrow 0$。 |
+|  | DIV | =1009= | $\mathrm{rX} \leftarrow K\bmod 1009$。 |
 
 <p style="text-align:right">(3)</p>
 
@@ -123,20 +147,22 @@ $$
 
 在 MIX 代码中，如果设 $M=2^m$，并采用二进制基数，则乘法散列函数是
 
+<a id="eq-6-4-5"></a>
+
 | LOC | OP | ADDRESS | 注释 |
 | :--- | :--- | :--- | :--- |
-|  | LDA | K | $rA \leftarrow K$. |
-|  | MUL | A | $rAX \leftarrow \mathtt{AK}$. |
-|  | ENTA | 0 | $rAX \leftarrow \mathtt{AK}$ mod w. |
-|  | SLB | m | 把rAX左移m个二进制位. |
+|  | LDA | K | $\mathrm{rA} \leftarrow K$。 |
+|  | MUL | A | $\mathrm{rAX} \leftarrow AK$。 |
+|  | ENTA | 0 | $\mathrm{rAX} \leftarrow AK\bmod w$。 |
+|  | SLB | m | 把 $\mathrm{rAX}$ 左移 $m$ 个二进制位。 |
 
 <p style="text-align:right">(5)</p>
 
-现在 $h(K)$ 出现在寄存器 A 中。由于 MIX 的乘法与移位指令速度相当缓慢，所以这一序列的计算时间恰好与 (3) 一样长。但在许多机器上，乘法要比除法快得多。
+现在 $h(K)$ 出现在寄存器 A 中。由于 MIX 的乘法与移位指令速度相当缓慢，所以这一序列的计算时间恰好与 [(3)](#eq-6-4-3) 一样长。但在许多机器上，乘法要比除法快得多。
 
-例如，我们可以取 $A$ 为 $w/1009$ 的近似值，所以在某种意义上，这种方法可以看作是 (3) 的推广。乘以一个常数的倒数，通常要快于除以该常数。(5) 的技巧差不多就是一种“平方取中”方法，但它有一个重要的区别：我们将会看到，与一个合适的常数相乘具有非常好的特性。
+例如，我们可以取 $A$ 为 $w/1009$ 的近似值，所以在某种意义上，这种方法可以看作是 [(3)](#eq-6-4-3) 的推广。乘以一个常数的倒数，通常要快于除以该常数。[(5)](#eq-6-4-5) 的技巧差不多就是一种“平方取中”方法，但它有一个重要的区别：我们将会看到，与一个合适的常数相乘具有非常好的特性。
 
-乘法方案的好特性之一是在 (5) 中清空 A 寄存器时不会丢失信息。在完成 (5) 之后，仅给定 rAX 的内容，可以再次确定 $K$。其原因是 $A$ 与 $w$ 互素，所以可以使用欧几里得算法寻找一个常数 $A'$，使得 $AA'\bmod w=1$。这意味着 $K=(A'(AK\bmod w))\bmod w$。换句话说，如果 $f(K)$ 表示恰在 (5) 中 SLB 指令之前寄存器 X 的内容，则
+乘法方案的好特性之一是在 [(5)](#eq-6-4-5) 中清空 A 寄存器时不会丢失信息。在完成 [(5)](#eq-6-4-5) 之后，仅给定 rAX 的内容，可以再次确定 $K$。其原因是 $A$ 与 $w$ 互素，所以可以使用欧几里得算法寻找一个常数 $A'$，使得 $AA'\bmod w=1$。这意味着 $K=(A'(AK\bmod w))\bmod w$。换句话说，如果 $f(K)$ 表示恰在 [(5)](#eq-6-4-5) 中 SLB 指令之前寄存器 X 的内容，则
 
 <a id="eq-6-4-6"></a>
 
@@ -296,26 +322,28 @@ $$
 有时，有可能对所有数据进行一次扫描，以找出将会使用哪些列表头，然后再进行另一次扫描，将所有“溢出”记录都插入空位。但这一做法经常是不切实际或根本无法实现的，我们更希望有一种技术，仅在每次记录首次进入系统时对其进行一次处理。由小弗朗西斯·威廉斯提出的以下算法可以便捷地解决这个问题 [*CACM* **2**, 6 (June 1959), 21–24]。
 
 <a id="alg-6-4-C"></a>
-**[算法 C](#alg-6-4-C) （拉链散列表的查找与插入）。** 本算法在有 $M$ 个结点的表中查找一个给定的键 $K$。如果 $K$ 不在表中，且表没有满，则插入 $K$。
-
-表中的结点用 $\mathrm{TABLE}[i]$($0\le i\le M$) 来表示，它们属于两种不同的类型：空的和已占用的。已占用的结点包含一个键字段 $\mathrm{KEY}[i]$、一个链接字段 $\mathrm{LINK}[i]$，还可能包含其他字段。
-
-<a id="pdf-415"></a>
-<a id="p-409"></a>
-
-该算法利用一个散列函数 $h(K)$。另外，还使用一个辅助变量 $R$ 来帮助寻找可用空间。当表为空时，有 $R=M+1$，在进行插入时，对于所有属于 $R\le j\le M$ 范围内的 $j$ 值，$\mathrm{TABLE}[j]$ 总是已占用的。约定 $\mathrm{TABLE}[0]$ 总是空的。
-
-**C1. [散列。]** 置 $i\leftarrow h(K)+1$。（现在 $1\le i\le M$.）
-
-**C2. [是否存在列表？]** 如果 $\mathrm{TABLE}[i]$ 是空的，则转至 C6。（否则，$\mathrm{TABLE}[i]$ 是已占用的。我们将查看从这里开始的已占用结点的列表。）
-
-**C3. [比较。]** 如果 $K=\mathrm{KEY}[i]$，则本算法成功结束。
-
-**C4. [前进到下一项。]** 如果 $\mathrm{LINK}[i]\ne0$，则置 $i\leftarrow\mathrm{LINK}[i]$ 并返回 C3。
-
-**C5. [寻找空结点。]** （查找失败，我们希望找到表中的一个空位置。）将 $R$ 减少一次或多次，直到找到使 $\mathrm{TABLE}[R]$ 为空的 $R$ 值为止。如果 $R=0$，则本算法以溢出结束（没有空结点）。否则，置 $\mathrm{LINK}[i]\leftarrow R$，$i\leftarrow R$。
-
-**C6. [插入新键。]** 将 $\mathrm{TABLE}[i]$ 标记为已占用的结点，并置 $\mathrm{KEY}[i]\leftarrow K$，$\mathrm{LINK}[i]\leftarrow0$. ∎
+> [!NOTE] [算法 C](#alg-6-4-C) （拉链散列表的查找与插入）。
+>
+> 本算法在有 $M$ 个结点的表中查找一个给定的键 $K$。如果 $K$ 不在表中，且表没有满，则插入 $K$。
+>
+> 表中的结点用 $\mathrm{TABLE}[i]$($0\le i\le M$) 来表示，它们属于两种不同的类型：空的和已占用的。已占用的结点包含一个键字段 $\mathrm{KEY}[i]$、一个链接字段 $\mathrm{LINK}[i]$，还可能包含其他字段。
+>
+> <a id="pdf-415"></a>
+> <a id="p-409"></a>
+>
+> 该算法利用一个散列函数 $h(K)$。另外，还使用一个辅助变量 $R$ 来帮助寻找可用空间。当表为空时，有 $R=M+1$，在进行插入时，对于所有属于 $R\le j\le M$ 范围内的 $j$ 值，$\mathrm{TABLE}[j]$ 总是已占用的。约定 $\mathrm{TABLE}[0]$ 总是空的。
+>
+> **C1. [散列。]** 置 $i\leftarrow h(K)+1$。（现在 $1\le i\le M$。）
+>
+> **C2. [是否存在列表？]** 如果 $\mathrm{TABLE}[i]$ 是空的，则转至 C6。（否则，$\mathrm{TABLE}[i]$ 是已占用的。我们将查看从这里开始的已占用结点的列表。）
+>
+> **C3. [比较。]** 如果 $K=\mathrm{KEY}[i]$，则本算法成功结束。
+>
+> **C4. [前进到下一项。]** 如果 $\mathrm{LINK}[i]\ne0$，则置 $i\leftarrow\mathrm{LINK}[i]$ 并返回 C3。
+>
+> **C5. [寻找空结点。]** （查找失败，我们希望找到表中的一个空位置。）将 $R$ 减少一次或多次，直到找到使 $\mathrm{TABLE}[R]$ 为空的 $R$ 值为止。如果 $R=0$，则本算法以溢出结束（没有空结点）。否则，置 $\mathrm{LINK}[i]\leftarrow R$，$i\leftarrow R$。
+>
+> **C6. [插入新键。]** 将 $\mathrm{TABLE}[i]$ 标记为已占用的结点，并置 $\mathrm{KEY}[i]\leftarrow K$，$\mathrm{LINK}[i]\leftarrow0$。　∎
 
 <a id="fig-6-39"></a>
 ![图39 拉链散列表的查找与插入](/figures/v3/fig-6-39.svg)
@@ -346,7 +374,7 @@ $$
 
 ### 程序 C（拉链散列表的查找与插入）
 
-**程序 C （拉链散列表的查找与插入）。** 为方便起见，假定键的长度仅为 3 个字节，结点表示如下：
+为方便起见，假定键的长度仅为 3 个字节，结点表示如下：
 
 <table class="taocp-mix-table">
 <tbody>
@@ -363,7 +391,7 @@ $$
 | ---: | :--- | :--- | :--- | :---: | :--- |
 | 01 | `KEY` | `EQU` | `3:5` |  |  |
 | 02 | `LINK` | `EQU` | `0:2` |  |  |
-| 03 | `START` | `LDX` | `K` | $1$ | **C1. 散列.** |
+| 03 | `START` | `LDX` | `K` | $1$ | **C1. 散列。** |
 | 04 |  | `ENTA` | `0` | $1$ |  |
 | 05 |  | `DIV` | `=M=` | $1$ |  |
 | 06 |  | `STX` | `*+1(0:2)` | $1$ |  |
@@ -371,33 +399,33 @@ $$
 | 08 |  | `INC1` | `1` | $1$ |  |
 | 09 |  | `LDA` | `K` | $1$ |  |
 | 10 |  | `LD2` | `TABLE,1(LINK)` | $1$ | **C2. 是否存在列表？** |
-| 11 |  | `J2N` | `6F` | $1$ | 如果TABLE[i]是空的，则转至C6. |
-| 12 |  | `CMPA` | `TABLE,1(KEY)` | $A$ | **C3. 比较.** |
-| 13 |  | `JE` | `SUCCESS` | $A$ | 如果$K=\mathtt{KEY}[i]$,则退出. |
-| 14 |  | `J2Z` | `5F` | $A-S1$ | 如果$\mathtt{LINK}[i]=0$,则转至C5. |
-| 15 | `4H` | `ENT1` | `0,2` | $C-1$ | **C4. 前进到下一项.** |
-| 16 |  | `CMPA` | `TABLE,1(KEY)` | $C-1$ | **C3. 比较.** |
-| 17 |  | `JE` | `SUCCESS` | $C-1$ | 如果$K=\mathtt{KEY}[i]$,则退出. |
+| 11 |  | `J2N` | `6F` | $1$ | 如果 $\mathtt{TABLE}[i]$ 是空的，则转至 C6。 |
+| 12 |  | `CMPA` | `TABLE,1(KEY)` | $A$ | **C3. 比较。** |
+| 13 |  | `JE` | `SUCCESS` | $A$ | 如果 $K=\mathtt{KEY}[i]$，则退出。 |
+| 14 |  | `J2Z` | `5F` | $A-S1$ | 如果 $\mathtt{LINK}[i]=0$，则转至 C5。 |
+| 15 | `4H` | `ENT1` | `0,2` | $C-1$ | **C4. 前进到下一项。** |
+| 16 |  | `CMPA` | `TABLE,1(KEY)` | $C-1$ | **C3. 比较。** |
+| 17 |  | `JE` | `SUCCESS` | $C-1$ | 如果 $K=\mathtt{KEY}[i]$，则退出。 |
 | 18 |  | `LD2` | `TABLE,1(LINK)` | $C-1-S2$ |  |
-| 19 |  | `J2NZ` | `4B` | $C-1-S2$ | 如果$\mathtt{LINK}[i] \ne 0$,则前进. |
-| 20 | `5H` | `LD2` | `R` | $A-S$ | **C5. 寻找空结点.** |
-| 21 |  | `DEC2` | `1` | $T$ | $R \leftarrow R-1$. |
+| 19 |  | `J2NZ` | `4B` | $C-1-S2$ | 如果 $\mathtt{LINK}[i] \ne 0$，则前进。 |
+| 20 | `5H` | `LD2` | `R` | $A-S$ | **C5. 寻找空结点。** |
+| 21 |  | `DEC2` | `1` | $T$ | $R \leftarrow R-1$。 |
 | 22 |  | `LDX` | `TABLE,2` | $T$ |  |
-| 23 |  | `JXNN` | `*-2` | $T$ | 重复直到TABLE[R]为空. |
-| 24 |  | `J2Z` | `OVERFLOW` | $A-S$ | 如果没有空结点，则退出. |
-| 25 |  | `ST2` | `TABLE,1(LINK)` | $A-S$ | $\mathtt{LINK}[i] \leftarrow R$. |
-| 26 |  | `ENT1` | `0,2` | $A-S$ | $i \leftarrow R$. |
-| 27 |  | `ST2` | `R` | $A-S$ | 更新内存中的R. |
-| 28 | `6H` | `STZ` | `TABLE,1(LINK)` | $1-S$ | **C6. 插入新键.** $\mathtt{LINK}[i] \leftarrow 0$. |
-| 29 |  | `STA` | `TABLE,1(KEY)` | $1-S$ | $\mathtt{KEY}[i] \leftarrow K$. |
+| 23 |  | `JXNN` | `*-2` | $T$ | 重复直到 $\mathtt{TABLE}[R]$ 为空。 |
+| 24 |  | `J2Z` | `OVERFLOW` | $A-S$ | 如果没有空结点，则退出。 |
+| 25 |  | `ST2` | `TABLE,1(LINK)` | $A-S$ | $\mathtt{LINK}[i] \leftarrow R$。 |
+| 26 |  | `ENT1` | `0,2` | $A-S$ | $i \leftarrow R$。 |
+| 27 |  | `ST2` | `R` | $A-S$ | 更新内存中的 $R$。 |
+| 28 | `6H` | `STZ` | `TABLE,1(LINK)` | $1-S$ | **C6. 插入新键。** $\mathtt{LINK}[i] \leftarrow 0$。 |
+| 29 |  | `STA` | `TABLE,1(KEY)` | $1-S$ | $\mathtt{KEY}[i] \leftarrow K$。 |
 
 此程序的运行时间取决于
 
 $C=$ 在查找时探查的表项数目；
 
-$A=[\text{初始探查找到一个已占用结点}]$;
+$A=[\text{初次探查命中已占用结点}]$；
 
-$S=[\text{查找成功}]$;
+$S=[\text{查找成功}]$；
 
 $T=$ 在寻找空结点时，所探查的表项数目。
 
@@ -495,18 +523,29 @@ $$
 >
 > 本算法利用散列函数 $h(K)$，它使用线性探查序列 [(20)](#eq-6-4-20) 来对表寻址。对该序列的修改将在下面讨论。
 >
-> - **L1. [散列。]** 置 $i\leftarrow h(K)$。（现在 $0\le i<M$.）
+> - **L1. [散列。]** 置 $i\leftarrow h(K)$。（现在 $0\le i<M$。）
 >
 > - **L2. [比较。]** 如果 $\mathrm{TABLE}[i]$ 为空，则转至 L4。否则，如果 $\mathrm{KEY}[i]=K$，则算法成功结束。
 >
 > - **L3. [前进到下一项。]** 置 $i\leftarrow i-1$。如果现在 $i<0$，则置 $i\leftarrow i+M$。返回到 L2。
 >
-> - **L4. [插入。]** （查找失败。）如果 $N=M-1$，则算法以溢出结束。（这一算法在 $N=M-1$ 时认为表是满的，而不是当 $N=M$ 时做此判断。见[习题 15](#ex-6-4-15).）否则，置 $N\leftarrow N+1$，将 $\mathrm{TABLE}[i]$ 标记为已占用，并置 $\mathrm{KEY}[i]\leftarrow K$. ∎
+> - **L4. [插入。]** （查找失败。）如果 $N=M-1$，则算法以溢出结束。（这一算法在 $N=M-1$ 时认为表是满的，而不是当 $N=M$ 时做此判断。见[习题 15](#ex-6-4-15)。）否则，置 $N\leftarrow N+1$，将 $\mathrm{TABLE}[i]$ 标记为已占用，并置 $\mathrm{KEY}[i]\leftarrow K$。　∎
 
 [图 41](#fig-6-41) 显示了在利用[算法 L](#alg-6-4-L) 插入 7 个示例键 [(11)](#eq-6-4-11) 时所发生的情况，所使用的各个散列码是 2, 7, 1, 8, 2, 8, 1: 最后三个键 FEM、SEKS 和 SYV 已经由其初始位置 $h(K)$ 转移开。
 
 <a id="fig-6-41"></a>
-![图41 线性开放寻址](/figures/v3/fig-6-41.svg)
+
+<table aria-label="图 41　线性开放寻址，左侧为槽号，右侧为键。槽 3 和槽 4 为空。" style="border-collapse:collapse"><tbody>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">0</th><td style="border:1px solid currentColor;text-align:center;min-width:5em">FEM</td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">1</th><td style="border:1px solid currentColor;text-align:center;min-width:5em">TRE</td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">2</th><td style="border:1px solid currentColor;text-align:center;min-width:5em">EN</td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">3</th><td style="border:1px solid currentColor;text-align:center;min-width:5em" aria-label="空槽"></td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">4</th><td style="border:1px solid currentColor;text-align:center;min-width:5em" aria-label="空槽"></td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">5</th><td style="border:1px solid currentColor;text-align:center;min-width:5em">SYV</td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">6</th><td style="border:1px solid currentColor;text-align:center;min-width:5em">SEKS</td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">7</th><td style="border:1px solid currentColor;text-align:center;min-width:5em">TO</td></tr>
+<tr style="background:transparent;border:0"><th scope="row" style="border:0;background:transparent;text-align:right;font-weight:normal">8</th><td style="border:1px solid currentColor;text-align:center;min-width:5em">FIRE</td></tr>
+</tbody></table>
 
 <div class="figure-caption">
 
@@ -525,29 +564,31 @@ $$
 
 | 行号 | LOC | OP | ADDRESS | 次数 | 注释 |
 | ---: | :--- | :--- | :--- | :---: | :--- |
-| 01 | `START` | `LDX` | `K` | $1$ | **L1. 散列.** |
+| 01 | `START` | `LDX` | `K` | $1$ | **L1. 散列。** |
 | 02 |  | `ENTA` | `0` | $1$ |  |
 | 03 |  | `DIV` | `=M=` | $1$ |  |
 | 04 |  | `STX` | `*+1(0:2)` | $1$ |  |
-| 05 |  | `ENT1` | `*` | $1$ | $i \leftarrow h$(K). |
+| 05 |  | `ENT1` | `*` | $1$ | $i \leftarrow h(K)$。 |
 | 06 |  | `LDA` | `K` | $1$ |  |
 | 07 |  | `JMP` | `2F` | $1$ |  |
-| 08 | `8H` | `INC1` | `M+1` | $E$ | **L3. 前进到下一项.** |
-| 09 | `3H` | `DEC1` | `1` | $C+E-1$ | $i \leftarrow i-1$. |
-| 10 | `2H` | `CMPA` | `TABLE,1` | $C+E$ | **L2. 比较.** |
-| 11 |  | `JE` | `SUCCESS` | $C+E$ | 如果$K=\mathtt{KEY}[i]$,则退出. |
+| 08 | `8H` | `INC1` | `M+1` | $E$ | **L3. 前进到下一项。** |
+| 09 | `3H` | `DEC1` | `1` | $C+E-1$ | $i \leftarrow i-1$。 |
+| 10 | `2H` | `CMPA` | `TABLE,1` | $C+E$ | **L2. 比较。** |
+| 11 |  | `JE` | `SUCCESS` | $C+E$ | 如果 $K=\mathtt{KEY}[i]$，则退出。 |
 | 12 |  | `LDX` | `TABLE,1` | $C+E-S$ |  |
-| 13 |  | `JXNZ` | `3B` | $C+E-S$ | 如果TABLE[i]不为空，则转至L3. |
-| 14 |  | `J1N` | `8B` | $E+1-S$ | 如果i=-1,则令$i \leftarrow M$并转至L3. |
-| 15 | `4H` | `LDX` | `VACANCIES` | $1-S$ | **L4. 插入.** |
-| 16 |  | `JXZ` | `OVERFLOW` | $1-S$ | 如果$N=M$-1,则溢出并退出. |
+| 13 |  | `JXNZ` | `3B` | $C+E-S$ | 如果 $\mathtt{TABLE}[i]$ 不为空，则转至 L3。 |
+| 14 |  | `J1N` | `8B` | $E+1-S$ | 如果 $i=-1$，则令 $i \leftarrow M$ 并转至 L3。 |
+| 15 | `4H` | `LDX` | `VACANCIES` | $1-S$ | **L4. 插入。** |
+| 16 |  | `JXZ` | `OVERFLOW` | $1-S$ | 如果 $N=M-1$，则溢出并退出。 |
 | 17 |  | `DECX` | `1` | $1-S$ |  |
-| 18 |  | `STX` | `VACANCIES` | $1-S$ | 将N加1. |
-| 19 |  | `STA` | `TABLE,1` | $1-S$ | $\mathtt{TABLE}[i] \leftarrow K$. |
+| 18 |  | `STX` | `VACANCIES` | $1-S$ | 将 $N$ 加 1。 |
+| 19 |  | `STA` | `TABLE,1` | $1-S$ | $\mathtt{TABLE}[i] \leftarrow K$。 |
 
 和在[程序 C](#prog-6-4-C) 中一样，变量 $C$ 表示探查的次数，$S$ 告知查找是否成功。变量 $E$ 可以忽略，只有在进行一次假的探查 $\mathrm{TABLE}[-1]$ 时，该变量才为 1，这是因为其平均值为 $(C-1)/M$。
 
 线性探查的经验表明，在表开始变满之前，这个算法的运行情况一直很好。但这个过程最终会慢下来，因为长时间的查找过程会出现得越来越频繁。考虑以下假想散列表可以理解出现这个特性的原因，其中 $M=19$，$N=9$:
+
+<a id="eq-6-4-21"></a>
 
 ![式21 十九位置散列表，阴影表示已占用](/figures/v3/eq-6-4-21.svg)
 
@@ -555,7 +596,7 @@ $$
 
 阴影方框表示已占用的位置。下一个插入到表中的键 $K$ 将进入 10 个空位置之一，但它们的概率并不相等。事实上，如果 $11\le h(K)\le15$，则 $K$ 会被插入到位置 11，只有当 $h(K)=8$ 时，它才会落入位置 8。因此，进入位置 11 的可能性是进入位置 8 的 5 倍。长列表可能会变得更长。
 
-这个现象本身还不足以说明线性探查的性能为什么比较差，因为[算法 C](#alg-6-4-C) 中也存在类似情况。（在[算法 C](#alg-6-4-C) 中，一个长度为 4 的列表，其概率为长度为 1 的列表的 4 倍。）当 (21) 中像 4 或 16 这样的单元格被占用时，才会真正遇到问题。这时，两个分离列表被结合在一起，而[算法 C](#alg-6-4-C) 中的列表每次增长的步数绝对不会超过一步。因此，当 $N$ 接近 $M$ 时，线性探查的性能会快速下降。
+这个现象本身还不足以说明线性探查的性能为什么比较差，因为[算法 C](#alg-6-4-C) 中也存在类似情况。（在[算法 C](#alg-6-4-C) 中，一个长度为 4 的列表，其概率为长度为 1 的列表的 4 倍。）当 [(21)](#eq-6-4-21) 中像 4 或 16 这样的单元格被占用时，才会真正遇到问题。这时，两个分离列表被结合在一起，而[算法 C](#alg-6-4-C) 中的列表每次增长的步数绝对不会超过一步。因此，当 $N$ 接近 $M$ 时，线性探查的性能会快速下降。
 
 <a id="pdf-420"></a>
 <a id="p-414"></a>
@@ -604,12 +645,14 @@ $$
 <a id="pdf-421"></a>
 <a id="p-415"></a>
 
-如果 $M=2^m$，而且正在使用乘法散列，只需要左再多移 $m$ 个二进制位，并与 1“求或”，即可求得 $h_2(K)$。这样，(5) 中的代码序列后面应当跟上
+如果 $M=2^m$，而且正在使用乘法散列，只需要左再多移 $m$ 个二进制位，并与 1“求或”，即可求得 $h_2(K)$。这样，[(5)](#eq-6-4-5) 中的代码序列后面应当跟上
+
+<a id="eq-6-4-24"></a>
 
 | LOC | OP | ADDRESS | 注释 |
 | :--- | :--- | :--- | :--- |
-|  | ENTA | 0 | 清空rA. |
-|  | SLB | m | 将rAX左移m个二进制位. |
+|  | ENTA | 0 | 清空 $\mathrm{rA}$。 |
+|  | SLB | m | 将 $\mathrm{rAX}$ 左移 $m$ 个二进制位。 |
 |  | OR | =1= | $\mathrm{rA} \leftarrow \mathrm{rA} \mathbin{\mid} 1$。 |
 
 <p style="text-align:right">(24)</p>
@@ -637,39 +680,39 @@ $$
 
 ### 程序 D（使用两次散列的开放寻址）
 
-**程序 D （使用两次散列的开放寻址）。** 由于这个算法基本上与[算法 L](#alg-6-4-L) 相同，所以不再给出注释。$\mathrm{rI2}\equiv c-1$。
+由于这个算法基本上与[算法 L](#alg-6-4-L) 相同，所以不再给出注释。$\mathrm{rI2}\equiv c-1$。
 
-| 行号 | LOC | OP | ADDRESS | 次数 | 注释 |
-| ---: | :--- | :--- | :--- | :---: | :--- |
-| 01 | `START` | `LDX` | `K` | $1$ |  |
-| 02 |  | `ENTA` | `0` | $1$ |  |
-| 03 |  | `DIV` | `=M=` | $1$ |  |
-| 04 |  | `STX` | `*+1(0:2)` | $1$ |  |
-| 05 |  | `ENT1` | `*` | $1$ |  |
-| 06 |  | `LDX` | `TABLE,1` | $1$ |  |
-| 07 |  | `CMPX` | `K` | $1$ |  |
-| 08 |  | `JE` | `SUCCESS` | $1$ |  |
-| 09 |  | `JXZ` | `4F` | $1-S1$ |  |
-| 10 |  | `SRAX` | `5` | $A-S1$ |  |
-| 11 |  | `DIV` | `=M-2=` | $A-S1$ |  |
-| 12 |  | `STX` | `*+1(0:2)` | $A-S1$ |  |
-| 13 |  | `ENT2` | `*` | $A-S1$ |  |
-| 14 |  | `LDA` | `K` | $A-S1$ |  |
-| 15 | `3H` | `DEC1` | `1,2` | $C-1$ |  |
-| 16 |  | `J1NN` | `*+2` | $C-1$ |  |
-| 17 |  | `INC1` | `M` | $B$ |  |
-| 18 |  | `CMPA` | `TABLE,1` | $C-1$ |  |
-| 19 |  | `JE` | `SUCCESS` | $C-1$ |  |
-| 20 |  | `LDX` | `TABLE,1` | $C-1-S2$ |  |
-| 21 |  | `JXNZ` | `3B` | $C-1-S2$ |  |
-| 22 | `4H` | `LDX` | `VACANCIES` | $1-S$ |  |
-| 23 |  | `JXZ` | `OVERFLOW` | $1-S$ |  |
-| 24 |  | `DECX` | `1` | $1-S$ |  |
-| 25 |  | `STX` | `VACANCIES` | $1-S$ |  |
-| 26 |  | `LDA` | `K` | $1-S$ |  |
-| 27 |  | `STA` | `TABLE,1` | $1-S$ |  |
+| 行号 | LOC | OP | ADDRESS | 次数 |
+| ---: | :--- | :--- | :--- | :---: |
+| 01 | `START` | `LDX` | `K` | $1$ |
+| 02 |  | `ENTA` | `0` | $1$ |
+| 03 |  | `DIV` | `=M=` | $1$ |
+| 04 |  | `STX` | `*+1(0:2)` | $1$ |
+| 05 |  | `ENT1` | `*` | $1$ |
+| 06 |  | `LDX` | `TABLE,1` | $1$ |
+| 07 |  | `CMPX` | `K` | $1$ |
+| 08 |  | `JE` | `SUCCESS` | $1$ |
+| 09 |  | `JXZ` | `4F` | $1-S1$ |
+| 10 |  | `SRAX` | `5` | $A-S1$ |
+| 11 |  | `DIV` | `=M-2=` | $A-S1$ |
+| 12 |  | `STX` | `*+1(0:2)` | $A-S1$ |
+| 13 |  | `ENT2` | `*` | $A-S1$ |
+| 14 |  | `LDA` | `K` | $A-S1$ |
+| 15 | `3H` | `DEC1` | `1,2` | $C-1$ |
+| 16 |  | `J1NN` | `*+2` | $C-1$ |
+| 17 |  | `INC1` | `M` | $B$ |
+| 18 |  | `CMPA` | `TABLE,1` | $C-1$ |
+| 19 |  | `JE` | `SUCCESS` | $C-1$ |
+| 20 |  | `LDX` | `TABLE,1` | $C-1-S2$ |
+| 21 |  | `JXNZ` | `3B` | $C-1-S2$ |
+| 22 | `4H` | `LDX` | `VACANCIES` | $1-S$ |
+| 23 |  | `JXZ` | `OVERFLOW` | $1-S$ |
+| 24 |  | `DECX` | `1` | $1-S$ |
+| 25 |  | `STX` | `VACANCIES` | $1-S$ |
+| 26 |  | `LDA` | `K` | $1-S$ |
+| 27 |  | `STA` | `TABLE,1` | $1-S$ |
 
-这个程序中的频率计数 $A,C,\mathrm{S1},\mathrm{S2}$ 与前面[程序 C](#prog-6-4-C) 中的解释类似。另一个变量 $B$ 的平均值大约是 $(C-1)/2$。（如果将 $h_2(K)$ 的范围限制为比如 $1\le h_2(K)\le M/2$，则 $B$ 大约仅为 $(C-1)/4$。这个速度提高幅度可能不足以弥补探查次数的显著增大。）当表中存在 $N=\alpha M$ 个键时，在一次失败查找中，$A$ 的平均值当然是 $\alpha$，在成功查找中 $A=1$。和在[算法 C](#alg-6-4-C) 中一样，一次成功查找中 $\mathrm{S1}$ 的平均值为 $1-((N-1)/M)/2\approx1-\dfrac12\alpha$。平均探查次数很难准确判定，但试验测试结果与下面针对“均匀探查”推导的公式非常一致，即当 $h_1(K)$ 和 $h_2(K)$ 独立时，有
+这个程序中的频率计数 $A,C,\mathrm{S1},\mathrm{S2}$ 与前面[程序 C](#prog-6-4-C) 中的解释类似。另一个变量 $B$ 的平均值大约是 $(C-1)/2$。（如果将 $h_2(K)$ 的范围限制为比如 $1\le h_2(K)\le M/2$，则 $B$ 大约仅为 $(C-1)/4$。这个速度提高幅度可能不足以弥补探查次数的显著增大。）当表中存在 $N=\alpha M$ 个键时，在一次失败查找中，$A$ 的平均值当然是 $\alpha$，在成功查找中 $A=1$。和在[算法 C](#alg-6-4-C) 中一样，一次成功查找中 $\mathrm{S1}$ 的平均值为 $1-(N-1)/(2M)\approx1-\alpha/2$。平均探查次数很难准确判定，但试验测试结果与下面针对“均匀探查”推导的公式非常一致，即当 $h_1(K)$ 和 $h_2(K)$ 独立时，有
 
 <a id="eq-6-4-26"></a>
 
@@ -710,15 +753,17 @@ $$
 
 由于[算法 L](#alg-6-4-L) 中每次探查耗费的时间稍少一些，所以只有当表变满时，两次散列才有优势。[图 42](#fig-6-42) 对比了程序 L、[程序 D](#prog-6-4-D) 和经过修改的[程序 D](#prog-6-4-D) 的平均运行时间。经过修改的[程序 D](#prog-6-4-D) 涉及二次群聚，将第 10–13 行比较缓慢的 $h_2(K)$ 计算用以下三条指令代替：
 
+<a id="eq-6-4-30"></a>
+
 | LOC | OP | ADDRESS | 注释 |
 | :--- | :--- | :--- | :--- |
-|  | ENN2 | 1-M,1 | $c \leftarrow M-i$. |
+|  | ENN2 | 1-M,1 | $c \leftarrow M-i$。 |
 |  | J1NZ | *+2 |  |
-|  | ENT2 | 0 | 如果$i=0$,$c \leftarrow 1$. |
+|  | ENT2 | 0 | 如果 $i=0$，则 $c \leftarrow 1$。 |
 
 <p style="text-align:right">(30)</p>
 
-[程序 D](#prog-6-4-D) 耗费的总时间是 $8C+19A+B+26-13S-17\mathrm{S1}$ 个时间单位。在一次成功查找中，(30) 所节省的时间大约是 $15(A-\mathrm{S1})\approx7.5\alpha$。在此情况下，二次群聚优先于独立的两次散列。
+[程序 D](#prog-6-4-D) 耗费的总时间是 $8C+19A+B+26-13S-17\mathrm{S1}$ 个时间单位。在一次成功查找中，[(30)](#eq-6-4-30) 所节省的时间大约是 $15(A-\mathrm{S1})\approx7.5\alpha$。在此情况下，二次群聚优先于独立的两次散列。
 
 <a id="fig-6-42"></a>
 ![图42 三种开放寻址方案的成功查找运行时间](/figures/v3/fig-6-42.svg)
@@ -731,11 +776,13 @@ $$
 
 在一台二进制计算机中，比如说，如果 $M$ 是大于 512 的素数，可以采用另一种方法来加快 $h_2(K)$ 的计算，将第 10–13 行用以下代码代替
 
+<a id="eq-6-4-31"></a>
+
 | LOC | OP | ADDRESS | 注释 |
 | :--- | :--- | :--- | :--- |
-|  | AND | =511= | $rA \leftarrow rA$ mod 512. |
+|  | AND | =511= | $\mathrm{rA} \leftarrow \mathrm{rA}\bmod 512$。 |
 |  | STA | *+1(0:2) |  |
-|  | ENT2 | * | $c \leftarrow \mathrm{rA}+1$. |
+|  | ENT2 | * | $c \leftarrow \mathrm{rA}+1$。 |
 
 <p style="text-align:right">(31)</p>
 
@@ -765,14 +812,14 @@ $$
 
 布伦特的想法是像下面这样改变[算法 D](#alg-6-4-D) 的插入过程。假定一次失败查找已经探查了位置 $p_0,p_1,\ldots,p_{t-1},p_t$，其中 $p_j=(h_1(K)-jh_2(K))\bmod M$，且 $\mathrm{TABLE}[p_t]$ 为空。如果 $t\le1$，则像通常一样在位置 $p_t$ 处插入 $K$。但如果 $t\ge2$，则计算 $c_0=h_2(K_0)$，其中 $K_0=\mathrm{KEY}[p_0]$，并查看 $\mathrm{TABLE}[(p_0-c_0)\bmod M]$ 是否为空。如果为空，则将其设定为 $\mathrm{TABLE}[p_0]$，然后在位置 $p_0$ 处插入 $K$。这样会将 $K_0$ 的检索时间增大一步，但对 $K$ 的检索时间减少 $t\ge2$ 步，所以最终结果是改进的。
 
-类似地，如果 $\mathrm{TABLE}[(p_0-c_0)\bmod M]$ 已占用，且 $t\ge3$，则尝试 $\mathrm{TABLE}[(p_0-2c_0)\bmod M]$。如果它也满了，则计算 $c_1=h_2(\mathrm{KEY}[p_1])$，并尝试 $\mathrm{TABLE}[(p_1-c_1)\bmod M]$。以此类推。一般来说，令 $c_j=h_2(\mathrm{KEY}[p_j])$，且 $p_{j,k}=(p_j-kc_j)\bmod M$，如果发现对于所有满足 $j+k<r$ 的下标 $j$ 和 $k$，$\mathrm{TABLE}[p_{j,k}]$ 都已经被占用，而且如果 $t\ge r+1$，则查看 $\mathrm{TABLE}[p_{0,r}],\mathrm{TABLE}[p_{1,r-1}],\ldots,\mathrm{TABLE}[p_{r-1,1}]$。如果第一个空缺位置出现在位置 $p_{j,r-j}$ 处，则令 $\mathrm{TABLE}[p_{j,r-j}]\leftarrow\mathrm{TABLE}[p_j]$，并将 $K$ 插入位置 $p_j$。
+类似地，如果 $\mathrm{TABLE}[(p_0-c_0)\bmod M]$ 已占用，且 $t\ge3$，则尝试 $\mathrm{TABLE}[(p_0-2c_0)\bmod M]$。如果它也满了，则计算 $c_1=h_2(\mathrm{KEY}[p_1])$，并尝试 $\mathrm{TABLE}[(p_1-c_1)\bmod M]$。以此类推。一般来说，令 $c_j=h_2(\mathrm{KEY}[p_j])$，且 $p_{j,k}=(p_j-kc_j)\bmod M$，如果发现对于所有满足 $j+k<r$ 的下标 $j$ 和 $k$，$\mathrm{TABLE}[p_{j,k}]$ 都已经被占用，而且如果 $t\ge r+1$，则查看 $\mathrm{TABLE}[p_{0,r}],\allowbreak \mathrm{TABLE}[p_{1,r-1}],\allowbreak \ldots,\mathrm{TABLE}[p_{r-1,1}]$。如果第一个空缺位置出现在位置 $p_{j,r-j}$ 处，则令 $\mathrm{TABLE}[p_{j,r-j}]\leftarrow\mathrm{TABLE}[p_j]$，并将 $K$ 插入位置 $p_j$。
 
 布伦特的分析表明，每次成功查找的平均探查次数缩减到第 427 页的[图 44](#fig-6-44) 所示的级别，最大值大约为 2.49。
 
 <a id="pdf-424"></a>
 <a id="p-418"></a>
 
-布伦特变形没有缩减失败查找中的探查数 $t+1$。它仍然保持在[式 (26)](#eq-6-4-26) 所示的级别，当表变满时，其趋近于 $(M+1)/2$。根据布伦特的分析，每次插入需要计算的平均次数 $h_2$ 为 $\alpha^2+\alpha^5+\dfrac13\alpha^6+\cdots$，最终趋近于 $\Theta(\sqrt M)$。在判断如何进行插入时增加探查的表位置数目大约为 $\alpha^2+\alpha^4+\dfrac43\alpha^5+\alpha^6+\cdots$。
+布伦特变形没有缩减失败查找中的探查数 $t+1$。它仍然保持在[式 (26)](#eq-6-4-26) 所示的级别，当表变满时，其趋近于 $(M+1)/2$。根据布伦特的分析，每次插入需要计算的平均次数 $h_2$ 为 $\alpha^2+\alpha^5+\alpha^6/3+\cdots$，最终趋近于 $\Theta(\sqrt M)$。在判断如何进行插入时增加探查的表位置数目大约为 $\alpha^2+\alpha^4+4\alpha^5/3+\alpha^6+\cdots$。
 
 埃弗雷姆·马利亚奇已经对布伦特变形进行了试验 [*Comp. J.* **20** (1977), 137–140]，戈内和芒罗获得了其他一些结果 [*SICOMP* **8** (1979), 463–478]。
 
@@ -1081,6 +1128,8 @@ $$
 
 例如，如果为每个排列都指定概率 $1/M!$，容易看出，所得到的正是前面在 [(32)](#eq-6-4-32) 和 [(34)](#eq-6-4-34) 中已经分析过的均匀探查的特性。但是，当 $M=4$ 和 $N=2$ 时，厄尔曼找到了一个示例，它的 $C'_N$ 要小于在均匀探查时得到的值 $5/3$。在他的构造中，除了以下 6 个排列外，所有其他排列的概率均指定为 0:
 
+<a id="eq-6-4-52"></a>
+
 | 排列 | 概率 | 排列 | 概率 |
 |:---:|:---:|:---:|:---:|
 | <span style="white-space:nowrap">0 1 2 3</span> | $(1+2\epsilon)/6$ | <span style="white-space:nowrap">1 0 3 2</span> | $(1+2\epsilon)/6$ |
@@ -1089,13 +1138,15 @@ $$
 
 <p style="text-align:right">(52)</p>
 
-粗略地说，第一次探查趋向于 2 或 3，而第二次探查总是 0 或 1。插入第三项所需要的平均探查次数 $C'_2$ 是 $5/3-\dfrac19\epsilon+O(\epsilon^2)$，所以我们取 $\epsilon$ 为一个小的正值，就可以改进均匀探查。
+粗略地说，第一次探查趋向于 2 或 3，而第二次探查总是 0 或 1。插入第三项所需要的平均探查次数 $C'_2$ 是 $5/3-\epsilon/9+O(\epsilon^2)$，所以我们取 $\epsilon$ 为一个小的正值，就可以改进均匀探查。
 
 然而，这些概率对应的 $C'_1$ 的值是 $23/18+O(\epsilon)$，它大于 $5/4$ （均匀探查的值）。厄尔曼证明了：对于某个 $N$ 值，任何能够满足 $C'_N<(M+1)/(M+1-N)$ 的概率指派，总是意味着对于某个 $n<N$，有 $C'_n>(M+1)/(M+1-n)$。我们不可能在所有时间内都胜过均匀探查。
 
-实际上，一次成功查找的探查次数 $C_N$ 是一种优于 $C'_N$ 的度量。(52) 中的排列不会对于任意 $N$ 值都得到 $C_N$ 的改进值，实际上，厄尔曼猜测：没有任何一种概率指定能够使 $C_N$ 小于均匀探查的值 $((M+1)/N)(H_{M+1}-H_{M+1-N})$。姚期智通过证明当 $N=\alpha M$ 和 $M\to\infty$ 时的极限成本总是 $\ge (1/\alpha)\ln(1/(1-\alpha))$，证明了这个猜想的一个渐近形式 [*JACM* **32** (1985), 687–693]。
+实际上，一次成功查找的探查次数 $C_N$ 是一种优于 $C'_N$ 的度量。[(52)](#eq-6-4-52) 中的排列不会对于任意 $N$ 值都得到 $C_N$ 的改进值，实际上，厄尔曼猜测：没有任何一种概率指定能够使 $C_N$ 小于均匀探查的值 $((M+1)/N)(H_{M+1}-H_{M+1-N})$。姚期智通过证明当 $N=\alpha M$ 和 $M\to\infty$ 时的极限成本总是 $\ge (1/\alpha)\ln(1/(1-\alpha))$，证明了这个猜想的一个渐近形式 [*JACM* **32** (1985), 687–693]。
 
 厄尔曼的猜想的严格形式似乎很难证明，特别是因为有许多种概率分配方式可以实现均匀探查的效率。我们不需要为每个排列指定 $1/M!$。例如，在 $M=4$ 时，采用以下指定方式（为其他 16 个排列指定的概率为 0），其效率即等价于均匀探查：
+
+<a id="eq-6-4-53"></a>
 
 | 排列 | 概率 | 排列 | 概率 |
 |:---:|:---:|:---:|:---:|
@@ -1116,7 +1167,7 @@ $$
 >
 > 对于 $0<N<M$，在进行 $N$ 次插入之后，空单元和已占用单元共有 $C_{M}^{N}$ 种组合方式，一种概率指定方式使每种组合方式概率相等的充要条件是：一种排列方式的前 $N$ 个元素是某个给定 $N$ 个元素的集合的成员，对于所有 $N$ 值和所有 $N$ 个元素的集合，为此类集合指定的概率之和是 $1/C_{M}^{N}$。
 
-例如，在某个顺序下以数字 $\{0,1,2\}$ 开头的排列方式共有 $3!(M-3)!$ 种，为其中每种排列方式指定的概率总和必然是 $1/C_{M}^{3}=3!(M-3)!/M!$。由于 $1/6+1/12=1/4$，我们注意到 (53) 满足定理的条件。
+例如，在某个顺序下以数字 $\{0,1,2\}$ 开头的排列方式共有 $3!(M-3)!$ 种，为其中每种排列方式指定的概率总和必然是 $1/C_{M}^{3}=3!(M-3)!/M!$。由于 $1/6+1/12=1/4$，我们注意到 [(53)](#eq-6-4-53) 满足定理的条件。
 
 <a id="pdf-430"></a>
 <a id="p-424"></a>
@@ -1331,7 +1382,16 @@ $$
 <a id="fig-6-44"></a>
 <img src="/figures/v3/fig-6-44.svg" alt="图44 两面板：(a)失败查找，(b)成功查找" />
 
-[图 44](#fig-6-44)　解决冲突的方法对比：当 $M\to\infty$ 时，平均探查次数的极限值<a id="pdf-434"></a><a id="p-428"></a>[图 44](#fig-6-44) 显示拉链方法在探查次数方面非常经济，但链接字段需要的额外存储空间，使得开放寻址对于小记录更具吸引力。
+<div class="figure-caption">
+
+**[图 44](#fig-6-44)**　解决冲突的方法对比：当 $M\to\infty$ 时，平均探查次数的极限值
+
+</div>
+
+<a id="pdf-434"></a>
+<a id="p-428"></a>
+
+[图 44](#fig-6-44) 显示拉链方法在探查次数方面非常经济，但链接字段需要的额外存储空间，使得开放寻址对于小记录更具吸引力。
 
 例如，如果必须在一个容量为 500 的拉链散列表和容量为 1000 的开放散列表之间进行选择，后者显然更好一些。因为当存在 500 条记录时，后者可以进行高效查找，而且能够容纳多达两倍的数据。另一方面，有些记录的大小和格式实际上无需额外的代价就能为链接字段提供所需的空间。（见[习题 65](#ex-6-4-65).）
 
@@ -1409,8 +1469,8 @@ $$
 
 | LOC | OP | ADDRESS | 注释 |
 | :--- | :--- | :--- | :--- |
-|  | LD1 | K(1:1) | 或 LD1N  K(1:1) |
-|  | LD2 | K(2:2) | 或 LD2N  K(2:2) |
+|  | LD1 | K(1:1) | 或 `LD1N  K(1:1)` |
+|  | LD2 | K(2:2) | 或 `LD2N  K(2:2)` |
 |  | INC1 | a,2 |  |
 |  | LD2 | K(3:3) |  |
 |  | J2Z | 9F |  |
@@ -1431,7 +1491,7 @@ $$
 
 ### 习题 6 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 15/50：简单（约 15 分钟）">15</span> <span class="taocp-ans-link ignore-header">[答案](./answers/6-4.md#ans-6-4-6)</span>
 
-将 (3) 的前两条指令改为 <code>LDA K; ENTX 0</code> 是否明智？
+将 [(3)](#eq-6-4-3) 的前两条指令改为 <code>LDA K; ENTX 0</code> 是否明智？
 
 <a id="ex-6-4-7"></a>
 
@@ -1532,7 +1592,7 @@ $\mathrm{TAG}(P)=2$ 表示 $P$ 是至少一个键的散列地址。$\mathrm{AUX}
 
 ### 习题 18 <span class="taocp-rec ignore-header" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 难度 21/50：中等（约 15–30 分钟）">21</span> <span class="taocp-ans-link ignore-header">[答案](./answers/6-4.md#ans-6-4-18)</span>
 
-作为[程序 D](#prog-6-4-D) 中第 10–13 行的替代，(31) 是优于还是劣于 (30)？以 $A$、$\mathrm{S1}$ 和 $C$ 的平均值为基础，给出你的答案。
+作为[程序 D](#prog-6-4-D) 中第 10–13 行的替代，[(31)](#eq-6-4-31) 是优于还是劣于 [(30)](#eq-6-4-30)？以 $A$、$\mathrm{S1}$ 和 $C$ 的平均值为基础，给出你的答案。
 
 <a id="pdf-438"></a>
 <a id="p-432"></a>
@@ -1583,7 +1643,7 @@ $\mathrm{TAG}(P)=2$ 表示 $P$ 是至少一个键的散列地址。$\mathrm{AUX}
 
 ### 习题 26 <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 偏数学（Math）；难度 20/50：中等（约 15–30 分钟）">M20</span> <span class="taocp-ans-link ignore-header">[答案](./answers/6-4.md#ans-6-4-26)</span>
 
-利用线性探查时，有多少个散列序列 $a_1a_2\ldots a_9$ 会生成如 (21) 那样的已占用单元的模式？
+利用线性探查时，有多少个散列序列 $a_1a_2\ldots a_9$ 会生成如 [(21)](#eq-6-4-21) 那样的已占用单元的模式？
 
 <a id="ex-6-4-27"></a>
 
@@ -1880,7 +1940,7 @@ $$
 
 如果一个开放寻址方案恰好使用 $M$ 个探查序列，其中每个序列以 $h(K)$ 的每个可能的值开头，这每个可能的值都以 $1/M$ 的概率出现，则称这个方案涉及单散列。
 
-最佳单散列方案（在 $C_N$ 为最小的意义下）是否渐近地优于 [(29)](#eq-6-4-29) 所述的随机方案？特别是，当 $M\to\infty$ 时，是否有 $C_{\alpha M}\ge1+\dfrac12\alpha+\dfrac12\alpha^2+O(\alpha^3)$？
+最佳单散列方案（在 $C_N$ 为最小的意义下）是否渐近地优于 [(29)](#eq-6-4-29) 所述的随机方案？特别是，当 $M\to\infty$ 时，是否有 $C_{\alpha M}\ge1+\alpha/2+\alpha^2/2+O(\alpha^3)$？
 
 <a id="ex-6-4-61"></a>
 

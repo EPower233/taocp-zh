@@ -7,17 +7,17 @@
     --grid: #b8c0cc;
     --red: #e01b24;
     --cell-dark: #1f2328;
-    --cell-dark-txt: #8b949e;
+    --cell-dark-txt: #e2e9ef;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --fg: #e6edf3;
-      --fg-muted: #e6edf3;
-      --bg: #2b323c;
+      --fg: #19212e;
+      --fg-muted: #283440;
+      --bg: #e2e9ef;
       --grid: #4b5563;
       --red: #ff5555;
       --cell-dark: #090c10;
-      --cell-dark-txt: #6e7681;
+      --cell-dark-txt: #e2e9ef;
     }
   }
 </style>

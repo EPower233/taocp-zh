@@ -42,12 +42,12 @@ title: "附录 B 记号索引"
 <tr><td>$\langle x_1x_2\ldots x_{2k-1}\rangle$</td><td>中位数，即排序后的中间值</td><td>§7.1.1</td></tr>
 </tbody>
 <tbody id="pdf-681">
-<tr id="p-661"><td>$\displaystyle\sum_{R(k)} f(k)$</td><td>使关系 $R(k)$ 为真的所有 $f(k)$ 之和</td><td>§1.2.3</td></tr>
+<tr id="p-661"><td>$\sum_{R(k)} f(k)$</td><td>使关系 $R(k)$ 为真的所有 $f(k)$ 之和</td><td>§1.2.3</td></tr>
 <tr><td>$\displaystyle\prod_{R(k)} f(k)$</td><td>使关系 $R(k)$ 为真的所有 $f(k)$ 的乘积</td><td>§1.2.3</td></tr>
 <tr><td>$\displaystyle\min_{R(k)} f(k)$</td><td>使关系 $R(k)$ 为真的所有 $f(k)$ 之最小值</td><td>§1.2.3</td></tr>
 <tr><td>$\displaystyle\max_{R(k)} f(k)$</td><td>使关系 $R(k)$ 为真的所有 $f(k)$ 之最大值</td><td>§1.2.3</td></tr>
 <tr><td>$\displaystyle\bigcup_{R(k)} S(k)$</td><td>使关系 $R(k)$ 为真的所有 $S(k)$ 之并集</td><td></td></tr>
-<tr><td>$\displaystyle\sum_{k=a}^b f(k)$</td><td>$\sum_{a\le k\le b}f(k)$ 的简写</td><td>§1.2.3</td></tr>
+<tr><td>$\sum_{k=a}^b f(k)$</td><td>$\sum_{a\le k\le b}f(k)$ 的简写</td><td>§1.2.3</td></tr>
 <tr><td>$\{a\mid R(a)\}$</td><td>使关系 $R(a)$ 为真的所有 $a$ 的集合</td><td></td></tr>
 <tr><td>$\sum\{f(k)\mid R(k)\}$</td><td>$\sum_{R(k)} f(k)$ 的另一种写法</td><td></td></tr>
 <tr><td>$\{a_1,a_2,\ldots,a_n\}$</td><td>集合或多重集 $\{a_k\mid1\le k\le n\}$</td><td></td></tr>
@@ -87,12 +87,12 @@ title: "附录 B 记号索引"
 <tr><td>$x^{\overline k}$</td><td>$x$ 的 $k$ 次升幂。$\Gamma(x+k)/\Gamma(x)=\displaystyle\left(k\ge0\mathbin?\prod_{j=0}^{k-1}(x+j):1/(x+k)^{\overline{-k}}\right)$</td><td>§1.2.5</td></tr>
 <tr><td>$x^{\underline k}$</td><td>$x$ 的 $k$ 次降幂。$x!/(x-k)!=\displaystyle\left(k\ge0\mathbin?\prod_{j=0}^{k-1}(x-j):1/(x-k)^{\underline{-k}}\right)$</td><td>§1.2.5</td></tr>
 <tr><td>$n!$</td><td>$n$ 的阶乘。$\Gamma(n+1)=n^{\underline n}$</td><td>§1.2.5</td></tr>
-<tr><td>$\binom{x}{k}$</td><td>二项式系数。$(k\lt 0\mathbin?0:x^{\underline k}/k!)$</td><td>§1.2.6</td></tr>
-<tr><td>$\binom{n}{n_1,\ldots,n_m}$</td><td>多项式系数（当 $n=n_1+\cdots+n_m$ 时）</td><td>§1.2.6</td></tr>
-<tr><td>$\left[\begin{smallmatrix}n\\m\end{smallmatrix}\right]$</td><td>斯特林循环数。$\displaystyle\sum_{0\lt k_1\lt \cdots\lt k_{n-m}\lt n}k_1\ldots k_{n-m}$</td><td>§1.2.6</td></tr>
-<tr><td>$\left\{\begin{smallmatrix}n\\m\end{smallmatrix}\right\}$</td><td>斯特林集合划分数。$\displaystyle\sum_{1\le k_1\le\cdots\le k_{n-m}\le m}k_1\ldots k_{n-m}$</td><td>§1.2.6</td></tr>
-<tr><td>$\left\langle\begin{smallmatrix}n\\m\end{smallmatrix}\right\rangle$</td><td>欧拉数。$\displaystyle\sum_{k=0}^m(-1)^k\binom{n+1}{k}(m+1-k)^n$</td><td>§5.1.3</td></tr>
-<tr><td>$\left\vert\begin{smallmatrix}n\\m\end{smallmatrix}\right\vert$</td><td>$n$ 的恰好有 $m$ 个部分的分划数。$\displaystyle\sum_{1\le k_1\le\cdots\le k_m}[k_1+\cdots+k_m=n]$</td><td>§7.2.1.4</td></tr>
+<tr><td>${C_{x}^{k}}$</td><td>二项式系数。$(k\lt 0\mathbin?0:x^{\underline k}/k!)$</td><td>§1.2.6</td></tr>
+<tr><td>$\dbinom{n}{n_1,\ldots,n_m}$</td><td>多项式系数（当 $n=n_1+\cdots+n_m$ 时）</td><td>§1.2.6</td></tr>
+<tr><td>$\left[\begin{smallmatrix}n\\m\end{smallmatrix}\right]$</td><td>斯特林循环数。$\sum_{0\lt k_1\lt \cdots\lt k_{n-m}\lt n}k_1\ldots k_{n-m}$</td><td>§1.2.6</td></tr>
+<tr><td>$\left\{\begin{smallmatrix}n\\m\end{smallmatrix}\right\}$</td><td>斯特林集合划分数。$\sum_{1\le k_1\le\cdots\le k_{n-m}\le m}k_1\ldots k_{n-m}$</td><td>§1.2.6</td></tr>
+<tr><td>$\left\langle\begin{smallmatrix}n\\m\end{smallmatrix}\right\rangle$</td><td>欧拉数。$\sum_{k=0}^m(-1)^k{C_{n+1}^{k}}(m+1-k)^n$</td><td>§5.1.3</td></tr>
+<tr><td>$\left\vert\begin{smallmatrix}n\\m\end{smallmatrix}\right\vert$</td><td>$n$ 的恰好有 $m$ 个部分的分划数。$\sum_{1\le k_1\le\cdots\le k_m}[k_1+\cdots+k_m=n]$</td><td>§7.2.1.4</td></tr>
 <tr><td>$(\ldots a_1a_0.a_{-1}\ldots)_b$</td><td>基数为 $b$ 的位置表示。$\sum_k a_kb^k$</td><td>§4.1</td></tr>
 <tr><td>$\Re z$</td><td>$z$ 的实部</td><td>§1.2.2</td></tr>
 <tr><td>$\Im z$</td><td>$z$ 的虚部</td><td>§1.2.2</td></tr>

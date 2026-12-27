@@ -34,7 +34,7 @@
 <text x="640" y="58" text-anchor="middle" font-family="serif" font-size="20">1 ≤ j &lt; BOUND</text>
 <path d="M710,122H573" stroke="var(--fg)" stroke-width="1.5" fill="none" marker-end="url(#a)" />
 <path d="M445,137V207" stroke="var(--fg)" stroke-width="1.5" fill="none" marker-end="url(#a)" />
-<text x="394" y="172" text-anchor="middle" font-family="serif" font-size="18">j = BOUND</text>
+<text x="377" y="172" text-anchor="middle" font-family="serif" font-size="18">j = BOUND</text>
 <path d="M500,210V140" stroke="var(--fg)" stroke-width="1.5" fill="none" marker-end="url(#a)" />
 <text x="523" y="174" text-anchor="middle" font-family="serif" font-size="20">是</text>
 <path d="M470,264V293" stroke="var(--fg)" stroke-width="1.5" fill="none" marker-end="url(#a)" />

@@ -45,10 +45,10 @@ title: "附录 B 记号索引"
 | $[R]$ | 关系 $R$ 的特征函数，$(R\mathbin?1:0)$ | 1.2.3 |
 | $\delta_{kj}$ | 克罗内克 $\delta$，$[j=k]$ | 1.2.3 |
 | $[z^n]g(z)$ | 幂级数 $g(z)$ 中 $z^n$ 的系数 | 1.2.9 |
-| $\displaystyle\sum_{R(k)}f(k)$ | 对所有使关系 $R(k)$ 为真的整数 $k$ 求 $f(k)$ 之和 | 1.2.3 |
-| $\displaystyle\prod_{R(k)}f(k)$ | 对所有使关系 $R(k)$ 为真的整数 $k$ 求 $f(k)$ 之积 | 1.2.3 |
-| $\displaystyle\min_{R(k)}f(k)$ | 使关系 $R(k)$ 为真的整数 $k$ 所对应的 $f(k)$ 的最小值 | 1.2.3 |
-| $\displaystyle\max_{R(k)}f(k)$ | 使关系 $R(k)$ 为真的整数 $k$ 所对应的 $f(k)$ 的最大值 | 1.2.3 |
+| $\sum_{R(k)}f(k)$ | 对所有使关系 $R(k)$ 为真的整数 $k$ 求 $f(k)$ 之和 | 1.2.3 |
+| $\prod_{R(k)}f(k)$ | 对所有使关系 $R(k)$ 为真的整数 $k$ 求 $f(k)$ 之积 | 1.2.3 |
+| $\min_{R(k)}f(k)$ | 使关系 $R(k)$ 为真的整数 $k$ 所对应的 $f(k)$ 的最小值 | 1.2.3 |
+| $\max_{R(k)}f(k)$ | 使关系 $R(k)$ 为真的整数 $k$ 所对应的 $f(k)$ 的最大值 | 1.2.3 |
 | $j\backslash k$ | $j$ 整除 $k$，即 $k\bmod j=0$ 且 $j>0$ | 1.2.4 |
 | $S\setminus T$ | 集合差，$\{a\mid a\in S\text{ 且 }a\notin T\}$ | — |
 | $\gcd(j,k)$ | $j$ 和 $k$ 的最大公因子，$\left(j=k=0\mathbin?0:\max_{d\backslash j,\,d\backslash k}d\right)$ | 1.1 |
@@ -56,14 +56,14 @@ title: "附录 B 记号索引"
 | $A^{\mathsf T}$ | 矩形数组 $A$ 的转置，$A^{\mathsf T}[j,k]=A[k,j]$ | — |
 | $\alpha^R$ | $\alpha$ 的左右反转 | — |
 | $x^y$ | $x$ 的 $y$ 次方（$x$ 为正）| 1.2.2 |
-| $x^k$ | $x$ 的 $k$ 次方，$\left(k\ge0\mathbin?\displaystyle\prod_{0\le j<k} x:1/x^{-k}\right)$ | 1.2.2 |
-| $x^{\overline k}$ | $x$ 的 $k$ 次升幂，$\Gamma(x+k)/\Gamma(x)=\left(k\ge0\mathbin?\displaystyle\prod_{0\le j<k}(x+j):1/(x+k)^{\overline{-k}}\right)$ | 1.2.5 |
-| $x^{\underline k}$ | $x$ 的 $k$ 次降幂，$x!/(x-k)!=\left(k\ge0\mathbin?\displaystyle\prod_{0\le j<k}(x-j):1/(x-k)^{\underline{-k}}\right)$ | 1.2.5 |
+| $x^k$ | $x$ 的 $k$ 次方，$\left(k\ge0\mathbin?\prod_{0\le j<k} x:1/x^{-k}\right)$ | 1.2.2 |
+| $x^{\overline k}$ | $x$ 的 $k$ 次升幂，$\Gamma(x+k)/\Gamma(x)=\left(k\ge0\mathbin?\prod_{0\le j<k}(x+j):1/(x+k)^{\overline{-k}}\right)$ | 1.2.5 |
+| $x^{\underline k}$ | $x$ 的 $k$ 次降幂，$x!/(x-k)!=\left(k\ge0\mathbin?\prod_{0\le j<k}(x-j):1/(x-k)^{\underline{-k}}\right)$ | 1.2.5 |
 | $n!$ | $n$ 的阶乘，$\Gamma(n+1)=n^{\underline n}$ | 1.2.5 |
 | $\displaystyle C_{x}^{k}$ | 二项式系数，$(k<0\mathbin?0:x^{\underline k}/k!)$ | 1.2.6 |
 | $\displaystyle C_{n}^{n_1,n_2,\ldots,n_m}$ | 多项式系数（仅在 $n=n_1+n_2+\cdots+n_m$ 时定义）| 1.2.6 |
-| $\displaystyle\genfrac{[}{]}{0pt}{}{n}{m}$ | 第一类斯特林数，$\displaystyle\sum_{0<k_1<k_2<\cdots<k_{n-m}<n}k_1k_2\cdots k_{n-m}$ | 1.2.6 |
-| $\displaystyle\genfrac{\{}{\}}{0pt}{}{n}{m}$ | 第二类斯特林数，$\displaystyle\sum_{1\le k_1\le k_2\le\cdots\le k_{n-m}\le m}k_1k_2\cdots k_{n-m}$ | 1.2.6 |
+| $\displaystyle\genfrac{[}{]}{0pt}{}{n}{m}$ | 第一类斯特林数，$\sum_{0<k_1<k_2<\cdots<k_{n-m}<n}k_1k_2\cdots k_{n-m}$ | 1.2.6 |
+| $\displaystyle\genfrac{\{}{\}}{0pt}{}{n}{m}$ | 第二类斯特林数，$\sum_{1\le k_1\le k_2\le\cdots\le k_{n-m}\le m}k_1k_2\cdots k_{n-m}$ | 1.2.6 |
 | $\{a\mid R(a)\}$ | 使关系 $R(a)$ 为真的所有 $a$ 的集合 | — |
 | $\{a_1,\ldots,a_n\}$ | 集合或多重集 $\{a_k\mid1\le k\le n\}$ | — |
 | $\{x\}$ | 小数部分（用于表示实值的场合），$x-\lfloor x\rfloor$ | 1.2.11.2 |
@@ -91,7 +91,7 @@ title: "附录 B 记号索引"
 | $f'(x)$ | $f$ 在 $x$ 处的导数 | 1.2.9 |
 | $f''(x)$ | $f$ 在 $x$ 处的二阶导数 | 1.2.10 |
 | $f^{(n)}(x)$ | $n$ 阶导数，$(n=0\mathbin?f(x):g'(x))$，其中 $g(x)=f^{(n-1)}(x)$ | 1.2.11.2 |
-| $H_n^{(x)}$ | $x$ 阶调和数，$\displaystyle\sum_{1\le k\le n}1/k^x$ | 1.2.7 |
+| $H_n^{(x)}$ | $x$ 阶调和数，$\sum_{1\le k\le n}1/k^x$ | 1.2.7 |
 | $H_n$ | 调和数，$H_n^{(1)}$ | 1.2.7 |
 | $F_n$ | 斐波那契数，$(n\le1\mathbin?n:F_{n-1}+F_{n-2})$ | 1.2.8 |
 | $B_n$ | 伯努利数，$n![z^n]\,z/(e^z-1)$ | 1.2.11.2 |
@@ -107,8 +107,8 @@ title: "附录 B 记号索引"
 | $\Lambda$ | 空链接（不指向地址的指针）| 2.1 |
 | $\epsilon$ | 空串（长度为 0 的字符串）| — |
 | $\emptyset$ | 空集（无元素的集合）| — |
-| $\phi$ | 黄金分割比，$\dfrac12(1+\sqrt5)$ | 1.2.8 |
-| $\varphi(n)$ | 欧拉 $\varphi$ 函数，$\displaystyle\sum_{0\le k<n}[k\perp n]$ | 1.2.4 |
+| $\phi$ | 黄金分割比，$(1+\sqrt5)/2$ | 1.2.8 |
+| $\varphi(n)$ | 欧拉 $\varphi$ 函数，$\sum_{0\le k<n}[k\perp n]$ | 1.2.4 |
 | $x\approx y$ | $x$ 近似等于 $y$ | 1.2.5, 4.2.2 |
 | $\Pr(S(X))$ | 对 $X$ 的随机取值，命题 $S(X)$ 为真的概率 | 1.2.10 |
 | $\mathrm EX$ | $X$ 的期望值，$\sum_x x\Pr(X=x)$ | 1.2.10 |

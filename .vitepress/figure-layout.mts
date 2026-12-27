@@ -34,7 +34,7 @@ export default function figureLayout(md: Markdown) {
           const imgs = ch.content.match(/<img\b[^>]*>/gi)
           if (imgs) {
             imgCount += imgs.length
-            if (imgs.some((tag) => /\binline-glyph\b/i.test(tag))) {
+            if (imgs.some((tag) => /\b(?:inline-glyph|inline-diagram|tree-glyph)\b|vertical-align\s*:\s*middle/i.test(tag))) {
               hasInlineGlyph = true
             }
           }

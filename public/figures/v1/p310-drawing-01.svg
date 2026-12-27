@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 174" width="540" height="174" role="img" aria-label="归约后的流程图（合并 B, D）">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 174" width="628" height="202" role="img" aria-label="归约后的流程图（合并 B, D）">
   <style>
     :root {
       --ink: #1e293b;
@@ -67,7 +67,7 @@
 <text x="98.0" y="90.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5"><tspan class="math">e</tspan><tspan class="serif" dy="3" font-size="9">1</tspan></text>
 <line x1="155.0" y1="102.0" x2="227.0" y2="102.0" class="thin" marker-end="url(#arr)"/>
 <text x="192.0" y="89.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.0"><tspan class="math">e</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">+</tspan><tspan class="math">e</tspan><tspan dy="3" font-size="9">4</tspan></text>
-<path d="M 152,89 Q 260,36 368,88" class="thin" marker-end="url(#arr)"/>
+<path d="M 368,88 Q 260,36 152,87" class="thin" marker-end="url(#arr)"/>
 <text x="320.0" y="56.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5"><tspan class="math">e</tspan><tspan class="serif" dy="3" font-size="9">3</tspan></text>
 <line x1="283.0" y1="96.0" x2="363.0" y2="96.0" class="thin" marker-end="url(#arr)"/>
 <text x="324.0" y="86.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5"><tspan class="math">e</tspan><tspan class="serif" dy="3" font-size="9">5</tspan></text>

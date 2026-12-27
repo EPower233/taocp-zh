@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="386" height="282" viewBox="0 0 386 282">
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="252" viewBox="0 0 386 252">
 <style>
   :root {
     --fg: #1f2328;
@@ -143,5 +143,5 @@
   <circle cx="342.4" cy="170.0" r="3.4"/>
   <circle cx="342.4" cy="192.0" r="3.4"/>
 </g>
-<text x="193.0" y="266.0" text-anchor="middle" font-size="14.5" fill="var(--fg)" font-family="'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'CMU Serif', serif"><tspan font-style="italic" font-family="'CMU Serif', 'Times New Roman', serif">n</tspan> = 11<tspan dx="22">35 模块，延迟 8</tspan></text>
+<title>图 51　n = 1135 模块，延迟 8</title>
 </svg>

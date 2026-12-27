@@ -14,15 +14,16 @@
     :root {
     --fg: #e6edf3;
     --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
+    --bg-surface: #e4e9f0;
     --surface: #21262d;
     --surface-mid: #2f363f;
     --stroke-mid: #7d8590;
-    --accent-1: #fadb42;
-    --accent-2: #fceb92;
+    --accent-1: #a88822;
+    --accent-2: #f8df7f;
     }
   }
   svg { color: var(--fg); fill: var(--fg); }
+  @media (prefers-color-scheme: dark) { path { --fg:#19212e } }
 </style>
 <g transform="scale(3)"><path fill-rule="nonzero" fill="var(--accent-1)" fill-opacity="1" d="M 14.703125 8.988281 L 18.199219 7.355469 L 18.199219 2.109375 L 14.703125 3.742188 " />
 <path fill-rule="nonzero" fill="var(--accent-2)" fill-opacity="1" d="M 14.703125 3.742188 L 18.199219 2.109375 L 13.304688 0.941406 L 9.804688 2.574219 " />

@@ -21,21 +21,21 @@
   svg { color: var(--fg); fill: var(--fg); }
 </style>
 <title>式(1)，十五对嵌套括号</title>
-<path d="M125.654198,589.597046 L125.654198,597.566040 L148.068192,597.566040 L148.068192,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M133.125214,589.597046 L133.125214,593.582031 L140.596207,593.582031 L140.596207,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M155.539215,589.597046 L155.539215,609.521057 L342.324219,609.521057 L342.324219,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M163.010193,589.597046 L163.010193,597.566040 L185.424194,597.566040 L185.424194,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M170.481201,589.597046 L170.481201,593.582031 L177.952194,593.582031 L177.952194,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M192.895172,589.597046 L192.895172,605.536072 L275.080170,605.536072 L275.080170,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M200.366180,589.597046 L200.366180,601.551025 L252.666183,601.551025 L252.666183,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M207.837189,589.597046 L207.837189,593.582031 L215.308182,593.582031 L215.308182,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M222.780182,589.597046 L222.780182,597.566040 L245.194183,597.566040 L245.194183,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M230.251190,589.597046 L230.251190,593.582031 L237.722183,593.582031 L237.722183,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M260.137207,589.597046 L260.137207,593.582031 L267.608215,593.582031 L267.608215,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M282.551208,589.597046 L282.551208,601.551025 L334.851196,601.551025 L334.851196,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M290.022217,589.597046 L290.022217,593.582031 L297.493225,593.582031 L297.493225,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M304.965179,589.597046 L304.965179,597.566040 L327.379181,597.566040 L327.379181,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
-<path d="M312.436188,589.597046 L312.436188,593.582031 L319.907196,593.582031 L319.907196,589.597046" fill="none" stroke="rgb(70.0000% 70.0000% 70.0000%)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M125.654198,589.597046 L125.654198,597.566040 L148.068192,597.566040 L148.068192,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M133.125214,589.597046 L133.125214,593.582031 L140.596207,593.582031 L140.596207,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M155.539215,589.597046 L155.539215,609.521057 L342.324219,609.521057 L342.324219,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M163.010193,589.597046 L163.010193,597.566040 L185.424194,597.566040 L185.424194,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M170.481201,589.597046 L170.481201,593.582031 L177.952194,593.582031 L177.952194,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M192.895172,589.597046 L192.895172,605.536072 L275.080170,605.536072 L275.080170,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M200.366180,589.597046 L200.366180,601.551025 L252.666183,601.551025 L252.666183,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M207.837189,589.597046 L207.837189,593.582031 L215.308182,593.582031 L215.308182,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M222.780182,589.597046 L222.780182,597.566040 L245.194183,597.566040 L245.194183,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M230.251190,589.597046 L230.251190,593.582031 L237.722183,593.582031 L237.722183,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M260.137207,589.597046 L260.137207,593.582031 L267.608215,593.582031 L267.608215,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M282.551208,589.597046 L282.551208,601.551025 L334.851196,601.551025 L334.851196,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M290.022217,589.597046 L290.022217,593.582031 L297.493225,593.582031 L297.493225,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M304.965179,589.597046 L304.965179,597.566040 L327.379181,597.566040 L327.379181,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
+<path d="M312.436188,589.597046 L312.436188,593.582031 L319.907196,593.582031 L319.907196,589.597046" fill="none" stroke="var(--stroke-mid)" fill-rule="nonzero" stroke-width="0.480000" stroke-linecap="round" />
 <g text-anchor="middle" fill="var(--fg)" font-size="8" font-family="Menlo, monospace">
 <text x="125.654200" y="575.710000">(</text>
 <text x="125.654200" y="564.830000">1</text>

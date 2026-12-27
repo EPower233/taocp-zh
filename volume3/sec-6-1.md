@@ -45,15 +45,15 @@ title: "6.1 顺序查找"
 
 ### 程序 S（顺序查找）
 
-**程序 S （顺序查找）。** 假定 $K_i$ 出现在位置 $\mathtt{KEY}+i$ 处，且记录 $R_i$ 的其余部分出现在位置 $\mathtt{INFO}+i$ 处。以下程序使用了 $\mathrm{rA}\equiv K$，$\mathrm{rI1}\equiv i-N$。
+假定 $K_i$ 出现在位置 $\mathtt{KEY}+i$ 处，且记录 $R_i$ 的其余部分出现在位置 $\mathtt{INFO}+i$ 处。以下程序使用了 $\mathrm{rA}\equiv K$，$\mathrm{rI1}\equiv i-N$。
 
 | 行号 | LOC | OP | ADDRESS | 次数 | 注释 |
 | ---: | :--- | :--- | :--- | :---: | :--- |
-| 01 | `START` | `LDA` | `K` | $1$ | **S1. 初始化.** |
-| 02 |  | `ENT1` | `1-N` | $1$ | $i \leftarrow 1$. |
-| 03 | `2H` | `CMPA` | `KEY+N,1` | $C$ | **S2. 比较.** |
-| 04 |  | `JE` | `SUCCESS` | $C$ | 如果 $K = K_{i}$，则退出. |
-| 05 |  | `INC1` | `1` | $C - S$ | **S3. 前进.** |
+| 01 | `START` | `LDA` | `K` | $1$ | **S1. 初始化。** |
+| 02 |  | `ENT1` | `1-N` | $1$ | $i \leftarrow 1$。 |
+| 03 | `2H` | `CMPA` | `KEY+N,1` | $C$ | **S2. 比较。** |
+| 04 |  | `JE` | `SUCCESS` | $C$ | 如果 $K = K_{i}$，则退出。 |
+| 05 |  | `INC1` | `1` | $C - S$ | **S3. 前进。** |
 | 06 |  | `J1NP` | `2B` | $C - S$ | **S4. 文件结束？** |
 | 07 | `FAILURE` | `EQU` | `*` | $1 - S$ | 如果不在表中，则退出。 |
 
@@ -97,22 +97,22 @@ $$
 >
 > **Q3. [前进。]** 使 $i$ 加 1，并返回 Q2。
 >
-> **Q4. [文件结束？]** 如果 $i\le N$，则算法成功结束；否则，它以失败结束 ($i=N+1$).　∎
+> **Q4. [文件结束？]** 如果 $i\le N$，则算法成功结束；否则，它以失败结束（$i=N+1$）。　∎
 
 <a id="prog-6-1-Q"></a>
 
 ### 程序 Q（快速顺序查找）
 
-**程序 Q （快速顺序查找）。** $\mathrm{rA}\equiv K$，$\mathrm{rI1}\equiv i-N$。
+$\mathrm{rA}\equiv K$，$\mathrm{rI1}\equiv i-N$。
 
 | 行号 | LOC | OP | ADDRESS | 次数 | 注释 |
 | ---: | :--- | :--- | :--- | :---: | :--- |
-| 01 | `START` | `LDA` | `K` | $1$ | **Q1. 初始化.** |
-| 02 |  | `STA` | `KEY+N+1` | $1$ | Kₙ₊$_{1} \leftarrow K$. |
-| 03 |  | `ENT1` | `-N` | $1$ | $i \leftarrow 0$. |
-| 04 |  | `INC1` | `1` | $C + 1 - S$ | **Q3. 前进.** |
-| 05 |  | `CMPA` | `KEY+N,1` | $C + 1 - S$ | **Q2. 比较.** |
-| 06 |  | `JNE` | `*-2` | $C + 1 - S$ | 如果 $K_{i} \ne K$，则转至Q3. |
+| 01 | `START` | `LDA` | `K` | $1$ | **Q1. 初始化。** |
+| 02 |  | `STA` | `KEY+N+1` | $1$ | $K_{N+1} \leftarrow K$。 |
+| 03 |  | `ENT1` | `-N` | $1$ | $i \leftarrow 0$。 |
+| 04 |  | `INC1` | `1` | $C + 1 - S$ | **Q3. 前进。** |
+| 05 |  | `CMPA` | `KEY+N,1` | $C + 1 - S$ | **Q2. 比较。** |
+| 06 |  | `JNE` | `*-2` | $C + 1 - S$ | 如果 $K_{i} \ne K$，则转至 Q3。 |
 | 07 |  | `J1NP` | `SUCCESS` | $1$ | **Q4. 文件结束？** |
 | 08 | `FAILURE` | `EQU` | `*` | $1 - S$ | 如果不在表中，则退出。 |
 
@@ -128,15 +128,15 @@ $$
 
 | 行号 | LOC | OP | ADDRESS | 次数 | 注释 |
 | ---: | :--- | :--- | :--- | :---: | :--- |
-| 01 | `START` | `LDA` | `K` | $1$ | **Q1. 初始化.** |
-| 02 |  | `STA` | `KEY+N+1` | $1$ | Kₙ₊$_{1} \leftarrow K$. |
-| 03 |  | `ENT1` | `-1-N` | $1$ | $i \leftarrow -1$. |
-| 04 | `3H` | `INC1` | `2` | $⌊(C - S + 2)/2⌋$ | **Q3. 前进.**（两步） |
-| 05 |  | `CMPA` | `KEY+N,1` | $⌊(C - S + 2)/2⌋$ | **Q2. 比较.** |
-| 06 |  | `JE` | `4F` | $⌊(C - S + 2)/2⌋$ | 如果 $K = K_{i}$，则转至Q4. |
-| 07 |  | `CMPA` | `KEY+N+1,1` | $⌊(C - S + 1)/2⌋$ | **Q2. 比较.**（下一次） |
-| 08 |  | `JNE` | `3B` | $⌊(C - S + 1)/2⌋$ | 如果 $K \ne K_{i}$₊₁，则转至Q3. |
-| 09 |  | `INC1` | `1` | $(C - S) \bmod 2$ | 使 i 前进. |
+| 01 | `START` | `LDA` | `K` | $1$ | **Q1. 初始化。** |
+| 02 |  | `STA` | `KEY+N+1` | $1$ | $K_{N+1} \leftarrow K$。 |
+| 03 |  | `ENT1` | `-1-N` | $1$ | $i \leftarrow -1$。 |
+| 04 | `3H` | `INC1` | `2` | $\lfloor (C - S + 2)/2\rfloor$ | **Q3. 前进。**（两步） |
+| 05 |  | `CMPA` | `KEY+N,1` | $\lfloor (C - S + 2)/2\rfloor$ | **Q2. 比较。** |
+| 06 |  | `JE` | `4F` | $\lfloor (C - S + 2)/2\rfloor$ | 如果 $K = K_{i}$，则转至 Q4。 |
+| 07 |  | `CMPA` | `KEY+N+1,1` | $\lfloor (C - S + 1)/2\rfloor$ | **Q2. 比较。**（下一次） |
+| 08 |  | `JNE` | `3B` | $\lfloor (C - S + 1)/2\rfloor$ | 如果 $K \ne K_{i+1}$，则转至 Q3。 |
+| 09 |  | `INC1` | `1` | $(C - S) \bmod 2$ | 使 $i$ 前进。 |
 | 10 | `4H` | `J1NP` | `SUCCESS` | $1$ | **Q4. 文件结束？** |
 | 11 | `FAILURE` | `EQU` | `*` | $1 - S$ | 如果不在表中，则退出。 |
 
@@ -315,8 +315,8 @@ $$
 $$
 \begin{aligned}
 p_1&=c,\quad p_2=\frac{c}{2-\theta},\quad
-p_3=\frac{2c}{(3-\theta)(2-\theta)},\quad\ldots,\quad
-p_N=\frac{(N-1)!\,c}{(N-\theta)\cdots(2-\theta)}
+p_3=\frac{2c}{(3-\theta)(2-\theta)},\quad\ldots,\\
+p_N&=\frac{(N-1)!\,c}{(N-\theta)\cdots(2-\theta)}
 =\frac{c}{\binom{N-\theta}{N-1}};\\
 c&=\frac{\theta}{1-\theta}\frac{\binom{N-\theta}{N}}{1-\binom{N-\theta}{N}}.
 \end{aligned}\tag{16}
@@ -488,9 +488,9 @@ $$
 
 ### 习题 9 <span class="taocp-rec" title="Knuth 推荐习题">▶&#xFE0E;</span> <span class="taocp-rating ignore-header" title="Knuth 习题评级 — 高等数学背景（Higher Math）；难度 28/50：中等（约 15–30 分钟）">HM28</span> <span class="taocp-ans-link ignore-header">[答案](./answers/6-1.md#ans-6-1-9)</span>
 
-正文中提到，当 $0<\theta<1$ 时，由[(11)](#eq-6-1-11) [(13)](#eq-6-1-13) [(16)](#eq-6-1-16) 给出的概率分布大体等价，使用 [(13)](#eq-6-1-13) 时的平均比较次数是 $\dfrac{\theta}{\theta+1}N+O(N^{1-\theta})$.
+正文中提到，当 $0<\theta<1$ 时，由[(11)](#eq-6-1-11) [(13)](#eq-6-1-13) [(16)](#eq-6-1-16) 给出的概率分布大体等价，使用 [(13)](#eq-6-1-13) 时的平均比较次数是 $N\theta/(\theta+1)+O(N^{1-\theta})$.
 
-(a) 在使用 [(11)](#eq-6-1-11) 的概率时，平均比较次数是否也等于 $\dfrac{\theta}{\theta+1}N+O(N^{1-\theta})$？
+(a) 在使用 [(11)](#eq-6-1-11) 的概率时，平均比较次数是否也等于 $N\theta/(\theta+1)+O(N^{1-\theta})$？
 
 (b) 使用 [(16)](#eq-6-1-16) 的概率呢？
 
