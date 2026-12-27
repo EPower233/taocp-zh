@@ -28,20 +28,20 @@
   </marker>
 </defs>
 <g fill="none" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#arrow)">
-  <path d="M88 12V39"/>
-  <path d="M163 71H181"/>
-  <path d="M327 71H385"/>
-  <path d="M392 94L294 139"/>
-  <path d="M327 171H385"/>
-  <path d="M456 139V103"/>
-  <path d="M588 141L518 94"/>
-  <path d="M527 71H784Q806 71 806 93V222"/>
-  <path d="M751 222L686 201"/>
-  <path d="M774 277Q774 303 748 303H280Q254 303 254 277"/>
-  <path d="M330 249H353"/>
-  <path d="M524 249H547"/>
-  <path d="M724 249H747"/>
-  <path d="M823 277V306"/>
+  <path d="M88 12V44"/>
+  <path d="M158 71H186"/>
+  <path d="M322 71H390"/>
+  <path d="M397 89.14Q320 110 286 144"/>
+  <path d="M322 171H390"/>
+  <path d="M456 144V98"/>
+  <path d="M597 144L515 89.14"/>
+  <path d="M522 71H784Q806 71 806 93V227"/>
+  <path d="M766 227Q700 219 677 198"/>
+  <path d="M774 272Q774 303 743 303H285Q254 303 254 272"/>
+  <path d="M325 249.5H358"/>
+  <path d="M519 249.5H552"/>
+  <path d="M719 249.5H752"/>
+  <path d="M823 272V306"/>
 </g>
 <g fill="none" stroke="var(--fg)" stroke-width="1.5">
   <rect x="18" y="44" width="140" height="54"/>

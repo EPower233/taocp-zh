@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="式 (7) 表达式树及其线索二叉树表示">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 -1 592 290" width="742" height="363" role="img" aria-label="式 (7) 表达式树及其线索二叉树表示">
   <style>
     :root {
       --ink: #1e293b;
@@ -135,5 +135,4 @@
 <text x="548.0" y="218.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="12.5">x</text>
 <circle cx="602.0" cy="218.0" r="12.5" class="box"/>
 <text x="602.0" y="218.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="12.5">2</text>
-<text x="662.0" y="146.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="14.0">(7)</text>
 </svg>

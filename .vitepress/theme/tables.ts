@@ -226,7 +226,7 @@ export function mountTables(root: HTMLElement) {
   }
   if (!frames.size) return () => {}
 
-  // Only watch dimensions near the reading position. Batch the layout reads
+  // Start watching dimensions near the reading position. Batch the layout reads
   // before changing any controls, including after sidebar and font changes.
   const sizes = new ResizeObserver(entries => {
     const changed = new Set<HTMLElement>()
@@ -264,7 +264,9 @@ export function mountTables(root: HTMLElement) {
     for (const { target, isIntersecting } of entries) {
       const inner = frames.get(target as HTMLElement)
       if (!inner) continue
-      if (isIntersecting) {
+      // A responsive long table with a sticky header can paint outside
+      // its frame. Keep its column widths current through offscreen resizes.
+      if (isIntersecting || target.matches('.has-columns, .is-fluid')) {
         sizes.observe(target)
         sizes.observe(inner)
       } else {

@@ -72,7 +72,14 @@ try {
     },
   })
   const dist = resolve(config.outDir)
-  const fonts = readdirSync(join(dist, 'assets')).filter((name) =>
+  // Teek's private module path can change on an upgrade. Avoid silently
+  // shipping a build where hover highlights the entire chapter again.
+  const assets = join(dist, 'assets')
+  const reader = readdirSync(assets, { recursive: true })
+    .some(file => file.endsWith('.js') && !file.includes('.md.') &&
+      readFileSync(join(assets, file), 'utf8').includes('data-reader-spotlight'))
+  if (!reader) throw new Error('Missing reader spotlight. Check the Teek plugin in site-shared.mts.')
+  const fonts = readdirSync(assets).filter((name) =>
     /^KaTeX_(?:Main-Regular|Math-Italic)\..+\.woff2$/.test(name)
   )
   const files = readdirSync(join(stage, 'checks'), { recursive: true }).filter((f) => f.endsWith('.json'))

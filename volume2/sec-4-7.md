@@ -162,7 +162,7 @@ $$
 > - **L4. [输出 $W_n$.]** 输出 $U_{n-1}/n$ （也就是 $W_n$）并回到 L2.　∎
 
 <a id="fig-4-17"></a>
-![算法L的流程图：初始化、输入、做除法、输出，输出回到输入，n大于N时退出](/figures/v2/fig-4-17.svg)
+<p class="book-figure"><img src="/figures/v2/fig-4-17.svg" alt="算法L的流程图：初始化、输入、做除法、输出，输出回到输入，n大于N时退出" width="680" /></p>
 
 <div class="figure-caption">
 

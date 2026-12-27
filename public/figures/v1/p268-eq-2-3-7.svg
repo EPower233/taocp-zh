@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 128" width="560" height="128" role="img" aria-label="式 (7) 表 N 的递归表图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="19 4 264 126" width="276" height="132" role="img" aria-label="式 (7) 表 N 的递归表图">
   <style>
     :root {
       --ink: #1e293b;
@@ -64,5 +64,4 @@
 <text x="262.0" y="70.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="15.0">[<tspan class="math">N</tspan>]</text>
 <line x1="48" y1="82" x2="48" y2="100" class="thin"/>
 <text x="48.0" y="112.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="15.0">[<tspan class="math">M</tspan>]</text>
-<text x="538.0" y="68.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="14.5">(7)</text>
 </svg>

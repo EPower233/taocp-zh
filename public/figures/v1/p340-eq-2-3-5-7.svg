@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" width="680" height="256" role="img" aria-label="式 (7) 加入表头后的内部链表结构">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 482 254" width="581" height="306" role="img" aria-label="式 (7) 加入表头后的内部链表结构">
   <style>
     :root {
       --ink: #1e293b;
@@ -142,5 +142,4 @@
 <path d="M 343,211.0 L 343,236 Q 343,244 334,244 L 30,244 Q 16,244 16,230 L 16,50 Q 16,37 26,37 L 32,37" class="thin" marker-end="url(#arr)"/>
 <path d="M 449,121.0 L 449,148 Q 449,158 432,158 L 324,158 Q 308,158 302,142 L 292,98 Q 288,88 268,88 L 90,88 Q 74,88 74,102 L 74,110" class="thin" marker-end="url(#arr)"/>
 <path d="M 449,211.0 L 449,232 Q 449,240 432,240 L 404,240 Q 392,240 388,224 L 382,182 Q 378,168 362,168 L 312,168 Q 298,168 292,150 L 284,104 Q 280,96 262,96 L 94,96 Q 81,96 81,104 L 81,110" class="thin" marker-end="url(#arr)"/>
-<text x="660.0" y="134.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="15.0">(7)</text>
 </svg>

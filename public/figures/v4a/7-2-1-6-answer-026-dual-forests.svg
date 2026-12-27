@@ -20,8 +20,10 @@
   }
   svg { color: var(--fg); fill: var(--fg); }
 </style>
+<view id="forest" viewBox="0 -5 259 255"/>
+<view id="dual" viewBox="296.5 -5 259 255"/>
 <title id="title">森林原图与对偶图，均有15个双标签结点和14条链接</title>
-<g fill="none" stroke="var(--fg)" stroke-width="1.45">
+<g fill="none" stroke="var(--fg)" stroke-width="1.35" stroke-linecap="round">
 <path d="M42 20L217 20" />
 <path d="M27 35L27 46" />
 <path d="M232 35L232 46" />
@@ -52,7 +54,7 @@
 <circle cx="232" cy="143" r="14" />
 <circle cx="109" cy="184" r="14" />
 </g>
-<g fill="var(--fg)" font-family="monospace" font-size="12.7" text-anchor="middle" dominant-baseline="central">
+<g fill="var(--fg)" font-family="Consolas,monospace" font-size="13.4" text-anchor="middle" dominant-baseline="central">
 <text x="27" y="20">12</text>
 <text x="232" y="20">3f</text>
 <text x="27" y="61">21</text>
@@ -69,7 +71,7 @@
 <text x="232" y="143">fc</text>
 <text x="109" y="184">a6</text>
 </g>
-<g fill="none" stroke="var(--fg)" stroke-width="1.45">
+<g fill="none" stroke="var(--fg)" stroke-width="1.35" stroke-linecap="round">
 <path d="M508 210L508 35" />
 <path d="M493 225L482 225" />
 <path d="M493 20L482 20" />
@@ -100,7 +102,7 @@
 <circle cx="385" cy="20" r="14" />
 <circle cx="344" cy="143" r="14" />
 </g>
-<g fill="var(--fg)" font-family="monospace" font-size="12.7" text-anchor="middle" dominant-baseline="central">
+<g fill="var(--fg)" font-family="Consolas,monospace" font-size="13.4" text-anchor="middle" dominant-baseline="central">
 <text x="508" y="225">12</text>
 <text x="508" y="20">3f</text>
 <text x="467" y="225">21</text>

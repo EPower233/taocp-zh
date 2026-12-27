@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 165" width="427" height="126" role="img" aria-label="式2 在307313331347结点插入337">
+<view id="before" viewBox="15 5 145 136" />
+<view id="after" viewBox="340 5 170 136" />
 <style>
   :root {
     --fg: #1f2328;

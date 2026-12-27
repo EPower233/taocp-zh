@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 105" width="630" height="105" role="img" aria-label="式（5）十个结点的 SCOPE 链接">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 9 536 94" width="536" height="94" role="img" aria-label="式（5）十个结点的 SCOPE 链接">
   <style>
     :root { --ink: #1e293b; --muted: #475569; --shade: #dbe5f1; --bg: #fff; --highlight: #18537d; }
     @media (prefers-color-scheme: dark) {
@@ -49,5 +49,4 @@
   <path d="M461 69 V59 q0 -4 4 -4 H484 q4 0 4 4 V69" class="edge" marker-end="url(#arr)"/>
   <!-- G → # -->
   <path d="M507 69 V59 q0 -4 4 -4 H533 q4 0 4 4 V69" class="edge" marker-end="url(#arr)"/>
-  <text x="600" y="83">(5)</text>
 </svg>

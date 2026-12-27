@@ -15313,8 +15313,8 @@
       "fragment": "习题-5-46",
       "kind": "raster",
       "asset": "figures/v2/p155-western-cartoon.png",
-      "evidence": "Verified rendered RASTER asset in /volume2/sec-3-6.html#习题-5-46 (PDF p.155).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume2/sec-3-6.html#习题-5-46 (PDF p.155).",
+      "reason": "The signed Western cartoon belongs to the dialogue in exercise 5. Keep the artist’s original drawing and lettering."
     },
     {
       "id": "v2-fig-4-1",
@@ -16042,8 +16042,8 @@
       "fragment": "多重集排列的历史",
       "kind": "raster",
       "asset": "figures/v3/boesset-melody.png",
-      "evidence": "Verified rendered RASTER asset in /volume3/sec-5-1-2.html#多重集排列的历史 (PDF p.24).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume3/sec-5-1-2.html#多重集排列的历史 (PDF p.24).",
+      "reason": "Historical printed source reproduced for the discussion of permutations. Preserve the supplied facsimile."
     },
     {
       "id": "v3-ex-5-1-2-15",
@@ -17457,10 +17457,9 @@
       "id": "v3-chart-a-tape-activity",
       "route": "/volume3/sec-5-4-6.html",
       "fragment": "合并模式的特性比较",
-      "kind": "raster",
-      "asset": "figures/v3/chart-a-tape-activity.jpeg",
-      "evidence": "Verified rendered RASTER asset in /volume3/sec-5-4-6.html#合并模式的特性比较 (PDF p.261).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v3/chart-a-tape-activity.svg",
+      "evidence": "Chart A. Ten sets of six tracks, the 774 initial runs and all 337 subsequent writes verified. Internal time boundaries are estimates from the printed chart."
     },
     {
       "id": "v3-tape-figure85-source",
@@ -17580,8 +17579,8 @@
       "fragment": "早期发展",
       "kind": "raster",
       "asset": "figures/v3/history-figure94-hollerith-source.png",
-      "evidence": "Verified rendered RASTER asset in /volume3/sec-5-5.html#早期发展 (PDF p.306).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume3/sec-5-5.html#早期发展 (PDF p.306).",
+      "reason": "Photograph of the Hollerith tabulator and the open sorting box."
     },
     {
       "id": "v3-fig-6-1",
@@ -19309,8 +19308,8 @@
       "fragment": "习题-3-hm45-答案",
       "kind": "raster",
       "asset": "figures/v4a/frontispiece-hommage-a-bach.png",
-      "evidence": "Verified rendered RASTER asset in /volume4a/frontmatter.html#习题-3-hm45-答案 (PDF p.13).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume4a/frontmatter.html#习题-3-hm45-答案 (PDF p.13).",
+      "reason": "The original portrait and its lettering form one artwork."
     },
     {
       "id": "inline-volume4a-frontmatter-svg-01",
@@ -22750,8 +22749,8 @@
       "fragment": "拉蒙·柳利",
       "kind": "raster",
       "asset": "figures/v4a/7-2-1-7-fig64-llull-deus-and-virtues.png",
-      "evidence": "Verified rendered RASTER asset in /volume4a/sec-7-2-1-7.html#拉蒙·柳利 (PDF p.427).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume4a/sec-7-2-1-7.html#拉蒙·柳利 (PDF p.427).",
+      "reason": "Historical Llull manuscript. Letter positions, original strokes and their intersections are evidence."
     },
     {
       "id": "v4a-7-2-1-7-fig65-llull-concentric-diagrams",
@@ -22759,17 +22758,28 @@
       "fragment": "拉蒙·柳利",
       "kind": "raster",
       "asset": "figures/v4a/7-2-1-7-fig65-llull-concentric-diagrams.png",
-      "evidence": "Verified rendered RASTER asset in /volume4a/sec-7-2-1-7.html#拉蒙·柳利 (PDF p.428).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume4a/sec-7-2-1-7.html#拉蒙·柳利 (PDF p.428).",
+      "reason": "Historical manuscript, including the empty cell and the misplaced and repeated entries discussed in exercise 11. Both tables are transcribed below the facsimile.",
+      "transcriptions": [
+        {
+          "text_sha256": "fc560f90cf0b4a5b64203ad368feef291e064f475068782691d74e412c94f489"
+        },
+        {
+          "text_sha256": "7e32e83faf2a4b1401a0f554296ed172887a81b6f7cf78540a8f9d20e7f78185"
+        }
+      ]
     },
     {
       "id": "v4a-7-2-1-7-fig66-kircher-complete-bipartite",
       "route": "/volume4a/sec-7-2-1-7.html",
       "fragment": "拉蒙·柳利",
-      "kind": "raster",
-      "asset": "figures/v4a/7-2-1-7-fig66-kircher-complete-bipartite.png",
-      "evidence": "Verified rendered RASTER asset in /volume4a/sec-7-2-1-7.html#拉蒙·柳利 (PDF p.428).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4a/7-2-1-7-fig66-kircher-complete-bipartite.svg",
+      "evidence": "Fig. 66. Nine symbols opposite nine labels with all 81 edges redrawn. The original engraving is retained below.",
+      "facsimile": {
+        "asset": "figures/v4a/7-2-1-7-fig66-kircher-complete-bipartite.png",
+        "reason": "The original 1669 engraving is available under the 81-edge redrawing for comparison."
+      }
     },
     {
       "id": "v4a-7-2-1-7-eq25-genji-partitions",
@@ -22839,10 +22849,9 @@
       "id": "v4a-fig-7-1-court-cards",
       "route": "/volume4a/sec-7.html",
       "fragment": "第-7-章-组合查找",
-      "kind": "raster",
-      "asset": "figures/v4a/fig-7-1-court-cards.png",
-      "evidence": "Verified rendered RASTER asset in /volume4a/sec-7.html#第-7-章-组合查找 (PDF p.19).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "native-table",
+      "evidence": "Fig. 1, p. 19. All sixteen rank/suit pairs transcribed in reading order. Four rows, four columns and both long diagonals verified.",
+      "text_sha256": "c444e2155d845752860eac1a4ab03eb00ef200fee1e3c0a974834556795e4a25"
     },
     {
       "id": "v4a-fig-7-2-six-graphs",
@@ -22912,10 +22921,9 @@
       "id": "v4a-fig-7-4-mona-lisa",
       "route": "/volume4a/sec-7.html",
       "fragment": "简单的图算法",
-      "kind": "raster",
-      "asset": "figures/v4a/fig-7-4-mona-lisa.png",
-      "evidence": "Verified rendered RASTER asset in /volume4a/sec-7.html#简单的图算法 (PDF p.34).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4a/fig-7-4-mona-lisa.svg",
+      "evidence": "Fig. 4. The 250 by 360 grid from Stanford GraphBase lisa.dat yields 3027 regions and 5967 adjacencies. The 43 by 23 eye detail matches all 989 cells and 1174 boundary units in the original."
     },
     {
       "id": "v4a-fig-7-5-board-simplex",
@@ -23483,8 +23491,8 @@
       "fragment": "答案-135-返回习题",
       "kind": "raster",
       "asset": "figures/v4b/dlx-tiles-a135photo.png",
-      "evidence": "Verified rendered RASTER asset in /volume4b/answers/7-2-2-1.html#答案-135-返回习题 (PDF p.471).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume4b/answers/7-2-2-1.html#答案-135-返回习题 (PDF p.471).",
+      "reason": "Photograph of the physical models in answer 135. Edges, shadows and perspective show their construction."
     },
     {
       "id": "v4b-dlx-tiles-a136",
@@ -24020,8 +24028,8 @@
       "fragment": "答案-279-返回习题",
       "kind": "raster",
       "asset": "figures/v4b/dlx-polyform-a279.png",
-      "evidence": "Verified rendered RASTER asset in /volume4b/answers/7-2-2-1.html#答案-279-返回习题 (PDF p.508).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume4b/answers/7-2-2-1.html#答案-279-返回习题 (PDF p.508).",
+      "reason": "Photograph of the two wrapped cubes in answer 279."
     },
     {
       "id": "v4b-dlx-polyform-a280strip",
@@ -27341,8 +27349,8 @@
       "fragment": "目录",
       "kind": "raster",
       "asset": "figures/v4b/frontispiece.png",
-      "evidence": "Verified rendered RASTER asset in /volume4b/frontmatter.html#目录 (PDF p.20).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume4b/frontmatter.html#目录 (PDF p.20).",
+      "reason": "Photographic views of the physical wooden puzzle."
     },
     {
       "id": "v4b-links-initial",
@@ -28270,8 +28278,8 @@
       "fragment": "习题-279-40-答案",
       "kind": "raster",
       "asset": "figures/v4b/dlx-polyform-q279.png",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-1.html#习题-279-40-答案 (PDF p.177).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "evidence": "Original reproduced in /volume4b/sec-7-2-2-1.html#习题-279-40-答案 (PDF p.177).",
+      "reason": "Photograph of the material and folds of the pieces in exercise 279."
     },
     {
       "id": "v4b-dlx-polyform-q281i",
@@ -30333,91 +30341,81 @@
       "id": "v4b-sat-fig95-a1",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-a1.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.320).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-a1.svg",
+      "evidence": "Fig. 95, A1. New projection of 2043 vertices and 25768 weighted edges from arithprog-3-99-27.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-g4",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-g4.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.320).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-g4.svg",
+      "evidence": "Fig. 95, G4. New projection of 3502 vertices and 9407 weighted edges from gates-stuck-0D341309.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-b2",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-b2.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.320).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-b2.svg",
+      "evidence": "Fig. 95, B2. New projection of 260 vertices and 714 weighted edges from mutilated-12-12.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-k6",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-k6.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.320).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-k6.svg",
+      "evidence": "Fig. 95, K6. New projection of 896 vertices and 17552 weighted edges from queen-order-organpipe-8x8-8.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-c5",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-c5.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.320).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-c5.svg",
+      "evidence": "Fig. 95, C5. New projection of 1980 vertices and 19360 weighted edges from connection-dudeneymod1.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-m1",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-m1.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.321).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-m1.svg",
+      "evidence": "Fig. 95, M1. New projection of 1064 vertices and 4342 weighted edges from mcgregor-f10le6-sinz.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-m2",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-m2.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.321).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-m2.svg",
+      "evidence": "Fig. 95, M2. New projection of 814 vertices and 4042 weighted edges from mcgregor-f10le6-bb.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-t3",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-t3.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.321).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-t3.svg",
+      "evidence": "Fig. 95, T3. New projection of 3752 vertices and 213064 weighted edges from taocp-4knight.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-s3",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-s3.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.321).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-s3.svg",
+      "evidence": "Fig. 95, S3. New projection of 5175 vertices and 96411 weighted edges from mintimesort-9516273849.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig95-x3",
       "route": "/volume4b/sec-7-2-2-2.html",
       "fragment": "一百个测试实例",
-      "kind": "raster",
-      "asset": "figures/v4b/sat-fig95-x3.jpg",
-      "evidence": "Verified rendered RASTER asset in /volume4b/sec-7-2-2-2.html#一百个测试实例 (PDF p.321).",
-      "reason": "Source raster artwork/halftone/tableau explicitly retained with dark-mode adaptation."
+      "kind": "svg",
+      "asset": "figures/v4b/sat-fig95-x3.svg",
+      "evidence": "Fig. 95, X3. New projection of 1652 vertices and 20345 weighted edges from mutex-fourbits-starve-blemmas-36.sat. Endpoint pairs and weights cross-checked against the corresponding CNF data."
     },
     {
       "id": "v4b-sat-fig96",

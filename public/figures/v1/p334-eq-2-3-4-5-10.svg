@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 112" width="480" height="112" role="img" aria-label="式 (10) 替换树 O -&gt; (w1, w2)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 104 102" width="117" height="115" role="img" aria-label="式 (10) 替换树 O -&gt; (w1, w2)">
   <style>
     :root {
       --ink: #1e293b;
@@ -60,5 +60,4 @@
 <text x="36.0" y="80.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="14.0"><tspan class="math">w</tspan><tspan dy="3" font-size="10">1</tspan></text>
 <rect x="72" y="64" width="32" height="32" class="box"/>
 <text x="88.0" y="80.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="14.0"><tspan class="math">w</tspan><tspan dy="3" font-size="10">2</tspan></text>
-<text x="458.0" y="56.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="14.5">(10)</text>
 </svg>

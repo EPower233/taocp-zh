@@ -5,6 +5,18 @@ import { useRoute } from 'vitepress'
 const dialog = ref<HTMLDialogElement>()
 const stage = ref<HTMLElement>()
 const source = shallowRef<HTMLImageElement>()
+// For a cached SVG Chrome's currentSrc can contain the fragment of the
+// first request. Retain each named panel's own URL when it is enlarged.
+const plateSrc = computed(() => {
+  const image = source.value
+  if (image?.dataset.enlarge) return image.src.split('#')[0] + '#' + image.dataset.enlarge
+  return image?.dataset.plateView ? image.src : image?.currentSrc || image?.src
+})
+const plateTitle = computed(() => {
+  const image = source.value
+  const label = image?.dataset.enlarge && image.closest('figure')?.querySelector('figcaption strong')
+  return (label && label.textContent?.trim()) || image?.alt || '插图'
+})
 const failed = ref(false)
 const route = useRoute()
 let events: AbortController
@@ -48,6 +60,16 @@ function fit(wide = false) {
   fitWidth = wide
 }
 
+// A wide plate already fits the width at 100%. On narrow screens use
+// that toolbar slot to reach a legible scale in one tap instead.
+function detail(event?: MouseEvent) {
+  if (event && zoom.value > 1) return fit()
+  const native = Number(source.value?.dataset.enlargeSize || source.value?.getAttribute('width')) || 0
+  const scale = Math.max(2, Math.min(4, native / (fullWidth.value || 1)))
+  const centre = { x: 0, y: 0 }
+  change(scale / zoom.value, event ? point(event) : centre, centre)
+}
+
 function measure() {
   if (!dialog.value?.open || !stage.value) return
   const { clientWidth: w, clientHeight: h } = stage.value
@@ -62,7 +84,8 @@ function measure() {
 
 function loaded(event: Event) {
   const image = event.target as HTMLImageElement
-  ratio.value = image.naturalWidth / image.naturalHeight
+  const meta = source.value?.dataset
+  ratio.value = Number(meta?.enlargeRatio || meta?.plateView) || image.naturalWidth / image.naturalHeight
   measure()
   fit()
 }
@@ -108,6 +131,7 @@ function keys(event: KeyboardEvent) {
     case '+': case '=': change(1.25); break
     case '-': change(0.8); break
     case '0': fit(); break
+    case 'd': case 'D': detail(); break
     case 'w': case 'W': fit(true); break
     case 'ArrowLeft': place(zoom.value, x + 60, y); break
     case 'ArrowRight': place(zoom.value, x - 60, y); break
@@ -169,28 +193,30 @@ onBeforeUnmount(() => {
 
 <template>
   <dialog ref="dialog" class="book-plate-viewer" aria-label="查看插图"
-    aria-description="按加减键缩放，方向键移动，0 查看全图，W 适合宽度，Esc 关闭"
+    aria-description="按加减键缩放，方向键移动，0 查看全图，W 适合宽度，D 查看细节，Esc 关闭"
     @close="!dialog?.open && reset()" @keydown.stop="keys">
     <div class="bar">
-      <span class="caption" :title="source?.alt">{{ source?.alt || '插图' }}</span>
+      <span class="caption" :title="plateTitle">{{ plateTitle }}</span>
       <div class="controls">
         <button type="button" aria-label="缩小" title="缩小 (−)" :disabled="zoom <= 0.5" @click="change(0.8)">−</button>
         <output title="相对于全图的缩放比例">{{ Math.round(zoom * 100) }}%</output>
         <button type="button" aria-label="放大" title="放大 (+)" :disabled="zoom >= maxZoom" @click="change(1.25)">+</button>
         <button type="button" title="查看全图 (0)" @click="fit()">全图</button>
-        <button type="button" title="适合宽度 (W)" @click="fit(true)">适合宽度</button>
+        <button v-if="widthZoom > 1.005" type="button" title="适合宽度 (W)" @click="fit(true)">适合宽度</button>
+        <button v-else type="button" title="查看细节 (D)，也可在图中双击" @click="detail()">看细节</button>
         <button type="button" autofocus title="关闭 (Esc)" @click="dialog?.close()">关闭</button>
       </div>
     </div>
     <div ref="stage" class="stage" :class="{ movable, dragging }"
       @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up"
       @lostpointercapture="up" @wheel.prevent="wheel" @touchmove.prevent
-      @dblclick="zoom > 1 ? fit() : change(2, point($event))">
+      @dblclick="detail">
       <span v-if="failed" role="alert">插图加载失败</span>
-      <img v-else-if="source" :src="source.currentSrc || source.src" :alt="source.alt" draggable="false"
+      <img v-else-if="source" :src="plateSrc" :alt="plateTitle" draggable="false"
         :class="{ 'taocp-diagram-raster': diagram }"
         :style="{
           width: fullWidth * zoom + 'px',
+          aspectRatio: source.dataset.enlargeRatio || source.dataset.plateView,
           transform: 'translate(-50%, -50%) translate(' + offset.x + 'px,' + offset.y + 'px)',
           visibility: ratio ? 'visible' : 'hidden',
         }" @load="loaded" @error="failed = true">

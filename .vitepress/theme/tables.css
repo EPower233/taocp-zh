@@ -144,11 +144,6 @@
   font-size: max(.925rem, calc(var(--taocp-body-size) * .9));
   line-height: 1.5;
 }
-.vp-doc .book-table :is(td, th) img[src$="/eq-6-2-4-3.svg"] {
-  margin: 0;
-  width: 100% !important;
-  min-width: 35rem !important;
-}
 
 /* Vol. 3's imported comparisons specify fixed desktop gutters on every cell. */
 .vp-doc .book-table :is([data-summary-comparison], [data-optimal-tree-table]) :is(td, th) {
@@ -244,6 +239,9 @@
   padding-bottom: .48em;
 }
 .vp-doc .book-table--panels.in-pairs :is(td, th) { text-align: right; }
+.vp-doc .book-table--panels.book-table--latin :is(td, th) { text-align: center; }
+.vp-doc .book-table--panels.book-table--values td { text-align: center; }
+.vp-doc .book-table--panels.book-table--values thead { border-bottom: 0; }
 .vp-doc .book-table--panels.in-pairs tr > :nth-child(odd):nth-child(n+3) { padding-left: .86em; }
 .vp-doc .book-table--series.in-pairs :is(td, th),
 .vp-doc .book-table--counts :is(th, td) { text-align: center; }
@@ -383,6 +381,24 @@
   line-height: 1.1;
   text-align: center;
   border-color: color-mix(in srgb, currentColor 32%, var(--vp-c-bg));
+}
+
+/* The seventh-order tile in 2.3.4.3 is a board, with the boundaries
+   of the newly filled cross running between rows and columns. */
+.vp-doc .book-table:has(> .tile-cross) { container: tiles / inline-size }
+.vp-doc .book-table--board .tile-cross {
+  --square: clamp(2.5em, 14cqw, 4.2em);
+  width: min(100%, 30em);
+}
+.vp-doc .book-table--board .tile-cross td { font-size: var(--cell-size); }
+.vp-doc .tile-cross tr:not(:nth-child(4)) td:nth-child(4) { border-inline: 2px solid currentColor; }
+.vp-doc .tile-cross tr:nth-child(4) td:not(:nth-child(4)) { border-block: 2px solid currentColor; }
+@container tiles (max-width: 32em) {
+  .vp-doc .book-table--board .tile-cross td {
+    font-size: clamp(.74rem, 3.73cqw, var(--cell-size));
+    padding: 0 !important;
+  }
+  .vp-doc .book-table--board .tile-cross .katex { font-size: 1em; }
 }
 
 html.dark .vp-doc .puzzle-grid :is(td, th):is([style*="background:#fff"], [style*="background: #fff"], [style*="background:white"], [style*="background: white"]) {
@@ -1148,4 +1164,181 @@ html:has(.book-table-dialog[open]) {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
+}
+
+/* Let independent lookup tables grow to a modest minimum, capped by their
+   own text column. Preserve the source layout of tableaux and diagrams. */
+@media screen {
+  .vp-doc :is(.reading-text, .book-part, .taocp-sticky-table) > .book-table--ruled:where(:not(
+    .book-table--trace, .book-table--permutation, .book-table--tapes,
+    .book-table--codes, .book-table--characters, .book-table--counts,
+    .book-table--mates, .book-table--stages, .is-folded
+  )) > table:where(:not([style], [class], :has(
+    > colgroup, img, pre, [rowspan], [colspan], th:empty + th:empty
+  ), :has(tr:nth-last-child(2) > td:empty:last-child):has(tr:last-child > td:empty + td:empty:last-child))) {
+    min-inline-size: min(100%, var(--table-measure, 12em));
+    &:has(> thead > tr > :nth-child(3)) { --table-measure: 17em; }
+    &:has(> thead > tr > :nth-child(4)) { --table-measure: 20em; }
+    &:has(> thead > tr > :nth-child(5)) { --table-measure: 23em; }
+    &:has(> thead > tr > :nth-child(6)) { --table-measure: 27em; }
+    &:has(> thead > tr > :nth-child(7)) { --table-measure: 29em; }
+    &:has(> thead > tr > :nth-child(10)) { --table-measure: 32.5em; }
+    /* Short, unmarked columns. Preserve authored alignment and running text. */
+    &:not(.taocp-sticky-table *, :has(.table-prose, .table-label, code, samp, th[style], td[style],
+      [align], td br, td .mbin, td .mrel, td:empty)) :where(th, td) {
+      text-align: center;
+    }
+  }
+  /* Only captions identified by a table anchor and a leading bold label. */
+  .vp-doc .reading-text .book-anchor:has(> [id^="tab-"], > [id^="table-"])
+    + p:has(> strong:first-child):has(+ :is(.book-table, .taocp-sticky-table)) {
+    text-align: center;
+    text-wrap: balance;
+    margin-bottom: .4em;
+    & + .book-table, & + .taocp-sticky-table > .book-table { margin-top: .4em; }
+  }
+}
+
+/* Three short consecutive scans share exactly the same four tape columns.
+   Keep auto layout for large text and for viewports too narrow for equal cells. */
+@media screen and (min-width: 360px) {
+  .vp-doc .reading-text[data-reading="volume3/sec-5-4-7.md"] .book-table--ruled > table:has(
+    > thead > tr > th:first-child:empty
+  ):has(> thead > tr > th:nth-child(5):last-child):not(:has(> tbody > tr:nth-child(3))) {
+    width: min(100%, 23em);
+    & :is(th, td) { width: 20%; text-align: center; }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  /* §2.3.4.5. Thirteen Huffman weights. Preserve underlines and all 13 columns. */
+  .vp-doc .book-table:has(> .puzzle-grid[aria-label^="哈夫曼构造"]),
+  .vp-doc .book-table:has(> table[aria-label^="习题19首行"]) { container-type: inline-size; }
+  .vp-doc .book-table--board .puzzle-grid[aria-label^="哈夫曼构造"] {
+    --square: clamp(1.35em, 7.4cqw, 2.1rem);
+  }
+
+  /* §5.1.4 ex. 19. Reserve one label width beside the seven squares. */
+  .vp-doc .book-table > table[aria-label^="习题19首行"] tr { background: transparent; }
+  .vp-doc .book-table > table[aria-label^="习题19首行"] td:not(:last-child) {
+    --unit: clamp(1.45em, calc((100cqw - 8.25em) / 7), 44px);
+    min-width: var(--unit) !important;
+    width: var(--unit) !important;
+    height: var(--unit) !important;
+  }
+
+  /* §5.4.1. The printed four slots and output column have fixed desktop minima. */
+  .vp-doc .book-table [data-replacement-table] {
+    width: min(100%, 460px);
+    & td { min-width: 0 !important; width: 18.5%; }
+    & td:last-child { width: 26%; white-space: nowrap; }
+    & th { text-align: center; }
+  }
+
+  /* §5.4.4 ex. 7 is one descending sequence, v(33), y(33) ... y(0). */
+  .vp-doc .book-table [data-backwards-ex7] { width: min(100%, 27em); }
+  .vp-doc .book-table [data-backwards-ex7] tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(11em, 48%), 1fr));
+    & > td { text-align: center; }
+  }
+}
+@media screen and (max-width: 480px) {
+  /* §5.4.9. Each time has one complete five-block string. */
+  .vp-doc .book-anchor:has(#eq-5-4-9-21) + .book-table {
+    margin-bottom: 0;
+    & + .book-table { margin-top: 0; }
+    & + .book-table > table { border-top: 0; }
+  }
+  .vp-doc .book-anchor:has(#eq-5-4-9-21) + .book-table > table,
+  .vp-doc .book-anchor:has(#eq-5-4-9-21) + .book-table + .book-table > table {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    grid-auto-flow: dense;
+    & :is(thead, tbody, tr) { display: contents; }
+    & :is(th, td) { text-align: center; }
+    & th { grid-column: 1; }
+    & td { grid-column: 2; }
+  }
+
+  /* §5.4.9 (28)-(30). One row of six elevator slots per floor. */
+  .vp-doc [data-reading="volume3/sec-5-4-9.md"] .book-table > table:has(
+    tr > :nth-child(6):last-child
+  ):has([data-tex*="sqcup"]) {
+    width: min(100%, 27em);
+    & :is(td, th) { width: 16.666%; text-align: center; padding-inline: .12em; }
+    & :is(td, th) > .katex { font-size: 1em; white-space: nowrap; }
+    & .katex .mspace { margin-right: 0 !important; }
+  }
+
+  /* §7.1.3 (124). Match the four groups of two bits and four groups of two symbols. */
+  .vp-doc .book-anchor:has(#eq-7-1-3-124) + .book-table {
+    & table { width: min(100%, 25em); }
+    & td .katex .mspace { margin-right: .45em !important; }
+    & td code { white-space: nowrap; margin-inline: 0; }
+    & :is(th, td) { text-align: center; }
+  }
+}
+@media screen and (max-width: 767px) {
+  /* §5.3.3 (9). The left member includes a tree. Keep it intact. */
+  .vp-doc .book-table [data-selection-equation="9"] {
+    width: 100% !important;
+    & tr { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+    & td:nth-child(n+3) { margin-left: auto; }
+  }
+
+  /* §7.1.3 answer 54. Each pair retains both complete 7-by-7 permutations. */
+  .vp-doc .book-table:has(> .transpose54-table) { container: transposition / inline-size; }
+  .vp-doc .book-table .transpose54-table {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: space-evenly;
+    width: 100%;
+    & :is(thead, tbody, tr) { display: contents; }
+    & th { text-align: center; border-bottom: 1px solid var(--vp-c-divider); }
+    & th:nth-child(n+3) { grid-row: 3; }
+    & pre { margin-block: .2em; }
+  }
+}
+@container transposition (max-width: 21.5em) {
+  .vp-doc .book-table .transpose54-table {
+    grid-template-columns: max-content;
+    & th:nth-child(2) { grid-row: 3; }
+    & th:nth-child(3) { grid-row: 5; }
+    & th:nth-child(4) { grid-row: 7; }
+  }
+}
+@media screen and (max-width: 370px) {
+  .vp-doc .book-table [data-selection-equation="9"] td > .katex { font-size: 1em; }
+}
+@media screen and (max-width: 600px) {
+  /* §5.4.4. Run the comment beneath the scan instead of splitting the label. */
+  .vp-doc [data-reading="volume3/sec-5-4-4.md"] .book-table--ruled > table:has(
+    > thead > tr > th:nth-child(6):last-child:empty
+  ) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
+    column-gap: clamp(0px, 5vw - 16px, .5em);
+    width: min(100%, 27em);
+    & :is(thead, tbody, tr) { display: contents; }
+    & :is(th, td) { padding-inline: .09em; white-space: nowrap; text-align: center; }
+    & td > .katex { font-size: 1em; }
+    & th { border-bottom: 1px solid var(--vp-c-divider); }
+    & th:last-child { display: none; }
+    & td:last-child { grid-column: 1 / -1; padding-top: 0; color: var(--vp-c-text-2); }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  /* A short condition belongs on one line. Chinese prose next to it can wrap. */
+  .vp-doc [data-reading="volume3/answers/5-2-2.md"] th > .katex:is([data-tex="N>M"], [data-tex^="N\5c le "]),
+  .vp-doc [data-reading="volume3/answers/5-3-4.md"] th > .katex[data-tex="i\5c bmod4"],
+  .vp-doc [data-reading="volume4a/answers/7-1-4.md"] th > .katex[data-tex="j=1"],
+  .vp-doc [data-reading="volume3/answers/5-4-2.md"] th > .katex[data-tex^="T="],
+  .vp-doc .book-table [data-table3] th > .katex[data-tex^="T="] {
+    font-size: 1em;
+    white-space: nowrap;
+    & .mspace { margin-right: .1em !important; }
+  }
 }

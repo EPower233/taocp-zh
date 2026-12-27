@@ -11,12 +11,18 @@ const attr = (s, k) => s.match(new RegExp(`\\b${k}\\s*=\\s*["']([^"']+)["']`, 'i
 const identity = (s) => createHash('sha256').update(s).digest('hex').slice(0, 24)
 const bytes = Buffer.byteLength
 const figures = new Map()
-function dimensions(file) {
-  if (figures.has(file)) return figures.get(file)
+function dimensions(file, view) {
+  const key = view ? file + '#' + view : file
+  if (figures.has(key)) return figures.get(key)
   const b = readFileSync(file)
   let w, h
   if (/\.svg$/i.test(file)) {
-    const tag = b.toString('utf8', 0, 3500).match(/<svg\b[^>]*>/)?.[0] || ''
+    // Two named views of one SVG can wrap independently. The full drawing
+    // remains available at its existing URL without duplicating geometry.
+    const tag = view
+      ? b.toString('utf8').match(/<view\b[^>]*>/g)?.find(t => attr(t, 'id') === view)
+      : b.toString('utf8', 0, 3500).match(/<svg\b[^>]*>/)?.[0]
+    if (!tag) throw Error('Missing SVG or named view: ' + key)
     const vb = attr(tag, 'viewBox')?.trim().split(/[ ,]+/).map(Number)
     const num = (k) => {
       const v = attr(tag, k)
@@ -47,16 +53,17 @@ function dimensions(file) {
   }
   if (!(w > 0 && h > 0)) throw Error('Unsupported image size: ' + file)
   const size = [w, h]
-  figures.set(file, size)
+  figures.set(key, size)
   return size
 }
 function images(html, root) {
   return html.replace(/<img\b[^>]*>/gi, (tag) => {
     const src = attr(tag, 'src')
     if (!src?.startsWith('/figures/')) return tag
-    const file = resolve(root, 'public', '.' + decodeURIComponent(src))
+    const [path, view] = src.split('#')
+    const file = resolve(root, 'public', '.' + decodeURIComponent(path))
     if (!existsSync(file)) throw Error(`Missing figure ${src}`)
-    const [iw, ih] = dimensions(file)
+    const [iw, ih] = dimensions(file, view)
     const cls = attr(tag, 'class') || ''
     const width = parseFloat(attr(tag, 'width')) || 0,
       height = parseFloat(attr(tag, 'height')) || 0
@@ -66,7 +73,17 @@ function images(html, root) {
     const inline =
       /\b(?:inline-glyph|tree-glyph|inline-diagram)\b/.test(cls) ||
       /^\/figures\/inline\/volume3-sec-5-(?:2-[124]|3-2)-svg-\d+\.svg$/.test(src)
-    const props =
+    // Preserve the editor's explicit dimensions and inline symbols. Only
+    // free-standing plates can grow with the column and reader type size.
+    const free = !inline && !view && !width && !height && !cls && !attr(tag, 'style') && /\.svg$/i.test(path)
+    const sizing = view
+      ? ` data-plate-view="${iw / ih}" style="aspect-ratio:${iw}/${ih}"`
+      : free ? ` data-fluid-plate style="--plate-em:${+(w / 17).toFixed(3)}em;--plate-fit:${+Math.min(100, w / 6.65).toFixed(3)}%"` : ''
+    // If a timeline wraps into two consecutive halves, either half can
+    // open the complete labelled scheme from the same SVG in the viewer.
+    const enlarge = attr(tag, 'data-enlarge')
+    const full = enlarge && dimensions(file, enlarge)
+    const props = sizing + (full ? ` data-enlarge-ratio="${full[0] / full[1]}" data-enlarge-size="${full[0]}"` : '') +
       ` width="${w}" height="${h}" decoding="async" loading="lazy"` +
       (inline
         ? ''
@@ -155,6 +172,7 @@ export function partsOf(source, split = true) {
     if (!prev || !cur || prev.stub || /^h\d$/.test(prev.tag) || prev.tag === 'hr') return false
     if (/(?:figure-caption|figcaption|book-number)/.test(cur.klass) || cur.tag === 'figcaption') return false
     if (/(?:figure-caption--before|book-code-label)/.test(prev.klass)) return false
+    if (cur.klass.includes('historical-reading')) return false
     if (prev.images && (cur.tag === 'small' || cur.klass.includes('caption'))) return false
     return true
   }

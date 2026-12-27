@@ -39,8 +39,20 @@ function seriesClass(labels: string[]) {
   if (labels.join('|') === 'n|H_n|B_n|F_n|n') return 'book-table--panels has-end-labels'
   if (labels.join('|') === 'R=|0|1|2|3 或更大') return 'book-table--series'
   if (labels.length === 4 && labels.every(v => /^\d+\/29 \\sim \d+\/29$/.test(v))) return 'book-table--panels'
+  // Vol. 4A, exercise 14. Each answer compares two complete Latin squares.
+  if (labels.join('|') === '(a)|(b)|(c)|(d)|(e)') return 'book-table--panels book-table--latin'
+  if (labels.join('|') === '(a)|(a)|(c)|(c)|(e)|(e)') return 'book-table--panels book-table--latin in-pairs'
+  // §4.6.3 table 1 is read down each column. Its first row is data.
+  if (labels.join('|') === '23|163|229|319|371|413|453|553|599|645|707|741|813|849|903') {
+    return 'book-table--panels book-table--values'
+  }
   if (labels.length < 6) return ''
   const [key, ...values] = labels
+  // An interval such as [1 .. 12] is one cell. Keep it intact and wrap
+  // independent n columns in groups with their m axis on narrow screens.
+  if (/^m\s*[/／]\s*n$/.test(key) && values.every((value, index) => value === String(index + 1))) {
+    return 'book-table--series book-table--grid'
+  }
   if (key === '形状' && labels[6] === '全非平面（手性）') return 'book-table--series in-pairs'
   if (key === '内存位置' && labels[1] === '直链 INFO' && labels[4] === '循环链 INFO' && labels[7] === '双链 INFO') {
     return 'book-table--series has-link-fields'
@@ -92,7 +104,14 @@ function markdownTable(tokens: Token[], start: number) {
       pairedImages = labels.length === 3 && labels[1] === '组合前' && labels[2] === '组合后'
       trace = labels[0] === '经过步骤' || (labels[1] === '(' && labels[labels.length - 1] === ')')
       series = seriesClass(labels)
-      if (trace || series) headers.forEach(header => header.attrSet('scope', 'col'))
+      if (series.endsWith('book-table--values')) {
+        // Markdown reserves the first row for headings. Here it contains
+        // values like every other row, with neither column nor row labels.
+        axis = false
+        for (const cell of tokens.slice(start, i)) {
+          if (cell.type === 'th_open' || cell.type === 'th_close') cell.tag = 'td'
+        }
+      } else if (trace || series) headers.forEach(header => header.attrSet('scope', 'col'))
       if (mix) headers.forEach((header, n) => header.attrSet('class', 'mix-' + fields[n]))
     } else if (t.type === 'th_open') {
       const text = cellText(tokens[i + 1])
@@ -195,6 +214,8 @@ function htmlClass(tag: string, body: string) {
   // Border lines convey structure in boards, fault grids, memory diagrams
   // and schedules. Ordinary data tables use three horizontal rules.
   const framed = /binary-matrix|sat-(?:stuck-faults|linked-cells|schedule|mem117)|32 字节|taocp-hash-table/.test(tag)
+  // §7.2.2.2 (117). Repeat the memory address and value labels on continuations.
+  if (/\bid=["']sat-mem117["']/.test(tag)) return cls + ' book-table--series'
   if (framed || !/<thead\b/i.test(body)) return cls
   const ruled = cls + ' book-table--ruled'
   if (/<th colspan="4">(?:各个调味品的编码|叠加编码)<\/th>/.test(body)) return ruled + ' book-table--codes'

@@ -392,7 +392,7 @@ html[data-book-width="compact"] { --book-measure: 644px }
   }
 }
 
-/* Illustrations preserve the editor's chosen width and their full aspect ratio. */
+/* Keep the intrinsic width as a fallback. Standalone plates can flex with the column. */
 .vp-doc .reading-text img {
   max-width: 100%;
   max-height: none;
@@ -499,14 +499,14 @@ html.dark .vp-doc .reading-text img.taocp-diagram-raster:not(.taocp-photo):not([
 }
 .vp-doc .reading-text :is(.figure-caption,figcaption) {
   text-align: center;
-  max-width: min(100%, 46em);
-  font-size: .9em;
+  max-width: 100%;
+  font-size: .92em;
   line-height: 1.68;
   color: var(--vp-c-text-2);
   text-wrap: pretty;
   margin: .7em auto 1.65em;
 }
-.vp-doc .reading-text :is(.figure-caption,figcaption) p { margin: .26em 0 }
+.vp-doc .reading-text :is(.figure-caption,figcaption) p { margin: .26em 0; text-wrap: balance }
 .vp-doc .reading-text .figure-caption--before { margin-block: 1.45em .4em; break-after: avoid }
 .vp-doc .reading-text .figure-caption--before + :is(p,div,img[data-plate]) { margin-top: .4em }
 .vp-doc .reading-text :is(.book-figure,figure,img[data-plate]):has(+ .figure-caption) { margin-bottom: 0 }

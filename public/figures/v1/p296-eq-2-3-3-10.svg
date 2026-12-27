@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 198" width="640" height="198" role="img" aria-label="式 (10) 把 INFO 移入终端结点的树表示">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 1 458 194" width="512" height="217" role="img" aria-label="式 (10) 把 INFO 移入终端结点的树表示">
   <style>
     :root {
       --ink: #1e293b;
@@ -96,5 +96,4 @@
 <text x="368.0" y="172.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="14.0">F</text>
 <circle cx="404.0" cy="172.0" r="13.0" class="box"/>
 <text x="404.0" y="172.0" text-anchor="middle" dominant-baseline="central" class="math" font-size="14.0">J</text>
-<text x="620.0" y="108.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="14.5">(10)</text>
 </svg>

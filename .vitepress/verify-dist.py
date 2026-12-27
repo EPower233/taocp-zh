@@ -526,6 +526,18 @@ def verify_figure_manifest(manifest_path, dist, base, pages, rasters, svg_with_b
                 }
                 if target_url not in sources or not (dist / asset).is_file():
                     raise ValueError(f"Declared asset {asset!r} is missing or not displayed at the target.")
+                # A historical plate can supply both a native reading and a facsimile.
+                # Validate these in the same section as the primary illustration.
+                for table in row.get("transcriptions", []):
+                    verify_native_record(nodes, "native-table", table)
+                if "facsimile" in row:
+                    original = local_asset(row["facsimile"])
+                    required_text(row["facsimile"], "reason")
+                    if kind != "svg" or policy != "explicit-raster" or original not in raster_paths:
+                        raise ValueError("Expected an explicitly declared facsimile alongside the SVG.")
+                    if base + original not in sources:
+                        raise ValueError("Missing original alongside the redrawn figure.")
+                    allowed_rasters.add(original)
                 if kind == "svg":
                     if PurePosixPath(asset).suffix.lower() != ".svg" or asset in bitmap_svgs:
                         raise ValueError("Expected a bitmap-free SVG asset.")

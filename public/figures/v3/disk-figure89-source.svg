@@ -1,68 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 355" width="419" height="286">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 355" width="419" height="286" role="img" aria-labelledby="fig-title fig-desc">
+<title id="fig-title">图 89　磁盘设备</title>
+<desc id="fig-desc">磁盘同步旋转。梳状存取臂的十个读写头对准一组等半径的磁道，浅灰色圆环表示这个柱面。</desc>
 <style>
-  :root {
-    --fg: #1f2328;
-    --fg-muted: #57606a;
-    --bg: #ffffff;
-    --surface: #f1f5f9;
-    --surface-2: #e2e8f0;
-    --snow: #f8fafc;
-    --snow-dot: #94a3b8;
-    --accent: #2563eb;
-  }
+  :root { --fg: #1f2328; --track: #98a3af; --surface: #f1f5f9; --edge: #dee6ef; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --fg: #e6edf3;
-      --fg-muted: #9da7b3;
-      --bg: #1b1f24;
-      --surface: #252c35;
-      --surface-2: #334155;
-      --snow: #222933;
-      --snow-dot: #64748b;
-      --accent: #60a5fa;
-    }
+    :root { --fg: #e6edf3; --track: #8491a2; --surface: #252c35; --edge: #354254; }
   }
-  .lbl { font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif; fill: var(--fg); }
-  .math { font-family: 'CMU Serif', 'Times New Roman', Georgia, serif; fill: var(--fg); }
-  .mono { font-family: 'DejaVu Sans Mono', 'Consolas', monospace; fill: var(--fg); }
-  .italic { font-style: italic; }
+  text { font: 19px 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif; fill: var(--fg); }
 </style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,2 L9,5 L1,8 z" fill="var(--fg)"/></marker></defs>
-<path d="M 77.0,278.0 L 77.0,284.5 A 118.0,56.0 0 0,0 313.0,284.5 L 313.0,278.0 Z" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.45" stroke-linejoin="round"/>
-<ellipse cx="195.0" cy="278.0" rx="118.0" ry="56.0" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.45"/>
-<line x1="216.2" y1="256.0" x2="280.0" y2="264.1" stroke="var(--fg)" stroke-width="2.0" stroke-dasharray="3.5,3.5"/>
-<line x1="280.0" y1="264.1" x2="368.0" y2="274.0" stroke="var(--fg)" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M 77.0,247.0 L 77.0,253.5 A 118.0,56.0 0 0,0 313.0,253.5 L 313.0,247.0 Z" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.45" stroke-linejoin="round"/>
-<ellipse cx="195.0" cy="247.0" rx="118.0" ry="56.0" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.45"/>
-<line x1="216.2" y1="225.0" x2="280.0" y2="233.1" stroke="var(--fg)" stroke-width="2.0" stroke-dasharray="3.5,3.5"/>
-<line x1="280.0" y1="233.1" x2="368.0" y2="243.0" stroke="var(--fg)" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M 77.0,216.0 L 77.0,222.5 A 118.0,56.0 0 0,0 313.0,222.5 L 313.0,216.0 Z" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.45" stroke-linejoin="round"/>
-<ellipse cx="195.0" cy="216.0" rx="118.0" ry="56.0" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.45"/>
-<line x1="216.2" y1="194.0" x2="280.0" y2="202.1" stroke="var(--fg)" stroke-width="2.0" stroke-dasharray="3.5,3.5"/>
-<line x1="280.0" y1="202.1" x2="368.0" y2="212.0" stroke="var(--fg)" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M 77.0,185.0 L 77.0,191.5 A 118.0,56.0 0 0,0 313.0,191.5 L 313.0,185.0 Z" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.45" stroke-linejoin="round"/>
-<ellipse cx="195.0" cy="185.0" rx="118.0" ry="56.0" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.45"/>
-<line x1="216.2" y1="163.0" x2="280.0" y2="171.1" stroke="var(--fg)" stroke-width="2.0" stroke-dasharray="3.5,3.5"/>
-<line x1="280.0" y1="171.1" x2="368.0" y2="181.0" stroke="var(--fg)" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M 77.0,154.0 L 77.0,160.5 A 118.0,56.0 0 0,0 313.0,160.5 L 313.0,154.0 Z" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.45" stroke-linejoin="round"/>
-<ellipse cx="195.0" cy="154.0" rx="118.0" ry="56.0" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.45"/>
-<line x1="216.2" y1="132.0" x2="280.0" y2="140.1" stroke="var(--fg)" stroke-width="2.0" stroke-dasharray="3.5,3.5"/>
-<line x1="280.0" y1="140.1" x2="368.0" y2="150.0" stroke="var(--fg)" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M 77.0,123.0 L 77.0,129.5 A 118.0,56.0 0 0,0 313.0,129.5 L 313.0,123.0 Z" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.45" stroke-linejoin="round"/>
-<ellipse cx="195.0" cy="123.0" rx="118.0" ry="56.0" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.45"/>
-<ellipse cx="195.0" cy="123.0" rx="42" ry="20" fill="none" stroke="var(--fg-muted)" stroke-width="1.15"/>
-<ellipse cx="195.0" cy="123.0" rx="18" ry="8.5" fill="none" stroke="var(--fg-muted)" stroke-width="1.0"/>
-<circle cx="195.0" cy="121.0" r="3.2" fill="var(--fg)"/>
-<line x1="195.0" y1="121.0" x2="195.0" y2="127.0" stroke="var(--fg)" stroke-width="2.0" stroke-linecap="round"/>
-<polygon points="368.0,104.0 381.0,99.0 381.0,299.0 368.0,304.0" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6" stroke-linejoin="round"/>
-<g fill="none" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#arr)">
-  <path d="M 80,68 Q 52,86 58,120"/>
-  <path d="M 59,165 Q 51,188 60,210"/>
-  <path d="M 59,255 Q 52,276 66,296"/>
-  <path d="M 342,118 Q 348,88 326,68"/>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--fg)" stroke-width="1.65" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g id="tracks" fill="none" stroke="var(--track)" stroke-width="1.4">
+  <ellipse cx="190" cy="100" rx="52" ry="21"/>
+  <path d="M143.63 109.5 A52 21 0 1 0 236.37 109.5"/>
+  <path d="M143.63 128.5 A52 21 0 1 0 236.37 128.5"/>
+  <path d="M143.63 147.5 A52 21 0 1 0 236.37 147.5"/>
+  <path d="M143.63 166.5 A52 21 0 1 0 236.37 166.5"/>
+  <path d="M143.63 185.5 A52 21 0 1 0 236.37 185.5"/>
+  <path d="M143.63 204.5 A52 21 0 1 0 236.37 204.5"/>
+  <path d="M143.63 223.5 A52 21 0 1 0 236.37 223.5"/>
+  <path d="M143.63 242.5 A52 21 0 1 0 236.37 242.5"/>
+  <path d="M143.63 261.5 A52 21 0 1 0 236.37 261.5"/>
 </g>
-<line x1="258" y1="36" x2="232" y2="58" stroke="var(--fg)" stroke-width="1.4" marker-end="url(#arr)"/>
-<text x="266" y="42" font-size="18" class="lbl">磁盘</text>
-<line x1="422" y1="178" x2="386" y2="178" stroke="var(--fg)" stroke-width="1.4" marker-end="url(#arr)"/>
-<text x="428" y="184" font-size="18" class="lbl">存取臂</text>
+<g id="disks" fill="none" stroke="var(--fg)" stroke-width="1.5">
+  <ellipse cx="190" cy="100" rx="135" ry="56"/>
+  <path d="M56.96 109.5 A135 56 0 1 0 323.04 109.5"/>
+  <path d="M56.96 128.5 A135 56 0 1 0 323.04 128.5"/>
+  <path d="M56.96 147.5 A135 56 0 1 0 323.04 147.5"/>
+  <path d="M56.96 166.5 A135 56 0 1 0 323.04 166.5"/>
+  <path d="M56.96 185.5 A135 56 0 1 0 323.04 185.5"/>
+  <path d="M56.96 204.5 A135 56 0 1 0 323.04 204.5"/>
+  <path d="M56.96 223.5 A135 56 0 1 0 323.04 223.5"/>
+  <path d="M56.96 242.5 A135 56 0 1 0 323.04 242.5"/>
+  <path d="M56.96 261.5 A135 56 0 1 0 323.04 261.5"/>
+  <path d="M56.96 280.5 A135 56 0 1 0 323.04 280.5"/>
+</g>
+<circle cx="190" cy="92" r="3.4" fill="var(--fg)"/>
+<path d="M190 92 V100" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>
+<g id="heads" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round" fill="var(--fg)">
+  <g transform="translate(0 0)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 19)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 38)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 57)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 76)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 95)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 114)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 133)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 152)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+  <g transform="translate(0 171)">
+    <path d="M236.37 109.5 L306 128.65" stroke-dasharray="0.8 5.2"/>
+    <path d="M306 128.65 L369 146"/>
+    <circle cx="236.37" cy="109.5" r="2.8" stroke="none"/>
+  </g>
+</g>
+<g id="arm" stroke="var(--fg)" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M369 135 L377 137 V329 L369 327 Z" fill="var(--surface)"/>
+  <path d="M377 137 L382 134 V326 L377 329 Z" fill="var(--edge)"/>
+  <path d="M369 135 L374 132 L382 134 L377 137 Z" fill="var(--surface)"/>
+</g>
+<g stroke="var(--fg)" stroke-width="1.7" fill="none" marker-end="url(#arr)">
+  <path d="M53 56 Q11 81 31 120"/>
+  <path d="M33 157 Q18 183 33 207"/>
+  <path d="M33 251 Q15 285 46 315"/>
+  <path d="M350 111 Q360 78 333 59"/>
+  <path d="M261 24 L235 47.2"/>
+  <path d="M422 183 L383 212"/>
+</g>
+<text x="271" y="31">磁盘</text>
+<text x="431" y="188">存取臂</text>
 </svg>

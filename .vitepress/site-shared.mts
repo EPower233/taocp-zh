@@ -115,9 +115,21 @@ export const common: UserConfig = {
     }
   },
   vite: {
-    // Development serves full Markdown pages directly. Reuse the last build's
-    // search index without rebuilding all five volumes on every local edit.
+    // Keep Teek's controls, saved preferences and coarse-pointer handling.
+    // Its hover component assumes every direct child is a paragraph. The
+    // reader puts a whole chapter (and lazy placeholders) in one child.
+    optimizeDeps: { exclude: ['vitepress-theme-teek'] },
     plugins: [{
+      name: 'book-spotlight',
+      enforce: 'pre',
+      resolveId(id, importer) {
+        if (id === './components/spotlight-hover.vue2.mjs' &&
+            importer?.split(/[?#]/, 1)[0].replaceAll('\\', '/').endsWith('/theme-enhance/src/spotlight.vue2.mjs')) {
+          return resolve(root, '.vitepress/theme/BookSpotlight.vue')
+        }
+      },
+    }, {
+      // Local previews reuse the last search index while editing Markdown.
       name: 'book-search-preview',
       apply: 'serve',
       configureServer(server) {

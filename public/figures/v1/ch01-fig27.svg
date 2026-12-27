@@ -5,9 +5,9 @@
       --muted: #475569;
       --shade: #e2e8f0;
       --shade-strong: #94a3b8;
-      --bg: #ffffff;
-      --yellow: #475569;
-      --red: #cbd5e1;
+      --bg: #d5efe3;
+      --yellow: #edbf3e;
+      --red: #db807a;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -15,9 +15,9 @@
         --muted: #9da7b3;
         --shade: #2d3748;
         --shade-strong: #64748b;
-        --bg: #161b22;
-        --yellow: #94a3b8;
-        --red: #334155;
+        --bg: #244e44;
+        --yellow: #edbf5f;
+        --red: #b75c60;
       }
     }
     .ink { stroke: var(--ink); fill: none; }
@@ -67,9 +67,9 @@
 <line x1="380.6" y1="36" x2="437.6" y2="36" class="med"/>
 <line x1="380.6" y1="31" x2="380.6" y2="41" class="thin"/>
 <text x="380.6" y="26" class="serif" font-size="13" text-anchor="middle">O</text>
-<line x1="437.6" y1="36" x2="494.6" y2="36" class="med"/>
-<line x1="437.6" y1="31" x2="437.6" y2="41" class="thin"/>
-<text x="437.6" y="26" class="serif" font-size="13" text-anchor="middle">O</text>
+<line x1="445.2" y1="36" x2="502.2" y2="36" class="med"/>
+<line x1="445.2" y1="31" x2="445.2" y2="41" class="thin"/>
+<text x="445.2" y="26" class="serif" font-size="13" text-anchor="middle">O</text>
 <line x1="536.4" y1="36" x2="593.4" y2="36" class="med"/>
 <line x1="536.4" y1="31" x2="536.4" y2="41" class="thin"/>
 <text x="536.4" y="26" class="serif" font-size="13" text-anchor="middle">O</text>
@@ -82,7 +82,7 @@
 <text x="76" y="83" class="txt" font-size="13" text-anchor="end">计算机</text>
 <line x1="88" y1="78" x2="734" y2="78" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2,3"/>
 <line x1="88.0" y1="78" x2="133.6" y2="78" class="med"/>
-<line x1="160.2" y1="78" x2="167.8" y2="78" class="med"/>
+<line x1="152.6" y1="78" x2="167.8" y2="78" class="med"/>
 <line x1="209.6" y1="78" x2="612.4" y2="78" class="med"/>
 <line x1="88.0" y1="73" x2="88.0" y2="83" class="thin"/>
 <text x="88.0" y="68" class="serif" font-size="12" text-anchor="middle">A</text>
@@ -128,9 +128,9 @@
 <rect x="126.0" y="112.6" width="83.6" height="60.8" fill="var(--red)"/>
 <rect x="354.0" y="112.6" width="26.6" height="60.8" fill="var(--red)"/>
 <rect x="582.0" y="112.6" width="11.4" height="60.8" fill="var(--red)"/>
-<polygon points="209.6,112.6 266.6,122.3 222.1,132.7 266.6,143.0 222.1,153.3 266.6,163.7 209.6,173.39999999999998" fill="var(--red)" stroke="none"/>
-<polygon points="380.6,112.6 437.6,122.3 393.1,132.7 437.6,143.0 393.1,153.3 437.6,163.7 380.6,173.39999999999998" fill="var(--red)" stroke="none"/>
-<polygon points="593.4,112.6 650.4,122.3 605.9,132.7 650.4,143.0 605.9,153.3 650.4,163.7 593.4,173.39999999999998" fill="var(--red)" stroke="none"/>
+<polygon points="209.6,112.6 266.6,122.3 222.1,132.7 266.6,143.0 222.1,153.3 266.6,163.7 209.6,173.4" fill="var(--red)" stroke="none"/>
+<polygon points="380.6,112.6 437.6,122.3 393.1,132.7 437.6,143.0 393.1,153.3 437.6,163.7 380.6,173.4" fill="var(--red)" stroke="none"/>
+<polygon points="593.4,112.6 650.4,122.3 605.9,132.7 650.4,143.0 605.9,153.3 650.4,163.7 593.4,173.4" fill="var(--red)" stroke="none"/>
 <rect x="118.4" y="112.6" width="7.6" height="60.8" fill="var(--yellow)"/>
 <rect x="300.8" y="112.6" width="53.2" height="60.8" fill="var(--yellow)"/>
 <rect x="574.4" y="112.6" width="7.6" height="60.8" fill="var(--yellow)"/>
@@ -138,12 +138,12 @@
 <text x="78" y="147.0" class="txt" font-size="13" text-anchor="middle" transform="rotate(-90 78 147.0)">缓冲区 3</text>
 <rect x="88" y="174" width="646" height="62" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.1"/>
 <rect x="110.8" y="174.6" width="41.8" height="60.8" fill="var(--red)"/>
-<rect x="266.6" y="174.6" width="57.0" height="60.8" fill="var(--red)"/>
-<polygon points="152.6,174.6 209.6,184.3 165.1,194.7 209.6,205.0 165.1,215.3 209.6,225.7 152.6,235.39999999999998" fill="var(--red)" stroke="none"/>
-<polygon points="323.6,174.6 380.6,184.3 336.1,194.7 380.6,205.0 336.1,215.3 380.6,225.7 323.6,235.39999999999998" fill="var(--red)" stroke="none"/>
-<polygon points="536.4,174.6 593.4,184.3 548.9,194.7 593.4,205.0 548.9,215.3 593.4,225.7 536.4,235.39999999999998" fill="var(--red)" stroke="none"/>
+<rect x="262.8" y="174.6" width="60.8" height="60.8" fill="var(--red)"/>
+<polygon points="152.6,174.6 209.6,184.3 165.1,194.7 209.6,205.0 165.1,215.3 209.6,225.7 152.6,235.4" fill="var(--red)" stroke="none"/>
+<polygon points="323.6,174.6 380.6,184.3 336.1,194.7 380.6,205.0 336.1,215.3 380.6,225.7 323.6,235.4" fill="var(--red)" stroke="none"/>
+<polygon points="536.4,174.6 593.4,184.3 548.9,194.7 593.4,205.0 548.9,215.3 593.4,225.7 536.4,235.4" fill="var(--red)" stroke="none"/>
 <rect x="103.2" y="174.6" width="7.6" height="60.8" fill="var(--yellow)"/>
-<rect x="209.6" y="174.6" width="57.0" height="60.8" fill="var(--yellow)"/>
+<rect x="209.6" y="174.6" width="53.2" height="60.8" fill="var(--yellow)"/>
 <rect x="483.2" y="174.6" width="53.2" height="60.8" fill="var(--yellow)"/>
 <rect x="88" y="174" width="646" height="62" fill="none" stroke="var(--ink)" stroke-width="1.1"/>
 <text x="78" y="209.0" class="txt" font-size="13" text-anchor="middle" transform="rotate(-90 78 209.0)">缓冲区 2</text>

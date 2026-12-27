@@ -1,23 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 60 50" width="96" height="80">
-<style>
-  :root {
-    --fg: #1f2328;
-    --fg-muted: #57606a;
-    --bg-surface: #ffffff;
-    --surface: #f6f8fa;
-    --surface-mid: #d0d7de;
-    --stroke-mid: #8c959f;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-    --fg: #e6edf3;
-    --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
-    --surface: #21262d;
-    --surface-mid: #2f363f;
-    --stroke-mid: #7d8590;
-    }
-  }
-  svg { color: var(--fg); fill: var(--fg); }
-</style><title>145和236不允许的单交叉图形</title>
-<path fill="var(--fg)" d="M20,0h34v6h-34zM20,6h5v4h-5zM0,10h45v5h-45zM20,15h5v4h-5zM10,19h15v6h-15zM48,6h6v38h-6zM29,15h6v29h-6zM0,15h6v29h-6zM39,15h6v29h-6zM10,25h6v19h-6zM20,25h5v19h-5z" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="80" viewBox="0 0 108 90" role="img" aria-labelledby="title desc">
+  <title id="title">145和236不允许的单交叉图形</title>
+  <desc id="desc">不允许的反例。第二、三、六根竖线虽相连，却不等高。</desc>
+  <style>
+    :root { color: #1f2328 }
+    @media (prefers-color-scheme: dark) { :root { color: #e6edf3 } }
+  </style>
+  <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square">
+    <g transform="translate(14 13)">
+      <title>第1图，分划145|236（不等高的反例）</title>
+      <line x1="0" y1="16" x2="0" y2="64"/>
+      <line x1="16" y1="32" x2="16" y2="64"/>
+      <line x1="32" y1="0" x2="32" y2="64"/>
+      <line x1="48" y1="16" x2="48" y2="64"/>
+      <line x1="64" y1="16" x2="64" y2="64"/>
+      <line x1="80" y1="0" x2="80" y2="64"/>
+      <line x1="32" y1="0" x2="80" y2="0"/>
+      <line x1="0" y1="16" x2="64" y2="16"/>
+      <line x1="16" y1="32" x2="32" y2="32"/>
+    </g>
+  </g>
+</svg>

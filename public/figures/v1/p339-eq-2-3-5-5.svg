@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 178" width="560" height="178" role="img" aria-label="式 (5) 含共享子表与递归引用的表树">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 1 250 180" width="253" height="182" role="img" aria-label="式 (5) 含共享子表与递归引用的表树">
   <style>
     :root {
       --ink: #1e293b;
@@ -72,5 +72,4 @@
 <text x="178.0" y="116.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="15.5"><tspan class="math">d</tspan><tspan class="serif">[</tspan><tspan class="math">N</tspan><tspan class="serif">]</tspan></text>
 <text x="66.0" y="162.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="15.5"><tspan class="math">h</tspan><tspan class="serif">[</tspan><tspan class="math">L</tspan><tspan class="serif">]</tspan></text>
 <text x="122.0" y="162.0" text-anchor="middle" dominant-baseline="central" class="serif" font-size="15.5"><tspan class="math">j</tspan><tspan class="serif">[</tspan><tspan class="math">N</tspan><tspan class="serif">]</tspan></text>
-<text x="542.0" y="88.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="15.0">(5)</text>
 </svg>

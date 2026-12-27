@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 96" width="660" height="96" role="img" aria-label="式 (4) 带表头的循环链表">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 578 88" width="724" height="110" role="img" aria-label="式 (4) 带表头的循环链表">
   <style>
     :root {
       --ink: #1e293b;
@@ -78,5 +78,4 @@
 <line x1="375.0" y1="47.0" x2="409.0" y2="47.0" class="thin" marker-end="url(#arr)"/>
 <line x1="469.0" y1="47.0" x2="503.0" y2="47.0" class="thin" marker-end="url(#arr)"/>
 <path d="M 563.0,47.0 L 563.0,78 L 16,78 L 16,47.0 L 33.0,47.0" class="thin" marker-end="url(#arr)"/>
-<text x="642.0" y="50.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="14.0">(4)</text>
 </svg>

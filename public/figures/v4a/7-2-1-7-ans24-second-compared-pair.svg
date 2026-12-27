@@ -1,23 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 90 43" width="132" height="63">
-<style>
-  :root {
-    --fg: #1f2328;
-    --fg-muted: #57606a;
-    --bg-surface: #ffffff;
-    --surface: #f6f8fa;
-    --surface-mid: #d0d7de;
-    --stroke-mid: #8c959f;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-    --fg: #e6edf3;
-    --fg-muted: #9da7b3;
-    --bg-surface: #1b1f24;
-    --surface: #21262d;
-    --surface-mid: #2f363f;
-    --stroke-mid: #7d8590;
-    }
-  }
-  svg { color: var(--fg); fill: var(--fg); }
-</style><title>比较中位于后面的两个源氏香图形</title>
-<path fill="var(--fg)" d="M0,0h38v5h-38zM46,0h38v5h-38zM54,8h14v5h-14zM24,5h6v32h-6zM79,5h5v32h-5zM33,5h5v32h-5zM46,5h5v32h-5zM71,5h5v32h-5zM0,5h5v32h-5zM8,8h5v29h-5zM16,8h5v29h-5zM54,13h6v24h-6zM63,13h5v24h-5z" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="63" viewBox="0 0 176 84" role="img" aria-labelledby="title desc">
+  <title id="title">比较中位于后面的两个源氏香图形</title>
+  <desc id="desc">两图内均由左向右给竖线编号，横线连接同一分块的竖线。</desc>
+  <style>
+    :root { color: #1f2328 }
+    @media (prefers-color-scheme: dark) { :root { color: #e6edf3 } }
+  </style>
+  <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square">
+    <g transform="translate(12 11)">
+      <title>第1图，分划145|2|3</title>
+      <line x1="0" y1="0" x2="0" y2="62"/>
+      <line x1="16" y1="16" x2="16" y2="62"/>
+      <line x1="32" y1="16" x2="32" y2="62"/>
+      <line x1="48" y1="0" x2="48" y2="62"/>
+      <line x1="64" y1="0" x2="64" y2="62"/>
+      <line x1="0" y1="0" x2="64" y2="0"/>
+    </g>
+    <g transform="translate(100 11)">
+      <title>第2图，分划145|23</title>
+      <line x1="0" y1="0" x2="0" y2="62"/>
+      <line x1="16" y1="16" x2="16" y2="62"/>
+      <line x1="32" y1="16" x2="32" y2="62"/>
+      <line x1="48" y1="0" x2="48" y2="62"/>
+      <line x1="64" y1="0" x2="64" y2="62"/>
+      <line x1="0" y1="0" x2="64" y2="0"/>
+      <line x1="16" y1="16" x2="32" y2="16"/>
+    </g>
+  </g>
+</svg>

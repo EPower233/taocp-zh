@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 114" width="580" height="114" role="img" aria-label="式 (23) 两棵彩色顶点树">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 6 369 113" width="462" height="141" role="img" aria-label="式 (23) 两棵彩色顶点树">
   <style>
     :root {
       --ink: #1e293b;
@@ -79,5 +79,4 @@
 <text x="296.0" y="56.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.5">蓝</text>
 <text x="238.0" y="100.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.5">黄</text>
 <text x="360.0" y="100.0" text-anchor="middle" dominant-baseline="central" class="txt" font-size="12.5">红</text>
-<text x="560.0" y="60.0" text-anchor="end" dominant-baseline="central" class="serif" font-size="14.5">(23)</text>
 </svg>

@@ -148,7 +148,34 @@ $$
 
 <a id="fig-7-1"></a>
 
-![按面值和花色正交排列的十六张纸牌](/figures/v4a/fig-7-1-court-cards.png)
+<table class="court-cards" aria-label="十六张纸牌。每行、每列和两条主对角线上，点数与花色都各不相同。">
+  <tbody>
+    <tr>
+      <td class="red-suit" aria-label="方块 J"><span data-rank="J"><b>J</b>♦</span></td>
+      <td class="red-suit" aria-label="红桃 A"><span data-rank="A"><b>A</b>♥</span></td>
+      <td aria-label="黑桃 K"><span data-rank="K"><b>K</b>♠</span></td>
+      <td aria-label="梅花 Q"><span data-rank="Q"><b>Q</b>♣</span></td>
+    </tr>
+    <tr>
+      <td aria-label="黑桃 Q"><span data-rank="Q"><b>Q</b>♠</span></td>
+      <td aria-label="梅花 K"><span data-rank="K"><b>K</b>♣</span></td>
+      <td class="red-suit" aria-label="方块 A"><span data-rank="A"><b>A</b>♦</span></td>
+      <td class="red-suit" aria-label="红桃 J"><span data-rank="J"><b>J</b>♥</span></td>
+    </tr>
+    <tr>
+      <td aria-label="梅花 A"><span data-rank="A"><b>A</b>♣</span></td>
+      <td aria-label="黑桃 J"><span data-rank="J"><b>J</b>♠</span></td>
+      <td class="red-suit" aria-label="红桃 Q"><span data-rank="Q"><b>Q</b>♥</span></td>
+      <td class="red-suit" aria-label="方块 K"><span data-rank="K"><b>K</b>♦</span></td>
+    </tr>
+    <tr>
+      <td class="red-suit" aria-label="红桃 K"><span data-rank="K"><b>K</b>♥</span></td>
+      <td class="red-suit" aria-label="方块 Q"><span data-rank="Q"><b>Q</b>♦</span></td>
+      <td aria-label="梅花 J"><span data-rank="J"><b>J</b>♣</span></td>
+      <td aria-label="黑桃 A"><span data-rank="A"><b>A</b>♠</span></td>
+    </tr>
+  </tbody>
+</table>
 
 <div class="figure-caption">
 
@@ -633,7 +660,7 @@ $$
 
 <a id="eq-7-26"></a>
 
-![三个顶点、六条边的多重图](/figures/v4a/diagram-7-26-multigraph.svg)　(26)
+<p class="book-figure book-figure--labeled"><img src="/figures/v4a/diagram-7-26-multigraph.svg" alt="三个顶点、六条边的多重图" width="186" />　(26)</p>
 
 是一个 $3$ 阶多重图，有 $6$ 条边 $\{1,1\}$、$\{1,2\}$、$\{2,3\}$、$\{2,3\}$、$\{3,3\}$、$\{3,3\}$。在这个例子中，顶点的度是 $d(1)=d(2)=3$ 和 $d(3)=6$，因为顶点的每个环对其度的贡献为 $2$。如果我们把多重图看成有向图，那么一个边环 $v\mathrel{\text{—}}v$ 就变成了两个弧环 $v\longrightarrow v$。
 
@@ -803,7 +830,10 @@ $$
 
 <a id="fig-7-4"></a>
 
-![蒙娜丽莎的数字再现图和局部特写图](/figures/v4a/fig-7-4-mona-lisa.png)
+<div class="plate-pairs plate-pairs--lisa">
+  <img src="/figures/v4a/fig-7-4-mona-lisa.svg#portrait" alt="用 16 级灰度再现的《蒙娜丽莎》，共 250 列、360 行。" />
+  <img src="/figures/v4a/fig-7-4-mona-lisa.svg#detail" alt="眼部的 43 列、23 行特写，黑线分隔四邻域中灰度不同的区域。" />
+</div>
 
 <div class="figure-caption">
 
@@ -2268,7 +2298,7 @@ SGB 的各种 `words` 图是 $P_{26}\mathbin{\square}P_{26}\mathbin{\square}P_{2
 
 右图所示的“音乐图”为重温这一节给出的许多定义提供了一种适宜的方式，因为它的性质很容易分析。请给出它的下列属性：(a) 阶；(b) 大小；(c) 围长；(d) 直径；(e) 独立数 $\alpha(G)$; (f) 色数 $\chi(G)$; (g) 边色数 $\chi(L(G))$; (h) 团数 $\omega(G)$; (i) 众所周知的较小的图积的代数公式。(j) 最小顶点覆盖的大小是多少？(k) 最大匹配的大小是多少？(l) $G$ 是正则图吗？(m) $G$ 是平面图吗？(n) $G$ 是连通图吗？(o) $G$ 是有向图吗？(p) $G$ 是自由树吗？(q) $G$ 是哈密顿图吗？
 
-![习题133的音乐图](/figures/v4a/exercise-7-133-musical-graph.svg)
+<p class="book-figure"><img src="/figures/v4a/exercise-7-133-musical-graph.svg" alt="习题133的音乐图" width="305" /></p>
 
 <a id="ex-7-134"></a>
 
