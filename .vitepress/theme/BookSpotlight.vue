@@ -13,10 +13,12 @@ const glide = shallowRef(false)
 let previous: ReturnType<typeof spotlightAt>
 let point: { x: number, y: number } | undefined
 let frame = 0
+let wheelUntil = 0
 let resize: ResizeObserver | undefined
 let cleanup: AbortController | undefined
 
 function clear() {
+  wheelUntil = 0
   previous = undefined
   point = undefined
   style.value = undefined
@@ -24,8 +26,9 @@ function clear() {
   frame = 0
 }
 
-// Layout changes take precedence even when a mouse frame is already queued.
-// Dropping the last target also cancels an in-flight transition on scroll.
+// A wheel may be the first pointer event after a keyboard jump. Re-hit-test
+// the stationary cursor after each native scroll, including trackpad inertia.
+// Layout changes and scripted jumps should still land without a transition.
 function realign() {
   previous = undefined
   update()
@@ -64,7 +67,16 @@ onMounted(() => {
     point = { x: e.clientX, y: e.clientY }
     update()
   }, opts)
-  document.addEventListener('scroll', realign, { ...opts, capture: true })
+  document.addEventListener('wheel', event => {
+    if (!props.enabled || event.ctrlKey || !event.deltaY) return
+    point = { x: event.clientX, y: event.clientY }
+    wheelUntil = performance.now() + 260
+    update()
+  }, { ...opts, capture: true })
+  document.addEventListener('scroll', () => {
+    if (performance.now() < wheelUntil) update()
+    else realign()
+  }, { ...opts, capture: true })
   document.addEventListener('mouseleave', clear, opts)
   document.addEventListener('visibilitychange', clear, opts)
   document.addEventListener('focusin', realign, opts)
