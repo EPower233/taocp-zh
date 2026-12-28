@@ -122,6 +122,16 @@ export const common: UserConfig = {
     plugins: [{
       name: 'book-spotlight',
       enforce: 'pre',
+      // Teek 1.6.3 keeps closed popovers mounted with v-show. Repositioning
+      // every hidden panel on each scroll forces repeated document layouts.
+      // Opening, resizing and scrolling a visible panel still call update().
+      transform(source, id) {
+        const file = id.split(/[?#]/, 1)[0].replaceAll('\\', '/')
+        if (!file.endsWith('/vitepress-theme-teek/es/composables/use-popover-size.mjs')) return
+        const binding = 'useEventListener(() => window, "scroll", update);'
+        if (!source.includes(binding) || !source.includes('const popoverEl = computed(')) return
+        return source.replace(binding, 'useEventListener(() => window, "scroll", () => { if (popoverEl.value?.style?.display !== "none") update() });')
+      },
       resolveId(id, importer) {
         if (id === './components/spotlight-hover.vue2.mjs' &&
             importer?.split(/[?#]/, 1)[0].replaceAll('\\', '/').endsWith('/theme-enhance/src/spotlight.vue2.mjs')) {
