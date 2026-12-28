@@ -1,12 +1,13 @@
 <script lang="ts" setup>
 import Teek from 'vitepress-theme-teek'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef } from 'vue'
 import { onContentUpdated, useData, withBase } from 'vitepress'
 import BookSearch from '../search/BookSearch.vue'
 import BookGuide from './BookGuide.vue'
 import PlateViewer from './PlateViewer.vue'
 import MathViewer from './MathViewer.vue'
 import { mountReader } from './stream'
+import { markId, shelfTools, useReadingMarks, type ReadingMark } from './reading-marks'
 
 type Entry = [number,string,string]
 const Layout = Teek.Layout
@@ -17,6 +18,19 @@ const current = ref('')
 const panel = ref<HTMLDialogElement>()
 const guide = ref<InstanceType<typeof BookGuide>>()
 const textPanel = ref<HTMLDialogElement>()
+const { last, marks, temporary, visit, clear, attach, snapshot, toggle } = useReadingMarks(() => textPanel.value?.close())
+const showMarks = ref(false)
+const paragraph = shallowRef<ReadingMark>()
+const section = shallowRef<ReadingMark>()
+const marked = (mark: ReadingMark) => marks.value.some(m => markId(m) === markId(mark))
+function openSettings(bookmarks = false) {
+  paragraph.value = snapshot(false)
+  section.value = snapshot(true)
+  showMarks.value = bookmarks
+  textPanel.value?.showModal()
+  if (textPanel.value) textPanel.value.scrollTop = 0
+}
+provide(shelfTools, { last, marks, visit, clear, open: () => openSettings(true) })
 const localNav = shallowRef<HTMLElement | null>(null)
 const narrow = ref(false)
 const offline = ref(false)
@@ -110,11 +124,12 @@ async function mount() {
   remaining.value = 0
   loading.value = failed.value = false
   if (!root) return
-  cleanup = mountReader(root, refreshHeadings, (count, busy, error) => {
+  const stream = mountReader(root, refreshHeadings, (count, busy, error) => {
     remaining.value = count
     loading.value = busy
     failed.value = error
   })
+  cleanup = attach(root, stream, page.value.title, entries.value)
   refreshHeadings()
 }
 function openGuide() {
@@ -171,8 +186,11 @@ onBeforeUnmount(() => {
     <template #nav-bar-content-before><BookSearch /></template>
     <template #nav-bar-content-after>
       <Teleport v-if="inBook" :to="localNav || 'body'" :disabled="!narrow || !localNav">
-        <button class="book-type-toggle" aria-haspopup="dialog" title="文字排版"
-             aria-label="文字排版" @click="textPanel?.showModal()">Aa</button>
+        <button class="book-type-toggle" aria-haspopup="dialog" title="文字排版与书签"
+             aria-label="文字排版与书签" @mousedown.prevent @click="openSettings()">Aa<svg width="11" height="14" viewBox="0 0 12 16"
+             aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round">
+            <path d="M1.5 1.5h9v13L6 11l-4.5 3.5z" />
+          </svg></button>
       </Teleport>
     </template>
     <template #aside-top>
@@ -198,12 +216,44 @@ onBeforeUnmount(() => {
           <BookGuide v-if="entries.length" ref="guide" :entries="entries" :current="current" mobile @choose="panel?.close()" />
         </div>
       </dialog>
-      <dialog ref="textPanel" class="reading-panel book-type" aria-label="文字排版" @click.self="textPanel?.close()">
+      <dialog ref="textPanel" class="reading-panel book-type" aria-label="文字排版与书签" @click.self="textPanel?.close()">
         <div class="panel-top">
-          <strong>文字排版</strong>
+          <div v-if="inBook" class="reading-tools">
+            <button :aria-pressed="!showMarks" @click="showMarks = false">文字排版</button>
+            <button :aria-pressed="showMarks" @click="showMarks = true">书签{{ marks.length ? ' · ' + marks.length : '' }}</button>
+          </div>
+          <strong v-else>我的书签</strong>
           <button aria-label="关闭" @click="textPanel?.close()" autofocus>×</button>
         </div>
-        <div class="panel-body">
+        <div v-if="showMarks" class="panel-body reader-marks">
+          <template v-if="inBook">
+            <div v-if="paragraph && section" class="mark-choices">
+              <p>{{ paragraph.label }}</p>
+              <button :aria-pressed="marked(paragraph)" @click="toggle(paragraph)">
+                {{ marked(paragraph) ? '移除段落书签' : '标记此段' }}
+              </button>
+              <button :aria-pressed="marked(section)" :title="section.label" @click="toggle(section)">
+                {{ marked(section) ? '移除小节书签' : '标记小节' }}
+              </button>
+            </div>
+            <p v-else>本段还未载入，请稍后重试。</p>
+          </template>
+          <ul v-if="marks.length">
+            <li v-for="mark in marks" :key="markId(mark)">
+              <button class="mark-target" @click="visit(mark)">
+                <strong>{{ mark.title }}</strong>
+                <span>{{ mark.label }}</span>
+              </button>
+              <button class="remove-mark" :aria-label="'移除书签 ' + mark.label" @click="toggle(mark)">×</button>
+            </li>
+          </ul>
+          <p v-else>暂无书签。选中文字后打开 Aa 可标记所在段落，未选中时使用屏幕上方的段落。</p>
+          <div class="mark-privacy">
+            <span role="status">{{ temporary ? '浏览器无法保存更改，仅本次有效。' : '进度和书签仅保存在此浏览器。' }}</span>
+            <button v-if="last" @click="clear">清除进度</button>
+          </div>
+        </div>
+        <div v-else class="panel-body">
           <p class="sample">计算机程序设计艺术<br>The Art of Computer Programming</p>
           <div class="book-row"><span>字号</span>
             <div>
@@ -242,10 +292,14 @@ onBeforeUnmount(() => {
 .book-unavailable p { color: var(--vp-c-text-2); margin: 1em auto }
 .book-unavailable :is(button,a) { display: inline-block; margin: 0 .5em; color: var(--vp-c-brand-1) }
 .book-type-toggle {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
   font: 600 18px/1.35 Georgia, serif;
   color: var(--vp-c-text-2);
   flex: none;
-  width: 36px;
+  width: 44px;
   height: 36px;
   margin-left: 8px;
   border-radius: 6px;
@@ -302,6 +356,33 @@ html:has(.reading-panel[open]) { overflow: hidden }
   z-index: 1;
 }
 .reading-panel .panel-top button { font-size: 25px; width: 38px; height: 38px }
+.reading-panel .reading-tools button {
+  width: auto;
+  padding: 0 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  color: var(--vp-c-text-2);
+}
+.reading-tools { margin-inline-start: -10px }
+.reader-marks { font-size: 14px; color: var(--vp-c-text-2); line-height: 1.65; overflow-wrap: anywhere }
+.reader-marks button { min-height: 40px; color: var(--vp-c-brand-1) }
+.reader-marks button:hover { text-decoration: underline; text-underline-offset: .2em }
+.reader-marks .mark-choices { margin-bottom: 12px }
+.reader-marks .mark-choices p { margin-bottom: 8px; color: var(--vp-c-text-1) }
+.reader-marks .mark-choices button { padding-inline: 9px; border-radius: 6px; border: 1px solid var(--vp-c-divider) }
+.reader-marks .mark-choices button + button { margin-left: 8px }
+.reader-marks li, .mark-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+.reader-marks .mark-target { text-align: left; padding-block: 10px; min-width: 0 }
+.reader-marks .mark-target span { display: block; font-size: 13px; color: var(--vp-c-text-2) }
+.reader-marks .remove-mark { flex: none; width: 40px; font-size: 20px; color: var(--vp-c-text-2) }
+.reader-marks .mark-privacy { margin-top: 10px; font-size: 12px; padding-top: 10px; flex-wrap: wrap }
+.reader-marks .mark-privacy button { font-size: 13px }
 .reading-panel .panel-body { padding: 18px 20px 22px }
 .book-type .book-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-top: 16px }
 .book-type .book-row > div {

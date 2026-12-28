@@ -1,6 +1,7 @@
 import { withBase } from 'vitepress'
 import { mountTables } from './tables'
 import { positions } from './reading-position'
+import type { ReadingMark } from './reading-marks'
 
 type Piece = { element: HTMLElement; file: string; ids: string[]; task?: Promise<boolean> }
 type Progress = (remaining: number, busy: boolean, error: boolean) => void
@@ -196,19 +197,28 @@ export function mountReader(root: HTMLElement, refresh: () => void, progress: Pr
     update()
   }
 
-  async function jump(resume = false) {
-    const id = fragment()
+  async function jump(resume = false, mark?: ReadingMark) {
+    const hash = fragment()
+    const id = mark?.heading || hash
     const ticket = ++sequence
-    const saved = resume ? restore() : undefined
+    let saved: { element: HTMLElement; spot: { child: number; top: number } } | undefined =
+      resume ? restore() : undefined
+    if (mark && !mark.section) {
+      const element = root.querySelector<HTMLElement>(`[data-piece="${mark.piece}"]`)
+      // A revised edition can move a paragraph to another part. In that
+      // case use its section heading, never an unrelated paragraph.
+      if (element && mark.file === (element.dataset.bookFile || pieces.get(element)?.file))
+        saved = { element, spot: mark }
+    }
     const piece = saved ? pieces.get(saved.element) : targets.get(id)
     // A network-error reload can retain only an obsolete absolute scrollY.
     // Without an actual text block the link's fragment is the reliable target.
-    if (!saved && !piece) {
+    if (!saved && !piece && !mark) {
       seeking = false
       if (active()) observe()
       return
     }
-    const valid = () => active() && sequence === ticket && fragment() === id
+    const valid = () => active() && sequence === ticket && fragment() === hash
     seeking = true
     nearby.disconnect()
     const loaded = !piece || (await load(piece))
@@ -217,11 +227,13 @@ export function mountReader(root: HTMLElement, refresh: () => void, progress: Pr
       ? piece!.element.querySelector('.book-load')
       : saved
         ? saved.element.children[saved.spot.child] || saved.element
-        : document.getElementById(id)
+        : document.getElementById(id) || (mark ? root.querySelector('h1') : null)
     if (element && root.contains(element)) {
       const align = () => {
         if (saved && loaded) {
-          const drift = element.getBoundingClientRect().top - saved.spot.top
+          const rect = element.getBoundingClientRect()
+          const top = mark ? Math.max(Math.min(140, innerHeight * .4) - rect.height, Math.min(mark.top, innerHeight * .46)) : saved.spot.top
+          const drift = rect.top - top
           if (Math.abs(drift) > 0.75) window.scrollBy({ top: drift, behavior: 'instant' })
         } else element.scrollIntoView({ block: 'start', behavior: 'instant' })
       }
@@ -338,7 +350,7 @@ export function mountReader(root: HTMLElement, refresh: () => void, progress: Pr
   }
   void jump(true)
   update()
-  return () => {
+  function dispose() {
     events.abort()
     resize.disconnect()
     nearby.disconnect()
@@ -347,4 +359,5 @@ export function mountReader(root: HTMLElement, refresh: () => void, progress: Pr
     pieces.clear()
     targets.clear()
   }
+  return { dispose, seeking: () => seeking, seek: (mark: ReadingMark) => jump(false, mark) }
 }

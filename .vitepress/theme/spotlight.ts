@@ -61,12 +61,23 @@ function equationLine(display: Element, y: number): Band {
   return rect(display)
 }
 
-export function spotlightAt(x: number, y: number): Area | undefined {
+type Spotlight = Area & { pane: Element }
+
+// A long jump, a pane change or a band following the cursor inside a tall
+// illustration should land immediately. Only tween nearby reading lines.
+export function canGlide(from: Spotlight | undefined, to: Spotlight) {
+  return !!from && from.pane === to.pane &&
+    from.bottom - from.top < 96 && to.bottom - to.top < 96 &&
+    Math.abs(to.top - from.top) < 96 && Math.abs(to.bottom - from.bottom) < 96 &&
+    Math.abs(to.left - from.left) < 96 && Math.abs(to.right - from.right) < 96
+}
+
+export function spotlightAt(x: number, y: number, bridge = true): Spotlight | undefined {
   const hit = document.elementFromPoint(x, y)
-  const root = hit?.closest('.VPDoc main .vp-doc')
-  if (!hit || !root || hit.closest('button, .book-pending, .book-anchor, .book-columns, dialog') ||
+  const pane = hit?.closest('.VPDoc main .vp-doc')
+  if (!hit || !pane || hit.closest('button, .book-pending, .book-anchor, .book-columns, dialog') ||
       document.querySelector('dialog[open]')) return
-  const column = rect(root)
+  const column = rect(pane)
   if (x < column.left || x > column.right) return
   const row = hit.closest('tr')
   const equation = hit.closest('.katex-display, .katex-block')
@@ -101,6 +112,14 @@ export function spotlightAt(x: number, y: number): Area | undefined {
   } else if (prose && !prose.matches('.book-figure, .book-anchor')) {
     band = proseLine(prose, y)
     region = rect(prose)
+  } else {
+    // Bridge a normal paragraph margin only when real lines flank it in
+    // this pane. Never keep a stale box over a control or an empty section.
+    if (!bridge) return
+    const above = spotlightAt(x, y - 22, false)
+    const below = spotlightAt(x, y + 22, false)
+    if (above?.pane !== pane || below?.pane !== pane || below.top - above.bottom > 24) return
+    return y < (above.bottom + below.top) / 2 ? above : below
   }
   if (!band) return
   let { top, bottom } = band
@@ -115,5 +134,5 @@ export function spotlightAt(x: number, y: number): Area | undefined {
   top = Math.max(0, region.top, top)
   bottom = Math.min(window.innerHeight, region.bottom, bottom)
   if (right <= left || bottom <= top || y < top - 5 || y > bottom + 5) return
-  return { left, right, top, bottom }
+  return { pane, left, right, top, bottom }
 }

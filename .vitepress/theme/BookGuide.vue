@@ -1,19 +1,80 @@
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
-type Item = [number, string, string]
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { useData } from 'vitepress'
+import { guideEntries, readNumber, sectionOf, type GuideEntry } from './guide'
 
-const props = defineProps<{ entries: Item[], current: string, mobile?: boolean }>()
+const props = defineProps<{ entries: GuideEntry[], current: string, mobile?: boolean }>()
 const emit = defineEmits<{ choose: [] }>()
-// Several consecutive exercises may share a single answer heading.
-const numbered = /^(习题|答案)\s*(\d+[a-z]?(?:[,，、]\s*\d+[a-z]?)*)$/i
-const questions = computed(() => props.entries.flatMap(([, id, label]) => {
-  const match = label.match(numbered)
-  return match ? match[2].split(/[,，、]\s*/).map(number => ({ id, label:match[1], number })) : []
-}))
-const headings = computed(() => props.entries.filter(([, , title]) => !numbered.test(title)))
+const { page: route } = useData()
+const section = computed(() => sectionOf(route.value.relativePath))
+const outline = computed(() => guideEntries(props.entries))
+const headings = computed(() => outline.value.headings)
+const questions = computed(() => outline.value.questions)
+const range = computed(() => {
+  const list = questions.value
+  return list.length > 1 ? list[0].number + '–' + list[list.length - 1].number : list[0]?.number
+})
+const example = computed(() => {
+  const first = questions.value[0]?.number
+  return /^\d/.test(section.value) ? first + ' 或 ' + section.value + '-' + first : '输入题号'
+})
+
+// Shared headings have one real anchor per answer. Look in both the mounted
+// article and the pending block index so deep links work before those blocks load.
+const aliases = computed(() => {
+  const ids = new Map<string, string>()
+  if (!questions.value.some(q => q.group.length > 1)) return ids
+  const root = document.querySelector('.vp-doc .reading-text')
+  const take = (id: string) => {
+    const match = id.match(/^ans-(.+)-(\d+[a-z]?)$/i)
+    if (match && match[1].replaceAll('-', '.') === section.value) ids.set(match[2], id)
+  }
+  root?.querySelectorAll('.book-anchor a[id^="ans-"]').forEach(a => take(a.id))
+  root?.querySelectorAll<HTMLElement>('[data-book-part]').forEach(el => {
+    const [, , pending] = JSON.parse(el.dataset.bookPart!)
+    pending.forEach(take)
+  })
+  return ids
+})
+function target(q: typeof questions.value[number]) {
+  return q.group.length > 1 ? aliases.value.get(q.number) || q.id : q.id
+}
+const hash = ref('')
+function readHash() {
+  hash.value = location.hash.slice(1)
+}
+onMounted(() => {
+  readHash()
+  window.addEventListener('hashchange', readHash)
+})
+onBeforeUnmount(() => window.removeEventListener('hashchange', readHash))
+const selected = computed(() => {
+  const list = questions.value
+  const idx = list.findIndex(q => q.id === props.current)
+  if (idx < 0 || list[idx].group.length === 1) return idx
+  const exact = list.findIndex(q => q.id === props.current && target(q) === hash.value)
+  return exact < 0 ? idx : exact
+})
+const active = computed(() => questions.value[selected.value])
+const links = computed(() => {
+  if (!active.value) return []
+  const heading = document.getElementById(active.value.id)
+  if (!heading) return []
+  const anchors = heading.querySelectorAll<HTMLAnchorElement>('.taocp-ans-link a[href]')
+  // Some exercises (e.g. 4.6.2) place 答 at the end of the body instead.
+  if (!anchors.length && active.value.label === '习题') {
+    const id = heading.previousElementSibling?.querySelector('a[id^="ex-"]')?.id
+    for (let el = heading.nextElementSibling; id && el && !el.matches('h2,h3'); el = el.nextElementSibling) {
+      for (const link of el.querySelectorAll<HTMLAnchorElement>('a[href*="#ans-"]')) {
+        if (link.textContent?.trim() === '答' && link.hash.replace(/^#ans-/, 'ex-') === id)
+          return [{ href: link.href, text: '答案' }]
+      }
+    }
+  }
+  return Array.from(anchors, a => ({ href: a.href, text: a.textContent?.trim() }))
+})
 const switchable = computed(() => props.mobile && !!questions.value.length && headings.value.length > 3)
 const showNumbers = ref(false)
-const selected = computed(() => questions.value.findIndex(q => q.id === props.current))
 const size = 25
 const page = ref(0)
 const start = computed(() => page.value * size)
@@ -31,6 +92,7 @@ function prepare() {
 defineExpose({ prepare })
 
 watch(() => props.entries, () => {
+  readHash()
   number.value = error.value = ''
   page.value = 0
 })
@@ -47,10 +109,10 @@ watch([selected, () => props.current], async ([idx]) => {
 }, { immediate: true })
 
 async function jump() {
-  const key = number.value.normalize('NFKC').trim().replace(/^0+(?=\d)/, '')
-  const idx = questions.value.findIndex(q => q.number === key)
+  const key = readNumber(number.value, section.value, questions.value[0].label)
+  const idx = questions.value.findIndex(q => q.number.toLowerCase() === key.number)
   if (idx < 0) {
-    error.value = key ? '本节没有这个编号' : '请输入题号'
+    error.value = key.error || '本节没有这个编号（' + range.value + '）'
     return
   }
   page.value = Math.floor(idx / size)
@@ -77,17 +139,25 @@ async function jump() {
     <div v-if="questions.length" v-show="!switchable || showNumbers" class="guide-questions">
       <div class="guide-head">
         <h2>{{ questions[0].label }}速查</h2>
-        <span>{{ questions.length }} 题</span>
+        <span>{{ range }} · {{ questions.length }} 题</span>
       </div>
-      <form v-if="questions.length > size" class="guide-jump" @submit.prevent="jump">
-        <input v-model="number" inputmode="numeric" type="text" maxlength="6" placeholder="输入题号"
-              aria-label="输入题号" autocomplete="off" @input="error = ''">
+      <form class="guide-jump" @submit.prevent="jump">
+        <input v-model="number" type="text" maxlength="40" :placeholder="example" enterkeyhint="go"
+              aria-label="输入题号" :aria-invalid="!!error" autocomplete="off" @input="error = ''">
         <button type="submit">跳转</button>
       </form>
       <div v-if="error" role="status" class="guide-error">{{error}}</div>
+      <div v-if="active" class="guide-current">
+        <span v-if="active.group.length > 1">第 {{ active.group.join('、') }} 题共用答案</span>
+        <span v-else>当前{{ active.label }} {{ active.number }}</span>
+        <a v-for="link in links" :key="link.href" :href="link.href" @click="emit('choose')">
+          {{ link.text === '答案' ? '查看答案' : link.text }}
+        </a>
+      </div>
       <div ref="grid" class="guide-grid">
-        <a v-for="q in visible" :key="q.id+'-'+q.number" :href="'#'+encodeURIComponent(q.id)"
-          :aria-label="q.label+' '+q.number" :aria-current="current === q.id ? 'location' : undefined"
+        <a v-for="q in visible" :key="q.id+'-'+q.number" :href="'#'+encodeURIComponent(target(q))"
+          :title="q.group.length > 1 ? '第 ' + q.group.join('、') + ' 题共用答案' : undefined"
+          :aria-label="q.label+' '+q.number" :aria-current="active === q ? 'location' : undefined"
           @click="emit('choose')">{{q.number}}</a>
       </div>
       <div class="guide-page" v-if="questions.length > size">
@@ -116,7 +186,7 @@ h2 { font-size: 14px; line-height: 1.6; color: var(--vp-c-text-1); font-weight: 
   margin-top: 10px;
   padding-right: 4px;
 }
-.guide-list.has-grid { max-height: clamp(132px,calc(100dvh - 510px),55dvh) }
+.guide-list.has-grid { max-height: clamp(132px,calc(100dvh - 542px),55dvh) }
 .guide-list a {
   display: block;
   border-left: 1px solid var(--vp-c-divider);
@@ -148,6 +218,17 @@ h2 { font-size: 14px; line-height: 1.6; color: var(--vp-c-text-1); font-weight: 
 .guide-jump:focus-within { border-color: var(--vp-c-brand-1) }
 .guide-jump input { min-width: 0; width: 100%; padding: 4px 0 4px 10px; line-height: 24px; color: var(--vp-c-text-1) }
 .guide-jump button { padding: 5px 10px; color: var(--vp-c-brand-1); white-space: nowrap }
+.guide-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 6px;
+  margin: -4px 0 8px;
+}
+.guide-current a { color: var(--vp-c-brand-1); font-weight: 550; padding-block: 2px }
+.guide-current a:hover { text-decoration: underline; text-underline-offset: .2em }
+.guide-sheet .guide-current a { padding-block: 8px }
 .guide-error { color: var(--vp-c-danger-1); margin-bottom: 10px }
 .guide-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px }
 .guide-grid a {

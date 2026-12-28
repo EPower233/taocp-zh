@@ -1,5 +1,9 @@
 <script setup>
 import { withBase } from 'vitepress'
+import { inject } from 'vue'
+import { shelfTools } from './reading-marks'
+
+const { last, marks, open, visit, clear } = inject(shelfTools)
 
 const volumes = [
   {
@@ -44,6 +48,15 @@ const page = (id, file = '') => withBase('/volume' + id + '/' + file)
         <p>中文在线阅读版 · 卷 1 至 4B</p>
       </div>
     </header>
+
+    <div v-if="last || marks.length" class="reading-history">
+      <button v-if="last" class="resume" @click="visit(last)">
+        <strong>继续阅读</strong>
+        <span>{{ last.title }}<template v-if="last.title !== last.label"> · {{ last.label }}</template></span>
+      </button>
+      <button v-if="marks.length" @click="open">书签 · {{ marks.length }}</button>
+      <button v-if="last" class="clear-progress" @click="clear">清除进度</button>
+    </div>
 
     <nav class="volumes" aria-label="全书目录">
       <article v-for="book in volumes" :key="book.id" class="volume">
@@ -99,6 +112,18 @@ const page = (id, file = '') => withBase('/volume' + id + '/' + file)
   line-height: 1.65;
 }
 .dark .shelf { --accent: #eba88b; }
+.reading-history, .resume { display: flex; align-items: center; gap: 14px }
+.reading-history { border-top: 1px solid var(--rule); padding-block: 6px; font-size: 14px }
+.reading-history button { min-height: 36px; color: var(--vp-c-brand-1); white-space: nowrap }
+.reading-history button:hover { text-decoration: underline; text-underline-offset: .22em }
+.reading-history .clear-progress { color: var(--vp-c-text-2); font-size: 13px }
+.resume { min-width: 0; flex: 1; text-align: left }
+.resume strong { color: var(--accent) }
+.resume span { overflow: hidden; text-overflow: ellipsis }
+@media (max-width: 640px) {
+  .reading-history { flex-wrap: wrap; gap: 0 16px }
+  .reading-history .resume { flex-basis: 100%; gap: 10px }
+}
 .title-page {
   display: flex;
   align-items: end;

@@ -345,3 +345,16 @@ test('figure 95 keeps every vertex and weighted segment in each of its ten proje
     assert.equal(seen.size, segments, key)
   }
 })
+
+test('exercise guide handles aliases, full-width input and unrelated sections', async () => {
+  const { guideEntries, sectionOf, readNumber } = await import('./theme/guide.ts')
+  const section = sectionOf('volume4a/answers/7-2-1-6.md')
+  assert.equal(section, '7.2.1.6')
+  assert.equal(readNumber('答案 ７．２．１．６－００６', section, '答案').number, '6')
+  assert.equal(readNumber('#ex-7-2-1-6-6', section, '习题').number, '6')
+  assert.ok(readNumber('7.2.1.7-6', section, '答案').error)
+  assert.ok(readNumber('习题 6', section, '答案').error)
+  const sets = guideEntries([[2, 'top', '说明'], [3, 'group', '答案 9、10']])
+  assert.equal(sets.headings.length, 1)
+  assert.deepEqual(sets.questions.map(q => [q.id, q.number]), [['group','9'], ['group','10']])
+})
