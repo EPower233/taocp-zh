@@ -4,6 +4,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRe
 import { onContentUpdated, useData, withBase } from 'vitepress'
 import BookSearch from '../search/BookSearch.vue'
 import BookGuide from './BookGuide.vue'
+import ReadingOptions from './ReadingOptions.vue'
 import PlateViewer from './PlateViewer.vue'
 import MathViewer from './MathViewer.vue'
 import { mountReader } from './stream'
@@ -18,25 +19,27 @@ const current = ref('')
 const panel = ref<HTMLDialogElement>()
 const guide = ref<InstanceType<typeof BookGuide>>()
 const textPanel = ref<HTMLDialogElement>()
-const { last, marks, temporary, visit, clear, attach, snapshot, toggle } = useReadingMarks(() => textPanel.value?.close())
-const showMarks = ref(false)
+const marksPanel = ref<HTMLDialogElement>()
+const { last, marks, temporary, visit, clear, attach, snapshot, toggle } = useReadingMarks(() => marksPanel.value?.close())
 const paragraph = shallowRef<ReadingMark>()
 const section = shallowRef<ReadingMark>()
 const marked = (mark: ReadingMark) => marks.value.some(m => markId(m) === markId(mark))
-function openSettings(bookmarks = false) {
-  paragraph.value = snapshot(false)
-  section.value = snapshot(true)
-  showMarks.value = bookmarks
-  textPanel.value?.showModal()
-  if (textPanel.value) textPanel.value.scrollTop = 0
+function openPanel(bookmarks = false) {
+  if (!textPanel.value?.open) {
+    paragraph.value = snapshot(false)
+    section.value = snapshot(true)
+  }
+  if (bookmarks) textPanel.value?.close()
+  const active = bookmarks ? marksPanel.value : textPanel.value
+  if (!active) return
+  active.showModal()
+  active.scrollTop = 0
+  active.querySelector<HTMLElement>('.panel-body')?.scrollTo(0, 0)
 }
-provide(shelfTools, { last, marks, visit, clear, open: () => openSettings(true) })
+provide(shelfTools, { last, marks, visit, clear, open: () => openPanel(true) })
 const localNav = shallowRef<HTMLElement | null>(null)
 const narrow = ref(false)
 const offline = ref(false)
-const textSize = ref(0)
-const serif = ref(false)
-const loose = ref(false)
 const remaining = ref(0)
 const loading = ref(false)
 const failed = ref(false)
@@ -61,18 +64,6 @@ let root: HTMLElement | null = null
 let headings: HTMLElement[] = []
 let cleanup: (() => void) | undefined
 let frame = 0
-
-function typography(delta = 0) {
-  const doc = document.documentElement
-  textSize.value = Math.max(-2, Math.min(6, textSize.value + delta))
-  doc.style.setProperty('--book-adjust', textSize.value + 'px')
-  doc.dataset.bookFace = serif.value ? 'serif' : 'sans'
-  if (loose.value) doc.style.setProperty('--book-leading', '2.12')
-  else doc.style.removeProperty('--book-leading')
-  try {
-    localStorage.setItem('taocp:font', JSON.stringify([textSize.value, serif.value, loose.value]))
-  } catch {}
-}
 
 function refreshHeadings() {
   headings = Array.from(root?.querySelectorAll<HTMLElement>('h2[id],h3[id]') || [])
@@ -116,6 +107,7 @@ async function mount() {
   if (article === root) return
   panel.value?.close()
   textPanel.value?.close()
+  marksPanel.value?.close()
   cleanup?.()
   root = article
   entries.value = JSON.parse(root?.dataset.outline || '[]')
@@ -145,15 +137,6 @@ onContentUpdated(mount)
 onMounted(() => {
   windowSize()
   network()
-  try {
-    const [size, face, leading] = JSON.parse(localStorage.getItem('taocp:font') || '[]')
-    if (Number.isInteger(size)) {
-      textSize.value = size
-      serif.value = !!face
-      loose.value = !!leading
-      typography()
-    }
-  } catch {}
   mount()
   window.addEventListener('scroll', track, { passive: true })
   window.addEventListener('resize', windowSize)
@@ -186,11 +169,14 @@ onBeforeUnmount(() => {
     <template #nav-bar-content-before><BookSearch /></template>
     <template #nav-bar-content-after>
       <Teleport v-if="inBook" :to="localNav || 'body'" :disabled="!narrow || !localNav">
-        <button class="book-type-toggle" aria-haspopup="dialog" title="文字排版与书签"
-             aria-label="文字排版与书签" @mousedown.prevent @click="openSettings()">Aa<svg width="11" height="14" viewBox="0 0 12 16"
-             aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round">
-            <path d="M1.5 1.5h9v13L6 11l-4.5 3.5z" />
-          </svg></button>
+        <button type="button" class="book-mark-toggle" title="书签" aria-label="书签" aria-haspopup="dialog"
+          @mousedown.prevent @click="openPanel(true)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M6 3.8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V21l-6-4.5L6 21z" />
+          </svg>
+        </button>
+        <button type="button" class="book-type-toggle" title="阅读设置" aria-label="阅读设置" aria-haspopup="dialog"
+          @mousedown.prevent @click="openPanel()">Aa</button>
       </Teleport>
     </template>
     <template #aside-top>
@@ -216,16 +202,12 @@ onBeforeUnmount(() => {
           <BookGuide v-if="entries.length" ref="guide" :entries="entries" :current="current" mobile @choose="panel?.close()" />
         </div>
       </dialog>
-      <dialog ref="textPanel" class="reading-panel book-type" aria-label="文字排版与书签" @click.self="textPanel?.close()">
+      <dialog ref="marksPanel" class="reading-panel book-marks" aria-label="书签" @click.self="marksPanel?.close()">
         <div class="panel-top">
-          <div v-if="inBook" class="reading-tools">
-            <button :aria-pressed="!showMarks" @click="showMarks = false">文字排版</button>
-            <button :aria-pressed="showMarks" @click="showMarks = true">书签{{ marks.length ? ' · ' + marks.length : '' }}</button>
-          </div>
-          <strong v-else>我的书签</strong>
-          <button aria-label="关闭" @click="textPanel?.close()" autofocus>×</button>
+          <strong>书签</strong>
+          <button aria-label="关闭" @click="marksPanel?.close()" autofocus>×</button>
         </div>
-        <div v-if="showMarks" class="panel-body reader-marks">
+        <div class="panel-body reader-marks">
           <template v-if="inBook">
             <div v-if="paragraph && section" class="mark-choices">
               <p>{{ paragraph.label }}</p>
@@ -247,39 +229,35 @@ onBeforeUnmount(() => {
               <button class="remove-mark" :aria-label="'移除书签 ' + mark.label" @click="toggle(mark)">×</button>
             </li>
           </ul>
-          <p v-else>暂无书签。选中文字后打开 Aa 可标记所在段落，未选中时使用屏幕上方的段落。</p>
+          <p v-else>暂无书签。可以先选中文字，再打开书签。没有选中文字时，会标记屏幕上方的段落。</p>
           <div class="mark-privacy">
             <span role="status">{{ temporary ? '浏览器无法保存更改，仅本次有效。' : '进度和书签仅保存在此浏览器。' }}</span>
             <button v-if="last" @click="clear">清除进度</button>
           </div>
         </div>
-        <div v-else class="panel-body">
-          <p class="sample">计算机程序设计艺术<br>The Art of Computer Programming</p>
-          <div class="book-row"><span>字号</span>
-            <div>
-              <button :disabled="textSize <= -2" aria-label="减小字号" @click="typography(-1)">A−</button>
-              <button aria-label="默认字号" @click="typography(-textSize)">默认</button>
-              <button :disabled="textSize >= 6" aria-label="增大字号" @click="typography(1)">A+</button>
-            </div>
-          </div>
-          <div class="book-row"><span>字体</span>
-            <div>
-              <button :aria-pressed="!serif" @click="serif=false; typography()">黑体</button>
-              <button :aria-pressed="serif" @click="serif=true; typography()">宋体</button>
-            </div>
-          </div>
-          <div class="book-row"><span>行距</span>
-            <div>
-              <button :aria-pressed="!loose" @click="loose=false; typography()">标准</button>
-              <button :aria-pressed="loose" @click="loose=true; typography()">宽松</button>
-            </div>
-          </div>
-          <div v-if="printLink" class="book-actions">
-            <button v-if="remaining" :disabled="loading" @click="readAll">
+      </dialog>
+      <dialog ref="textPanel" class="reading-panel book-type" aria-label="阅读设置" @click.self="textPanel?.close()">
+        <div class="panel-top">
+          <strong>阅读设置</strong>
+          <button aria-label="关闭" @click="textPanel?.close()" autofocus>×</button>
+        </div>
+        <div class="panel-body">
+          <ReadingOptions>
+            <template #shortcuts>
+              <button @click="openPanel(true)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M6 3.8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V21l-6-4.5L6 21z" />
+                </svg>我的书签
+              </button>
+              <button v-if="paragraph" :aria-pressed="marked(paragraph)" @click="toggle(paragraph)">
+                {{ marked(paragraph) ? '移除段落书签' : '标记当前段落' }}
+              </button>
+            </template>
+            <button v-if="printLink && remaining" :disabled="loading" @click="readAll">
               {{ loading ? '正在载入…' : failed ? '重试载入全文' : '载入本节全文' }}
             </button>
-            <a :href="printLink" target="_blank" rel="noopener">单页与打印版 ↗</a>
-          </div>
+            <a v-if="printLink" :href="printLink" target="_blank" rel="noopener">单页与打印版 ↗</a>
+          </ReadingOptions>
         </div>
       </dialog>
     </template>
@@ -291,20 +269,22 @@ onBeforeUnmount(() => {
 .book-unavailable h1 { font-size: 24px; font-weight: 600; line-height: 1.5 }
 .book-unavailable p { color: var(--vp-c-text-2); margin: 1em auto }
 .book-unavailable :is(button,a) { display: inline-block; margin: 0 .5em; color: var(--vp-c-brand-1) }
-.book-type-toggle {
+.book-type-toggle, .book-mark-toggle {
   display: inline-flex;
-  gap: 3px;
   align-items: center;
   justify-content: center;
-  font: 600 18px/1.35 Georgia, serif;
+  font: 600 19px/1.2 Georgia, serif;
   color: var(--vp-c-text-2);
   flex: none;
-  width: 44px;
+  width: 36px;
   height: 36px;
-  margin-left: 8px;
   border-radius: 6px;
 }
-.book-type-toggle:hover { background: var(--vp-c-bg-soft); color: var(--vp-c-brand-1) }
+:is(.book-type-toggle,.book-mark-toggle):hover { background: var(--vp-c-bg-soft); color: var(--vp-c-brand-1) }
+:is(.book-type-toggle,.book-mark-toggle):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: -2px }
+@media (min-width:768px) {
+  .VPNav .VPNavBar :is(.VPNavBarExtra,.VPNavBarSocialLinks) { margin-right: 0 }
+}
 .local-guide-toggle {
   display: flex;
   align-items: center;
@@ -324,7 +304,7 @@ onBeforeUnmount(() => {
   html:has(.local-guide-toggle) { --book-offset: calc(var(--vp-nav-height) + 66px) }
 }
 @media (max-width:959px) {
-  .book-type-toggle { margin-left: 0; order: 2; height: 44px; width: 44px }
+  .book-type-toggle,.book-mark-toggle { order: 2; height: 44px; width: 38px }
   .VPLocalNav .local-guide-toggle { padding-inline: 6px }
 }
 html:has(.reading-panel[open]) { overflow: hidden }
@@ -356,14 +336,19 @@ html:has(.reading-panel[open]) { overflow: hidden }
   z-index: 1;
 }
 .reading-panel .panel-top button { font-size: 25px; width: 38px; height: 38px }
-.reading-panel .reading-tools button {
-  width: auto;
-  padding: 0 10px;
-  font-size: 15px;
-  border-radius: 6px;
-  color: var(--vp-c-text-2);
+.reading-panel:is(.book-marks,.book-type) {
+  width: min(440px, calc(100vw - 28px));
+  max-height: min(92dvh, 880px);
 }
-.reading-tools { margin-inline-start: -10px }
+.reading-panel:is(.book-marks,.book-type)::backdrop { background: rgba(8,11,23,.42); backdrop-filter: blur(3px) }
+.reading-panel:is(.book-marks,.book-type) .panel-top { font-size: 15px; padding: 12px 14px 12px 20px }
+@media (max-width:359px) {
+  .VPLocalNav :is(.book-type-toggle,.book-mark-toggle) { width: 34px }
+  .VPLocalNav .container .local-guide-toggle { padding-inline: 3px }
+}
+.reading-panel .panel-top button { color: var(--vp-c-text-2); border-radius: 6px }
+.reading-panel .panel-top button:hover { color: var(--vp-c-text-1); background: var(--vp-c-bg-soft) }
+.reading-panel :is(a,button):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 1px }
 .reader-marks { font-size: 14px; color: var(--vp-c-text-2); line-height: 1.65; overflow-wrap: anywhere }
 .reader-marks button { min-height: 40px; color: var(--vp-c-brand-1) }
 .reader-marks button:hover { text-decoration: underline; text-underline-offset: .2em }
@@ -384,28 +369,25 @@ html:has(.reading-panel[open]) { overflow: hidden }
 .reader-marks .mark-privacy { margin-top: 10px; font-size: 12px; padding-top: 10px; flex-wrap: wrap }
 .reader-marks .mark-privacy button { font-size: 13px }
 .reading-panel .panel-body { padding: 18px 20px 22px }
-.book-type .book-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-top: 16px }
-.book-type .book-row > div {
-  display: flex;
-  width: 74%;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
-}
-.book-type .book-row button { flex: 1; line-height: 38px; border-radius: 6px }
-.book-type .book-row button:disabled { opacity: .35 }
-.book-type .book-row [aria-pressed="true"] { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-weight: 600 }
-.book-type .sample { font: var(--taocp-body-size)/var(--book-leading) var(--book-body); text-wrap: balance }
-.book-actions {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--vp-c-divider);
+.book-type .panel-body { padding: 18px 22px 20px; font-size: 14px; line-height: 1.57 }
+.book-type :is(.book-actions,.reader-links) {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-evenly;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--vp-c-divider);
+  margin-top: 14px;
+  padding-top: 17px;
   color: var(--vp-c-brand-1);
-  gap: 8px;
-  font-size: 14px;
-  line-height: 2.4;
+  gap: 10px;
+  line-height: 1.6;
+}
+.book-type .reader-links button { display: inline-flex; align-items: center; gap: 6px; min-height: 24px }
+.book-type .reader-links button:hover { text-decoration: underline; text-underline-offset: .2em }
+.book-type .book-actions a:only-child { margin-inline-start: auto }
+@media (max-width:420px) {
+  .book-type .panel-body { padding-inline: 16px; font-size: 13px }
+  .book-type :is(.reader-links,.book-actions) { margin-top: 10px; padding-top: 10px }
 }
 .book-actions button:disabled { color: var(--vp-c-text-2); cursor: progress }
 .book-actions button:hover, .book-actions a:hover { text-decoration: underline; text-underline-offset: .24em }

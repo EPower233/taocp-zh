@@ -14,6 +14,7 @@ import { normalizeFloorPaths } from './math-svg.mjs'
 import { alignedMath } from './aligned-math.mts'
 import bookProse from './book-prose.mts'
 import { bookRendering } from './reading-build.mjs'
+import { safeTeekStorage } from './teek-storage.mjs'
 import settings from './book-settings.json'
 
 const base = process.env.PAGES_BASE_PATH || '/'
@@ -109,6 +110,13 @@ export const common: UserConfig = {
       }
     },
   },
+  // VitePress reads localStorage in the initial inline color check, before
+  // Vue or the reader is running. A blocked origin must still render.
+  transformHtml(html) {
+    return html.replace(/<script id="check-dark-mode">([\s\S]*?)<\/script>/, (_, body) =>
+      '<script id="check-dark-mode">try{' + body +
+      '}catch{document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme: dark)").matches)}</script>')
+  },
   postRender({ teleports }) {
     if (teleports?.['#tk-popover-container']) {
       teleports.body = (teleports.body ?? '') + '<div id="tk-popover-container" data-allow-mismatch="children"></div>'
@@ -127,12 +135,18 @@ export const common: UserConfig = {
       // Opening, resizing and scrolling a visible panel still call update().
       transform(source, id) {
         const file = id.split(/[?#]/, 1)[0].replaceAll('\\', '/')
+        if (file.endsWith('/vitepress-theme-teek/es/composables/use-storage.mjs')) return safeTeekStorage(source)
         if (!file.endsWith('/vitepress-theme-teek/es/composables/use-popover-size.mjs')) return
         const binding = 'useEventListener(() => window, "scroll", update);'
         if (!source.includes(binding) || !source.includes('const popoverEl = computed(')) return
         return source.replace(binding, 'useEventListener(() => window, "scroll", () => { if (popoverEl.value?.style?.display !== "none") update() });')
       },
       resolveId(id, importer) {
+        // Only the book button. Keep the nested question marks on hover.
+        if (id === '../../../common/popover/src/index.vue2.mjs' &&
+            importer?.split(/[?#]/, 1)[0].replaceAll('\\', '/').endsWith('/theme-enhance/src/index.vue2.mjs')) {
+          return resolve(root, '.vitepress/theme/ThemePanel.vue')
+        }
         if (id === './components/spotlight-hover.vue2.mjs' &&
             importer?.split(/[?#]/, 1)[0].replaceAll('\\', '/').endsWith('/theme-enhance/src/spotlight.vue2.mjs')) {
           return resolve(root, '.vitepress/theme/BookSpotlight.vue')
