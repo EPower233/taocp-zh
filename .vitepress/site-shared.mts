@@ -197,6 +197,7 @@ export const common: UserConfig = {
     articleAnalyze: { enabled: false, showInfo: false, showCreateDate: false, imageViewer: { enabled: false } },
     articleUpdate: { enabled: false },
     breadcrumb: { enabled: false },
+    toComment: { enabled: false },
     backTop: { enabled: false },
     image: { enabled: false },
     themeEnhance: { enabled: true, themeColor: { disabledInMobile: true } },
