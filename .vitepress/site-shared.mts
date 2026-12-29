@@ -15,6 +15,7 @@ import { alignedMath } from './aligned-math.mts'
 import bookProse from './book-prose.mts'
 import { bookRendering } from './reading-build.mjs'
 import { safeTeekStorage } from './teek-storage.mjs'
+import { readerPalette } from './teek-palette.mjs'
 import settings from './book-settings.json'
 
 const base = process.env.PAGES_BASE_PATH || '/'
@@ -48,6 +49,7 @@ const mixalGrammar = {
 
 export const common: UserConfig = {
   base,
+  appearance: { storageKey: 'epower:taocp:appearance' },
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'figures/v4a/7-2-1-1-seven-node-forest.svg' }]],
   lang: 'zh-CN',
   srcExclude: ['README.md'],
@@ -113,8 +115,17 @@ export const common: UserConfig = {
   // VitePress reads localStorage in the initial inline color check, before
   // Vue or the reader is running. A blocked origin must still render.
   transformHtml(html) {
+    const earlySheet = `const d=document.documentElement,k='epower:taocp:appearance',f=localStorage.getItem('taocp:font');
+      if(f && !localStorage.getItem(k)){
+        const old=localStorage.getItem('vitepress-theme-appearance');
+        if(['light','dark','auto'].includes(old))localStorage.setItem(k,old)
+      }`
+    const restoreSheet = `if(f && !d.classList.contains('dark')){
+      try{if(JSON.parse(f)?.[5]) d.setAttribute('data-book-cream','')}catch{}
+    }`
     return html.replace(/<script id="check-dark-mode">([\s\S]*?)<\/script>/, (_, body) =>
-      '<script id="check-dark-mode">try{' + body +
+      '<script id="check-dark-mode">try{' + earlySheet + ';' +
+      body.replace('vitepress-theme-appearance', 'epower:taocp:appearance') + ';' + restoreSheet +
       '}catch{document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme: dark)").matches)}</script>')
   },
   postRender({ teleports }) {
@@ -136,6 +147,7 @@ export const common: UserConfig = {
       transform(source, id) {
         const file = id.split(/[?#]/, 1)[0].replaceAll('\\', '/')
         if (file.endsWith('/vitepress-theme-teek/es/composables/use-storage.mjs')) return safeTeekStorage(source)
+        if (file.endsWith('/vitepress-theme-teek/es/components/theme/theme-enhance/src/theme-color.vue2.mjs')) return readerPalette(source)
         if (!file.endsWith('/vitepress-theme-teek/es/composables/use-popover-size.mjs')) return
         const binding = 'useEventListener(() => window, "scroll", update);'
         if (!source.includes(binding) || !source.includes('const popoverEl = computed(')) return

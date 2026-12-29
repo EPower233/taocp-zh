@@ -225,3 +225,13 @@
   font: 1.14em/1.25 KaTeX_Main, "Times New Roman", serif;
   white-space: nowrap;
 }
+
+/* These monochrome probability plots deliberately use black for density.
+   Blend their white support with warm paper only. Never reverse the scale. */
+@media screen {
+  html[data-book-cream]:not(.dark) :is(.reading-text, .book-plate-viewer .stage) img:is(
+    [src*="/7-2-1-4-figure50-"], [src*="/7-2-1-4-figure51-"], [src*="/7-2-1-5-figure55-"],
+    [src*="/7-2-1-6-fig57-"], [src*="/7-2-1-6-fig58-"], [src*="/7-2-1-6-fig59-"],
+    [src*="/7-2-1-6-fig60-"]
+  ) { mix-blend-mode: multiply }
+}

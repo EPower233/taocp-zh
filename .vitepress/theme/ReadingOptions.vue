@@ -26,7 +26,8 @@ function spotlight(choice: string) {
   enabled.value = choice !== 'off'
 }
 function usePaper(value: string) {
-  cream.value = value === 'cream'
+  // The binary switch should return to the last light sheet after a night.
+  if (value !== 'dark') cream.value = value === 'cream'
   isDark.value = value === 'dark'
   apply()
 }
@@ -34,7 +35,7 @@ function measure() {
   base.value = Math.round(parseFloat(getComputedStyle(document.querySelector('.reading-text') || document.body).fontSize)) - size.value
   if (![16,17].includes(base.value)) base.value = innerWidth < 768 ? 16 : 17
 }
-function apply() {
+function apply(persist = true) {
   size.value = Math.max(-2, Math.min(6, size.value))
   const doc = document.documentElement
   doc.style.setProperty('--book-adjust', size.value + 'px')
@@ -43,6 +44,7 @@ function apply() {
   doc.toggleAttribute('data-book-cream', paper.value === 'cream')
   if (leading.value === 1.86) doc.style.removeProperty('--book-leading')
   else doc.style.setProperty('--book-leading', String(leading.value))
+  if (!persist) return
   // The original three entries remain readable by earlier builds.
   const values = [size.value, serif.value, leading.value === 2.12, leading.value, width.value, cream.value]
   try { localStorage.setItem('taocp:font', JSON.stringify(values)) } catch {}
@@ -56,27 +58,41 @@ function reset() {
   spotlight('aside')
   usePaper('day')
 }
-watch(isDark, dark => {
-  if (dark && cream.value) {
-    cream.value = false
-    apply()
+function syncSheet() {
+  document.documentElement.toggleAttribute('data-book-cream', paper.value === 'cream')
+  // VitePress SSR always renders the day switch, even for a saved dark
+  // preference. Keep the accessible state aligned on the initial render.
+  for (const el of document.querySelectorAll('.VPSwitchAppearance')) {
+    el.setAttribute('aria-checked', String(isDark.value))
   }
-})
-onMounted(() => {
+}
+watch(isDark, syncSheet, { flush: 'post' })
+function restore() {
   try {
     const [adjust, face, loose, line, measure, warm] = JSON.parse(localStorage.getItem('taocp:font') || '[]')
-    if (Number.isInteger(adjust)) size.value = adjust
+    size.value = Number.isInteger(adjust) ? adjust : 0
     serif.value = !!face
     leading.value = [1.58,1.75,1.86,2.12].includes(line) ? line : loose ? 2.12 : 1.86
     width.value = ['compact','standard','wide'].includes(measure) ? measure : 'standard'
-    cream.value = !!warm && !isDark.value
+    cream.value = !!warm
   } catch {}
-  apply()
+  apply(false)
+  syncSheet()
+}
+function onStorage(event: StorageEvent) {
+  if (event.key === 'taocp:font' || event.key === null) restore()
+}
+onMounted(() => {
+  restore()
+  window.addEventListener('storage', onStorage)
   measure()
   ready.value = true
   window.addEventListener('resize', measure, { passive: true })
 })
-onBeforeUnmount(() => window.removeEventListener('resize', measure))
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', measure)
+  window.removeEventListener('storage', onStorage)
+})
 const spacing = [1.58,1.75,1.86,2.12]
 const widths = ['compact','standard','wide']
 const tones = ['day','cream','dark']
@@ -136,15 +152,6 @@ const modes = ['off','aside','under']
 </template>
 
 <style>
-html[data-book-cream]:not(.dark) {
-  --vp-c-bg: #f9f4e8;
-  --vp-c-bg-soft: #f2ebdc;
-  --vp-c-bg-alt: #f3eddf;
-  --vp-c-bg-elv: #fffbf2;
-  --vp-c-bg-mute: #ebe3d2;
-  --vp-c-text-1: #362e23;
-  --vp-c-divider: #e2d8c5;
-}
 .book-type .book-row {
   display: flex;
   align-items: center;
