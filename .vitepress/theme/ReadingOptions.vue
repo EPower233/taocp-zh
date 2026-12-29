@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { useNamespace, useStorage } from 'vitepress-theme-teek'
+import BookSpotlight from './BookSpotlight.vue'
 
 const { isDark } = useData()
 // SSR has no storage or OS color preference. Mount the controls with
@@ -15,6 +16,11 @@ const style = useStorage(ns.storageKey('spotlightStyle'), 'aside')
 const light = computed(() => enabled.value ? style.value : 'off')
 const size = ref(0)
 const base = ref(17)
+// Teek unmounts the toolbar at 768px. A narrow desktop window can still
+// have a precise mouse and a wheel, unlike an ordinary touch phone.
+const smallPointer = ref(false)
+let media: MediaQueryList | undefined
+function checkPointer() { smallPointer.value = !!media?.matches }
 const serif = ref(false)
 const leading = ref(1.86)
 const width = ref('standard')
@@ -84,12 +90,16 @@ function onStorage(event: StorageEvent) {
 }
 onMounted(() => {
   restore()
+  media = window.matchMedia('(max-width: 768px) and (pointer: fine)')
+  checkPointer()
+  media.addEventListener('change', checkPointer)
   window.addEventListener('storage', onStorage)
   measure()
   ready.value = true
   window.addEventListener('resize', measure, { passive: true })
 })
 onBeforeUnmount(() => {
+  media?.removeEventListener('change', checkPointer)
   window.removeEventListener('resize', measure)
   window.removeEventListener('storage', onStorage)
 })
@@ -100,6 +110,7 @@ const modes = ['off','aside','under']
 </script>
 
 <template>
+  <BookSpotlight v-if="ready && smallPointer" :enabled="enabled" />
   <template v-if="ready">
     <div class="book-row">
       <span>正文字号</span>
@@ -179,7 +190,7 @@ html.dark .book-type .book-row > div:not(.size-step) { background: var(--vp-c-bg
 .book-type .size-step button:nth-child(2) { color: var(--vp-c-text-1); font-size: 14px; font-variant-numeric: tabular-nums; width: 24px; border: 0 }
 .book-type .book-row button:hover:not(:disabled) { color: var(--vp-c-brand-1) }
 @media (max-width:767px) { .book-type .option-width { display: none } }
-@media (pointer: coarse) { .book-type .option-spotlight { display: none } }
+@media (pointer: coarse), (pointer: none) { .book-type .option-spotlight { display: none } }
 @media (max-width:420px) {
   .book-type .book-row { padding: 9px 0; gap: 5px }
   .book-type .book-row button { padding-inline: clamp(5px, 3.8vw - 7px, 10px); min-height: 31px }

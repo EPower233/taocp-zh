@@ -24,7 +24,12 @@ const { last, marks, temporary, visit, clear, attach, snapshot, toggle } = useRe
 const paragraph = shallowRef<ReadingMark>()
 const section = shallowRef<ReadingMark>()
 const marked = (mark: ReadingMark) => marks.value.some(m => markId(m) === markId(mark))
-function openPanel(bookmarks = false) {
+function closeReadingPanels() {
+  panel.value?.close()
+  textPanel.value?.close()
+  marksPanel.value?.close()
+}
+function openPanel(bookmarks = false, event?: Event) {
   if (!textPanel.value?.open) {
     paragraph.value = snapshot(false)
     section.value = snapshot(true)
@@ -32,11 +37,14 @@ function openPanel(bookmarks = false) {
   if (bookmarks) textPanel.value?.close()
   const active = bookmarks ? marksPanel.value : textPanel.value
   if (!active) return
+  // mousedown.prevent preserves a text selection until snapshot() reads it.
+  // Then give the native dialog an actual trigger to restore on dismissal.
+  if (event?.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true })
   active.showModal()
   active.scrollTop = 0
   active.querySelector<HTMLElement>('.panel-body')?.scrollTo(0, 0)
 }
-provide(shelfTools, { last, marks, visit, clear, open: () => openPanel(true) })
+provide(shelfTools, { last, marks, visit, clear, open: (event?: Event) => openPanel(true, event) })
 const localNav = shallowRef<HTMLElement | null>(null)
 const narrow = ref(false)
 const offline = ref(false)
@@ -105,9 +113,7 @@ async function mount() {
   localNav.value = document.querySelector<HTMLElement>('.VPLocalNav .container')
   const article = document.querySelector<HTMLElement>('.vp-doc .reading-text')
   if (article === root) return
-  panel.value?.close()
-  textPanel.value?.close()
-  marksPanel.value?.close()
+  closeReadingPanels()
   cleanup?.()
   root = article
   entries.value = JSON.parse(root?.dataset.outline || '[]')
@@ -124,8 +130,9 @@ async function mount() {
   cleanup = attach(root, stream, page.value.title, entries.value)
   refreshHeadings()
 }
-function openGuide() {
+function openGuide(event: Event) {
   guide.value?.prepare()
+  if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true })
   panel.value?.showModal()
   nextTick(() => {
     if (panel.value) panel.value.scrollTop = 0
@@ -166,17 +173,17 @@ onBeforeUnmount(() => {
         <a :href="withBase('/')">全书目录</a>
       </main>
     </template>
-    <template #nav-bar-content-before><BookSearch /></template>
+    <template #nav-bar-content-before><BookSearch @opening="closeReadingPanels" /></template>
     <template #nav-bar-content-after>
       <Teleport v-if="inBook" :to="localNav || 'body'" :disabled="!narrow || !localNav">
         <button type="button" class="book-mark-toggle" title="书签" aria-label="书签" aria-haspopup="dialog"
-          @mousedown.prevent @click="openPanel(true)">
+          @mousedown.prevent @click="openPanel(true, $event)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
             <path d="M6 3.8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V21l-6-4.5L6 21z" />
           </svg>
         </button>
         <button type="button" class="book-type-toggle" title="阅读设置" aria-label="阅读设置" aria-haspopup="dialog"
-          @mousedown.prevent @click="openPanel()">Aa</button>
+          @mousedown.prevent @click="openPanel(false, $event)">Aa</button>
       </Teleport>
     </template>
     <template #aside-top>
@@ -298,12 +305,25 @@ onBeforeUnmount(() => {
   color: var(--vp-c-text-2);
 }
 .VPLocalNav .VPLocalNavOutlineDropdown { order: 3 }
+@media (min-width:960px) {
+  /* The title knows about the sidebar on the server. The navbar gets
+     has-sidebar only on mount, when its 32px wrapper padding goes away. */
+  .VPNavBar:not(.has-sidebar) .container > .title:has(> .VPNavBarTitle.has-sidebar) {
+    flex: 0 0 calc(var(--vp-sidebar-width) - 32px);
+  }
+}
 @media (min-width:960px) and (max-width:1279px) {
-  .Layout .VPLocalNav.empty:has(.local-guide-toggle) { display: block }
+  /* Reserve the outline row before its client-side button is teleported.
+     Sections without headings keep their single-row header. */
+  .Layout:has(.reading-text[data-outline^="[["]) .VPLocalNav.empty { display: block }
+  .Layout .VPLocalNav.empty:not(:has(.local-guide-toggle)) { visibility: hidden }
   .Layout .VPLocalNav .local-guide-toggle { padding-left: 40px }
-  html:has(.local-guide-toggle) { --book-offset: calc(var(--vp-nav-height) + 66px) }
+  html:has(.reading-text[data-outline^="[["]) { --book-offset: calc(var(--vp-nav-height) + 66px) }
 }
 @media (max-width:959px) {
+  /* Until hydration the two buttons are still in the top bar. Don't let
+     them occupy the future target of a volume link or the hamburger. */
+  .Layout:has(.VPLocalNav .container) .VPNavBar :is(.book-type-toggle,.book-mark-toggle) { display: none }
   .book-type-toggle,.book-mark-toggle { order: 2; height: 44px; width: 38px }
   .VPLocalNav .local-guide-toggle { padding-inline: 6px }
 }

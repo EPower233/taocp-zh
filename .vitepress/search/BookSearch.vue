@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { withBase } from 'vitepress'
 
+const emit = defineEmits(['opening'])
 const dev = import.meta.env.DEV
 const open = ref(false)
 const dialog = ref(null)
@@ -39,8 +40,12 @@ function close() {
   hits.value = []
 }
 
-async function show() {
+async function show(event) {
   if (!open.value) {
+    // A same-page search result changes only the fragment, so a route
+    // remount won't dismiss an underlying reading dialog.
+    emit('opening')
+    event?.currentTarget?.focus({ preventScroll: true })
     open.value = true
     await nextTick()
     dialog.value?.showModal()
