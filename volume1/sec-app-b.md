@@ -64,10 +64,10 @@ title: "附录 B 记号索引"
 | $\{a_1,\ldots,a_n\}$ | 集合或多重集合 $\{a_k\mid 1\le k\le n\}$ | — |
 | $\{x\}$ | 小数部分（用于蕴涵实数值而非集合的范畴）：$x-\lfloor x\rfloor$ | [1.2.11.2](./sec-1-2-11-2.md) |
 | <a id="pdf-517"></a><a id="p-500"></a>$a_1+a_2+\cdots+a_n$ | $n$ 重和：$\sum_{j=1}^n a_j$ | [1.2.3](./sec-1-2-3.md) |
-| $[a\mathbin{..}b]$ | 闭区间：$\{x\mid a\le x\le b\}$ | [1.2.2](./sec-1-2-2.md) |
-| $(a\mathbin{..}b)$ | 开区间：$\{x\mid a<x<b\}$ | [1.2.2](./sec-1-2-2.md) |
-| $[a\mathbin{..}b)$ | 半开区间：$\{x\mid a\le x<b\}$ | [1.2.2](./sec-1-2-1.md#p-16) |
-| $(a\mathbin{..}b]$ | 半闭区间：$\{x\mid a<x\le b\}$ | [1.2.2](./sec-1-2-2.md) |
+| $[a\mathbin{..}b]$ | 闭区间：$\{x\mid a\le x\le b\}$ | [1.2.2](./sec-1-2-2.md#p-17) |
+| $(a\mathbin{..}b)$ | 开区间：$\{x\mid a<x<b\}$ | [1.2.2](./sec-1-2-2.md#p-17) |
+| $[a\mathbin{..}b)$ | 半开区间：$\{x\mid a\le x<b\}$ | [1.2.2](./sec-1-2-2.md#p-17) |
+| $(a\mathbin{..}b]$ | 半闭区间：$\{x\mid a<x\le b\}$ | [1.2.2](./sec-1-2-2.md#p-17) |
 | $\lvert S\rvert$ | 基数：集合 $S$ 的元素个数 | — |
 | $\lvert x\rvert$ | $x$ 的绝对值：$(x\ge0\Rightarrow x;\ -x)$ | — |
 | $\lvert\alpha\rvert$ | $\alpha$ 的长度 | — |
